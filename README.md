@@ -7,6 +7,7 @@ I'm **Ruthu S**, a third-year Computer Science Engineering student at Dayananda 
 I'm particularly interested in **software development, data engineering, and statistical analytics**. I enjoy combining creativity with problem-solving, exploring new technologies, and turning ideas into working projects.
 
 This portfolio is designed as a Pokémon-inspired interactive experience, bringing together my technical interests, skills, projects, and a little bit of personality.
+<img width="1891" height="562" alt="image" src="https://github.com/user-attachments/assets/d90e4d92-013b-46ae-a80a-d5156d689a9b" />
 
 ---
 
