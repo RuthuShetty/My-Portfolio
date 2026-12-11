@@ -31,23 +31,25 @@ Features include:
 
 ## ♡ Tech Stack
 
-**Languages**
-- HTML
-- CSS
-- JavaScript
-- SQL
-
-**Frameworks & Libraries**
+**Frontend**
 - React
-- Node.js
+- JavaScript(ES6+)
+- HTML5
+- CSS3
 
-**Tools**
+**Build Tools**
 - Vite
+- npm
+
+**Version Control**
 - Git
 - GitHub
-- MongoDB
-- Tableau
-- Linux
+
+**Additional Technologies**
+- CSS Animations & Transitions
+- Responsive Web Design
+- JavaScript Audio API
+- Browser Local Storage
 
 ## ♡ Featured Project
 
