@@ -1,0 +1,230 @@
+/* Keyframes for Pokémon-inspired pixel world */
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(22px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-18px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes gastlyFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes gentleBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes zzzFloat {
+  0% {
+    opacity: 0.25;
+    transform: translate(0, 4px) scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(3px, -3px) scale(1);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate(6px, -8px) scale(0.9);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate(0, -6px) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(26px, 46px) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes secretReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scroll Reveal */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sheen Sweep Hover Effect (https://kinetics.colorion.co/effects/sheen-sweep/#implementation) */
+.sheen-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sheen-card > * {
+  position: relative;
+  z-index: 3;
+}
+
+.sheen-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sheen-card:hover::after,
+.sheen-card:focus-visible::after {
+  left: 120%;
+}
+
+/* Animation Utility Classes */
+.anim-cloud-slow {
+  animation: cloudDriftSlow 9s ease-in-out infinite;
+}
+
+.anim-cloud-reverse {
+  animation: cloudDriftReverse 11s ease-in-out infinite;
+}
+
+.anim-gastly {
+  animation: gastlyFloat 3.4s ease-in-out infinite;
+}
+
+.anim-bob {
+  animation: gentleBob 3.2s ease-in-out infinite;
+}
+
+.anim-twinkle {
+  animation: twinkleStar 2.4s ease-in-out infinite;
+}
+
+.anim-zzz {
+  animation: zzzFloat 2.8s ease-in-out infinite;
+}
+
+.anim-petal {
+  animation: petalFall 4.5s linear infinite;
+}
+
+.anim-secret-reveal {
+  animation: secretReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Disable hover sheen on coarse touch pointers so taps don't leave stuck sheen */
+@media (hover: none) {
+  .sheen-card:hover::after {
+    left: -60%;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .anim-cloud-slow,
+  .anim-cloud-reverse,
+  .anim-gastly,
+  .anim-bob,
+  .anim-twinkle,
+  .anim-zzz,
+  .anim-petal,
+  .anim-secret-reveal {
+    animation: none !important;
+  }
+
+  .reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .sheen-card::after {
+    transition: none !important;
+    display: none;
+  }
+}

@@ -1,0 +1,186 @@
+/**
+ * CENTRAL PORTFOLIO DATA & LINKS CONFIGURATION
+ * ------------------------------------------------------------
+ * Update your external URLs (GitHub, LinkedIn, Email, Resume PDF)
+ * right here without touching any UI component files.
+ */
+
+export const SITE_LINKS = {
+  github: 'https://github.com/RuthuShetty?tab=repositories',
+  linkedin: 'https://www.linkedin.com/in/ruthushetty/',
+  email: 'mailto:ruthusathish@gmail.com',
+  emailAddress: 'ruthusathish@gmail.com',
+  resume: '/resume.pdf',
+};
+
+export const BIRTHDATE = {
+  year: 2006,
+  month: 2,
+  day: 2,
+};
+
+export const HERO_DATA = {
+  playerLabel: 'PLAYER: RUTHU S',
+  heartsCount: 4,
+  locationLabel: 'BANGALORE, INDIA',
+  locationUrl:
+    'https://www.google.com/maps/place/Bengaluru,+Karnataka/@12.9879251,77.4571582,11z/data=!3m1!4b1!4m6!3m5!1s0x3bae1670c9b44e6d:0xf8dfc3e8517e4fe0!8m2!3d12.9628957!4d77.57754!16zL20vMDljMTc?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D',
+  titleTop: 'MY',
+  titleBottom: 'PORTFOLIO',
+};
+
+export const NAV_ITEMS = [
+  { id: 'about', label: 'About Me', type: 'scroll', target: '#about-me', tooltip: ':D' },
+  {
+    id: 'resume',
+    label: 'Resume',
+    type: 'external',
+    href: SITE_LINKS.resume,
+    tooltip: 'click to see my resume',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    type: 'external',
+    href: SITE_LINKS.github,
+    tooltip: 'click to see my repository',
+  },
+  {
+    id: 'email',
+    label: 'Email',
+    type: 'copy-email',
+    email: SITE_LINKS.emailAddress,
+    tooltip: `Click to copy ${SITE_LINKS.emailAddress}`,
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    type: 'external',
+    href: SITE_LINKS.linkedin,
+    tooltip: 'click to see my LinkedIn',
+  },
+  {
+    id: 'secret-cat',
+    label: 'My Cat (Secret)',
+    type: 'secret',
+    target: '#secret-cat',
+    tooltip: '???',
+  },
+];
+
+export const PROFILE_DATA = {
+  heading: 'HELLO, TRAINER!!',
+  fields: [
+    { label: 'Username', value: 'Ruthu S' },
+    { label: 'Current Role', value: '3rd Year CSE Engineering Student' },
+    { label: 'Mission', value: 'To enjoy along with spending my time to learn new things' },
+    {
+      label: 'Current Quest',
+      value: 'Building projects, expanding my skillset and growing at my own pace',
+    },
+  ],
+};
+
+export const SKILLS_DATA = {
+  heading: 'SKILL TREE',
+  skills: [
+    'Frontend Development',
+    'Backend Development',
+    'Data Analysis',
+    'Analytical Thinking',
+    'Problem Solving',
+    'Open to new perspectives',
+    'Team Worker',
+    'Creative Thinker',
+    'Adaptability',
+  ],
+};
+
+export const TOOLKIT_DATA = {
+  heading: 'MY TOOLKIT',
+  categories: [
+    {
+      name: 'Languages',
+      items: ['Python', 'C / C++', 'Java', 'JavaScript', 'SQL'],
+    },
+    {
+      name: 'Frameworks & Tools',
+      items: [
+        'React',
+        'Node.js',
+        'MongoDB',
+        'SQL',
+        'Git',
+        'GitHub',
+        'Tableau',
+        'Pandas',
+        'NumPy',
+      ],
+    },
+    {
+      name: 'Domain & Other Skills',
+      items: [
+        'Data Pipelines',
+        'Data Cleaning',
+        'EDA',
+        'Data Visualization',
+        'Statistical Analysis',
+        'API Integration',
+        'Linux(Starter)',
+      ],
+    },
+  ],
+};
+
+export const EDUCATION_DATA = {
+  heading: 'PLAYER RECORDS',
+  records: [
+    { label: 'Education', value: 'B.E. Computer Science' },
+    { label: 'Institution', value: 'Dayananda Sagar College of Engineering (DSCE)' },
+    { label: 'Batch', value: '2024 – 2028' },
+    { label: 'Current Year', value: '3rd Year' },
+  ],
+  exploringLabel: 'Currently Exploring',
+  exploring: [
+    'Data Engineering',
+    'Software Development',
+    'Full-stack Development',
+    'Game Development',
+    'Data Analytics & Visualization',
+    'Cybersecurity',
+  ],
+};
+
+export const PROJECT_DATA = {
+  heading: 'POKÉDEX (PROJECTS)',
+  project: {
+    name: 'Fragmetrics',
+    description:
+      'A gaming analytics data pipeline and dashboard for Valorant, focused on player performance, match analysis and insights.',
+    tags: ['Valorant Analytics', 'Data Pipeline', 'ETL', 'Player Insights'],
+  },
+};
+
+export const ABOUT_DATA = {
+  heading: 'ABOUT ME',
+  paragraphs: [
+    "Hey! I'm Ruthu, a Computer Science Engineering student who enjoys exploring technology, building things and learning something new along the way.",
+    "I'm particularly interested in software development, working with data, uncovering patterns, finding meaningful insights and exploring everything i can. I tend to combine creativity with problem-solving, turning ideas into working projects.",
+    'Outside of technology, I enjoy gaming, music, art and reading.',
+  ],
+  interests: ['Gaming', 'Music', 'Art', 'Reading'],
+};
+
+export const SECRET_CAT_DATA = {
+  heading: 'YOU FOUND THE SECRET!!',
+  subheading: 'Meet my little companion.',
+  achievement: 'Achievement Unlocked: Professional Cat Appreciation.',
+  caption:
+    'my loyal supporter who loves sitting on my laptop while i work since it gets warm',
+};
+
+export const FOOTER_DATA = {
+  title: 'thank you for stopping by :3',
+  subtitle: 'made with the help of my cat',
+  credit: '♫ Background Music: Lost, Then Found! - OMORI OST',
+};
