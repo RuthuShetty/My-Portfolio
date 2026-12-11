@@ -65,7 +65,7 @@ To run this project locally:
 1. Clone the repository:
 
    ```bash
-   git clone <YOUR_REPOSITORY_URL>
+   git clone <the_repository_url>
    ```
 
 2. Navigate into the project directory:
