@@ -9,7 +9,7 @@ I'm particularly interested in **software development, data engineering, and sta
 This portfolio is designed as a Pokémon-inspired interactive experience, bringing together my technical interests, skills, projects, and a little bit of personality.
 
 ## ♡ Link: https://ruthusathish.runs-on.dev/
-<img width="1891" height="562" alt="image" src="https://github.com/user-attachments/assets/d90e4d92-013b-46ae-a80a-d5156d689a9b" />
+<img width="1887" height="660" alt="image" src="https://github.com/user-attachments/assets/8380767d-7d84-4db9-8567-fa0bd307998f" />
 
 ---
 
