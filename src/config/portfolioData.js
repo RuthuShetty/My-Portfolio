@@ -73,7 +73,7 @@ export const PROFILE_DATA = {
   fields: [
     { label: 'Username', value: 'Ruthu S' },
     { label: 'Current Role', value: '3rd Year CSE Engineering Student' },
-    { label: 'Mission', value: 'To enjoy along with spending my time to learn new things' },
+    { label: 'Mission', value: 'To discover and learn a little bit of everything possible' },
     {
       label: 'Current Quest',
       value: 'Building projects, expanding my skillset and growing at my own pace',
@@ -84,15 +84,17 @@ export const PROFILE_DATA = {
 export const SKILLS_DATA = {
   heading: 'SKILL TREE',
   skills: [
-    'Frontend Development',
-    'Backend Development',
-    'Data Analysis',
-    'Analytical Thinking',
+    'Frontend / Backend Development',
+    'Web Development',
+    'API Integration',
+    'Data Analysis / Data Pipelining',
+    'ETL Workflows',
+    'Exploratory Data Analysis (EDA)',
+    'Database Management',
+    'Analytical / Creative Thinking',
     'Problem Solving',
-    'Open to new perspectives',
-    'Team Worker',
-    'Creative Thinker',
-    'Adaptability',
+    'Open to New Perspectives',
+    'Teamwork / Adaptability',
   ],
 };
 
@@ -120,13 +122,16 @@ export const TOOLKIT_DATA = {
     {
       name: 'Domain & Other Skills',
       items: [
-        'Data Pipelines',
-        'Data Cleaning',
-        'EDA',
-        'Data Visualization',
+        'Database Management Systems (DBMS)',
+        'Computer Networks',
+        'Software Development',
+        'Full-Stack Development',
+        'Data Engineering',
+        'ETL Pipelines',
+        'Exploratory Data Analysis (EDA)',
         'Statistical Analysis',
-        'API Integration',
-        'Linux(Starter)',
+        'REST API Integration',
+        'Data Visualization',
       ],
     },
   ],
