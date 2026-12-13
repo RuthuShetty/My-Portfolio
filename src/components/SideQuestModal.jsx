@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
 import { SIDE_QUEST_POKEDEX } from '../config/portfolioData';
 
 export function SideQuestModal({ activeQuest, onClose, triggerRef }) {
-  const closeBtnRef = useRef(null);
+  const dialogRef = useRef(null);
   const wasOpenRef = useRef(false);
   const entry = activeQuest ? SIDE_QUEST_POKEDEX[activeQuest] : null;
 
@@ -16,7 +15,7 @@ export function SideQuestModal({ activeQuest, onClose, triggerRef }) {
       document.body.style.overflow = 'hidden';
 
       const timer = setTimeout(() => {
-        closeBtnRef.current?.focus();
+        dialogRef.current?.focus();
       }, 20);
 
       const handleKeyDown = (e) => {
@@ -56,26 +55,23 @@ export function SideQuestModal({ activeQuest, onClose, triggerRef }) {
       }}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className="pokedex-modal-dialog"
         role="dialog"
         aria-modal="true"
-        aria-label={`${entry.label} Pokédex`}
+        aria-label={`${entry.label} Pokédex — press Escape or click outside to close`}
+        data-sfx-skip="true"
+        onClick={(e) => e.stopPropagation()}
       >
-        <button
-          ref={closeBtnRef}
-          type="button"
-          className="pokedex-modal-close"
-          onClick={onClose}
-          aria-label={`Close ${entry.label} Pokédex`}
-        >
-          <X size={20} strokeWidth={2.75} aria-hidden="true" />
-        </button>
-
         <img
           key={entry.id}
           src={entry.src}
           alt={entry.alt}
           className="pokedex-modal-img"
+          draggable={false}
+          data-sfx-skip="true"
+          onClick={(e) => e.stopPropagation()}
         />
       </div>
     </div>
