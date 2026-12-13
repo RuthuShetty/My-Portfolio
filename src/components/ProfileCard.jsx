@@ -36,16 +36,16 @@ export function ProfileCard() {
       <LevelProgressBar />
 
       <div className="profile-snorlax-deco" aria-hidden="true">
-        <span className="snorlax-zzz snorlax-zzz--1 anim-zzz">z</span>
+        <span className="snorlax-zzz snorlax-zzz--1 anim-zzz">Z</span>
         <span className="snorlax-zzz snorlax-zzz--2 anim-zzz">Z</span>
-        <span className="snorlax-zzz snorlax-zzz--3 anim-zzz">Z</span>
+        <span className="snorlax-zzz snorlax-zzz--3 anim-zzz">z</span>
         <img
           src={ASSETS.snorlax.src}
           alt={ASSETS.snorlax.alt}
           className="pixel-img anim-bob"
           loading="lazy"
-          width={320}
-          height={237}
+          width={360}
+          height={218}
         />
       </div>
     </RetroCard>

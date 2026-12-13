@@ -837,23 +837,23 @@
 }
 
 .snorlax-zzz--1 {
-  top: 26%;
-  left: 34%;
-  font-size: 0.48rem;
+  top: 20%;
+  right: 2px;
+  font-size: 0.64rem;
   animation-delay: 0s;
 }
 
 .snorlax-zzz--2 {
-  top: 17%;
-  left: 25%;
-  font-size: 0.58rem;
+  top: 9%;
+  right: -8px;
+  font-size: 0.54rem;
   animation-delay: 0.55s;
 }
 
 .snorlax-zzz--3 {
-  top: 7%;
-  left: 15%;
-  font-size: 0.68rem;
+  top: -1%;
+  right: -16px;
+  font-size: 0.44rem;
   animation-delay: 1.1s;
 }
 
@@ -1581,7 +1581,19 @@
   .profile-snorlax-deco {
     width: 152px;
     padding-top: 12px;
-    margin-right: 2px;
+    margin-right: 4px;
+  }
+
+  .snorlax-zzz--1 {
+    right: 0px;
+  }
+
+  .snorlax-zzz--2 {
+    right: -7px;
+  }
+
+  .snorlax-zzz--3 {
+    right: -13px;
   }
 
   .about-paragraphs {
