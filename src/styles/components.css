@@ -1104,6 +1104,10 @@
   gap: 12px;
 }
 
+#about-me .card-watermark {
+  top: 38%;
+}
+
 .about-paragraphs {
   display: flex;
   flex-direction: column;
@@ -1120,6 +1124,7 @@
 .about-bottom-bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: clamp(14px, 1.8vw, 26px);
   padding-top: 10px;
   border-top: 2px dashed rgba(169, 59, 145, 0.35);
@@ -1127,7 +1132,8 @@
 
 .about-mimikyu-deco {
   flex-shrink: 0;
-  width: clamp(68px, 6.2vw, 90px);
+  width: clamp(66px, 5.8vw, 84px);
+  align-self: flex-end;
   pointer-events: none;
   user-select: none;
 }
@@ -1584,7 +1590,7 @@
 
   .about-bottom-bar {
     align-items: flex-end;
-    gap: 12px;
+    gap: 10px;
   }
 
   .about-mimikyu-deco {

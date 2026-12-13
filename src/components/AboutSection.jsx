@@ -22,17 +22,6 @@ export function AboutSection({ activeQuest, onSelectQuest }) {
         </div>
 
         <div className="about-bottom-bar">
-          <div className="about-mimikyu-deco anim-bob" aria-hidden="true">
-            <img
-              src={ASSETS.mimikyu.src}
-              alt={ASSETS.mimikyu.alt}
-              className="pixel-img"
-              loading="lazy"
-              width={270}
-              height={326}
-            />
-          </div>
-
           <div className="about-interests-row">
             <span className="about-interests-label">SIDE QUESTS:</span>
             {ABOUT_DATA.interests.map((interest) => {
@@ -54,6 +43,17 @@ export function AboutSection({ activeQuest, onSelectQuest }) {
                 </button>
               );
             })}
+          </div>
+
+          <div className="about-mimikyu-deco anim-bob" aria-hidden="true">
+            <img
+              src={ASSETS.mimikyu.src}
+              alt={ASSETS.mimikyu.alt}
+              className="pixel-img"
+              loading="lazy"
+              width={270}
+              height={326}
+            />
           </div>
         </div>
       </div>

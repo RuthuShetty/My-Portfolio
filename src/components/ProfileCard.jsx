@@ -42,7 +42,7 @@ export function ProfileCard() {
         <img
           src={ASSETS.snorlax.src}
           alt={ASSETS.snorlax.alt}
-          className="pixel-img"
+          className="pixel-img anim-bob"
           loading="lazy"
           width={320}
           height={237}
