@@ -17,6 +17,7 @@ import vaporeonImg from '../assets/vaporeon.png';
 import dittoImg from '../assets/ditto.png';
 import cuboneImg from '../assets/cubone.png';
 import snorlaxImg from '../assets/snorlax.png';
+import mimikyuImg from '../assets/mimikyu.png';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
 import calicoCatRealImg from '../assets/calico-cat-real.jpg';
 import heroLandscapeImg from '../assets/background-elements/hero-landscape.png';
@@ -58,6 +59,10 @@ export const ASSETS = {
   snorlax: {
     src: snorlaxImg,
     alt: 'Adorable 16-bit pixel-art sleeping Snorlax lying peacefully on its back',
+  },
+  mimikyu: {
+    src: mimikyuImg,
+    alt: 'Cute shy 16-bit pixel-art Mimikyu wearing its handmade Pikachu disguise',
   },
   siteLogo: {
     src: pokeballLogoImg,

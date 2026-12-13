@@ -178,7 +178,7 @@ export const ABOUT_DATA = {
   heading: 'ABOUT ME',
   paragraphs: [
     "Hey! I'm Ruthu, a Computer Science Engineering student who enjoys exploring technology, building things and learning something new along the way.",
-    "I'm particularly interested in software development, working with data, uncovering patterns, finding meaningful insights and exploring everything i can. I tend to combine creativity with problem-solving, turning ideas into working projects.",
+    "I'm particularly interested in software and front-end development, working with data, uncovering patterns, finding meaningful insights and exploring everything i possibly can. I tend to combine creativity and art with problem-solving, turning my ideas into actual working projects.",
     'Outside of technology, I enjoy gaming, music, art and reading.',
   ],
   interests: ['Gaming', 'Music', 'Art', 'Reading'],

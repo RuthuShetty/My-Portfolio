@@ -1110,19 +1110,40 @@
   gap: 10px;
   font-size: 1.3rem;
   line-height: 1.28;
+  padding-right: clamp(0px, 6vw, 96px);
 }
 
 .about-paragraphs p {
   margin: 0;
 }
 
+.about-bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 26px);
+  padding-top: 10px;
+  border-top: 2px dashed rgba(169, 59, 145, 0.35);
+}
+
+.about-mimikyu-deco {
+  flex-shrink: 0;
+  width: clamp(68px, 6.2vw, 90px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-mimikyu-deco img {
+  width: 100%;
+  height: auto;
+}
+
 .about-interests-row {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 9px;
-  padding-top: 8px;
-  border-top: 2px dashed rgba(169, 59, 145, 0.35);
 }
 
 .about-interests-label {
@@ -1555,6 +1576,19 @@
     width: 152px;
     padding-top: 12px;
     margin-right: 2px;
+  }
+
+  .about-paragraphs {
+    padding-right: 0;
+  }
+
+  .about-bottom-bar {
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .about-mimikyu-deco {
+    width: 66px;
   }
 
   .footer-inner {

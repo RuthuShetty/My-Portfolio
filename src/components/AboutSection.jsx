@@ -1,5 +1,6 @@
 import React from 'react';
 import { BookOpen, Gamepad2, Music, Palette } from 'lucide-react';
+import { ASSETS } from '../config/assets';
 import { ABOUT_DATA } from '../config/portfolioData';
 import { RetroCard } from './RetroCard';
 
@@ -20,27 +21,40 @@ export function AboutSection({ activeQuest, onSelectQuest }) {
           ))}
         </div>
 
-        <div className="about-interests-row">
-          <span className="about-interests-label">SIDE QUESTS:</span>
-          {ABOUT_DATA.interests.map((interest) => {
-            const Icon = INTEREST_ICONS[interest] || Gamepad2;
-            const isActive = activeQuest === interest;
-            return (
-              <button
-                key={interest}
-                type="button"
-                onClick={(e) => onSelectQuest(interest, e.currentTarget)}
-                aria-haspopup="dialog"
-                aria-expanded={isActive}
-                className={`interest-badge interest-badge--interactive ${
-                  isActive ? 'is-selected' : ''
-                }`}
-              >
-                <Icon size={15} aria-hidden="true" />
-                <span>{interest}</span>
-              </button>
-            );
-          })}
+        <div className="about-bottom-bar">
+          <div className="about-mimikyu-deco anim-bob" aria-hidden="true">
+            <img
+              src={ASSETS.mimikyu.src}
+              alt={ASSETS.mimikyu.alt}
+              className="pixel-img"
+              loading="lazy"
+              width={270}
+              height={326}
+            />
+          </div>
+
+          <div className="about-interests-row">
+            <span className="about-interests-label">SIDE QUESTS:</span>
+            {ABOUT_DATA.interests.map((interest) => {
+              const Icon = INTEREST_ICONS[interest] || Gamepad2;
+              const isActive = activeQuest === interest;
+              return (
+                <button
+                  key={interest}
+                  type="button"
+                  onClick={(e) => onSelectQuest(interest, e.currentTarget)}
+                  aria-haspopup="dialog"
+                  aria-expanded={isActive}
+                  className={`interest-badge interest-badge--interactive ${
+                    isActive ? 'is-selected' : ''
+                  }`}
+                >
+                  <Icon size={15} aria-hidden="true" />
+                  <span>{interest}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </RetroCard>
