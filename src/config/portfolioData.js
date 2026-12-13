@@ -184,6 +184,33 @@ export const ABOUT_DATA = {
   interests: ['Gaming', 'Music', 'Art', 'Reading'],
 };
 
+export const SIDE_QUEST_POKEDEX = {
+  Gaming: {
+    id: 'gaming',
+    label: 'Gaming',
+    src: '/assets/gaming-pokedex.png',
+    alt: 'Red pixel-art Gaming Pokédex showcasing favorite games',
+  },
+  Music: {
+    id: 'music',
+    label: 'Music',
+    src: '/assets/music-pokedex.png',
+    alt: 'Red pixel-art Music Pokédex showcasing favorite albums and tracks',
+  },
+  Art: {
+    id: 'art',
+    label: 'Art',
+    src: '/assets/art-pokedex.png',
+    alt: 'Red pixel-art Art Pokédex showcasing artwork and crafts',
+  },
+  Reading: {
+    id: 'reading',
+    label: 'Reading',
+    src: '/assets/reading-pokedex.png',
+    alt: 'Red pixel-art Reading Pokédex showcasing favorite books and manga',
+  },
+};
+
 export const SECRET_CAT_DATA = {
   heading: 'YOU FOUND THE SECRET!!',
   subheading: 'Meet my little companion.',

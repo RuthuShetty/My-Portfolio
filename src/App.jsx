@@ -9,6 +9,7 @@ import { ProfileCard } from './components/ProfileCard';
 import { ProjectsCard } from './components/ProjectsCard';
 import { ResumeModal } from './components/ResumeModal';
 import { SecretCatSection } from './components/SecretCatSection';
+import { SideQuestModal } from './components/SideQuestModal';
 import { SkillsCard } from './components/SkillsCard';
 import { ToolkitCard } from './components/ToolkitCard';
 
@@ -16,7 +17,14 @@ export default function App() {
   const [secretUnlocked, setSecretUnlocked] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [activeQuest, setActiveQuest] = useState(null);
   const resumeTriggerRef = useRef(null);
+  const questTriggerRef = useRef(null);
+
+  const handleSelectQuest = (questKey, triggerEl) => {
+    questTriggerRef.current = triggerEl || null;
+    setActiveQuest(questKey);
+  };
 
   // Track which anchor section is currently in view for active nav indicator
   useEffect(() => {
@@ -113,7 +121,7 @@ export default function App() {
 
         {/* Dedicated About Me section */}
         <div className="dashboard-row dashboard-row--full">
-          <AboutSection />
+          <AboutSection activeQuest={activeQuest} onSelectQuest={handleSelectQuest} />
         </div>
 
         {/* Easter egg Secret Cat section */}
@@ -129,6 +137,12 @@ export default function App() {
         isOpen={resumeOpen}
         onClose={() => setResumeOpen(false)}
         triggerRef={resumeTriggerRef}
+      />
+
+      <SideQuestModal
+        activeQuest={activeQuest}
+        onClose={() => setActiveQuest(null)}
+        triggerRef={questTriggerRef}
       />
     </div>
   );

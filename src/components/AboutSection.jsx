@@ -10,7 +10,7 @@ const INTEREST_ICONS = {
   Reading: BookOpen,
 };
 
-export function AboutSection() {
+export function AboutSection({ activeQuest, onSelectQuest }) {
   return (
     <RetroCard id="about-me" title={ABOUT_DATA.heading} delayMs={120}>
       <div className="about-body">
@@ -24,11 +24,21 @@ export function AboutSection() {
           <span className="about-interests-label">SIDE QUESTS:</span>
           {ABOUT_DATA.interests.map((interest) => {
             const Icon = INTEREST_ICONS[interest] || Gamepad2;
+            const isActive = activeQuest === interest;
             return (
-              <span key={interest} className="interest-badge">
+              <button
+                key={interest}
+                type="button"
+                onClick={(e) => onSelectQuest(interest, e.currentTarget)}
+                aria-haspopup="dialog"
+                aria-expanded={isActive}
+                className={`interest-badge interest-badge--interactive ${
+                  isActive ? 'is-selected' : ''
+                }`}
+              >
                 <Icon size={15} aria-hidden="true" />
                 <span>{interest}</span>
-              </span>
+              </button>
             );
           })}
         </div>
