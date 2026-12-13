@@ -16,6 +16,7 @@ import jigglypuffImg from '../assets/jigglypuff.png';
 import vaporeonImg from '../assets/vaporeon.png';
 import dittoImg from '../assets/ditto.png';
 import cuboneImg from '../assets/cubone.png';
+import snorlaxImg from '../assets/snorlax.png';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
 import calicoCatRealImg from '../assets/calico-cat-real.jpg';
 import heroLandscapeImg from '../assets/background-elements/hero-landscape.png';
@@ -53,6 +54,10 @@ export const ASSETS = {
   cubone: {
     src: cuboneImg,
     alt: 'Cute 16-bit pixel-art Cubone holding a bone club',
+  },
+  snorlax: {
+    src: snorlaxImg,
+    alt: 'Adorable 16-bit pixel-art sleeping Snorlax lying peacefully on its back',
   },
   siteLogo: {
     src: pokeballLogoImg,
