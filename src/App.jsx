@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { audioManager } from './utils/audioManager';
 import { AboutSection } from './components/AboutSection';
 import { EducationCard } from './components/EducationCard';
@@ -7,6 +7,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProfileCard } from './components/ProfileCard';
 import { ProjectsCard } from './components/ProjectsCard';
+import { ResumeModal } from './components/ResumeModal';
 import { SecretCatSection } from './components/SecretCatSection';
 import { SkillsCard } from './components/SkillsCard';
 import { ToolkitCard } from './components/ToolkitCard';
@@ -14,6 +15,8 @@ import { ToolkitCard } from './components/ToolkitCard';
 export default function App() {
   const [secretUnlocked, setSecretUnlocked] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const resumeTriggerRef = useRef(null);
 
   // Track which anchor section is currently in view for active nav indicator
   useEffect(() => {
@@ -85,6 +88,9 @@ export default function App() {
         secretUnlocked={secretUnlocked}
         onRevealSecret={handleRevealSecret}
         onSelectSection={setActiveSection}
+        resumeOpen={resumeOpen}
+        onOpenResume={() => setResumeOpen(true)}
+        resumeTriggerRef={resumeTriggerRef}
       />
 
       <main className="dashboard-container">
@@ -118,6 +124,12 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <ResumeModal
+        isOpen={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+        triggerRef={resumeTriggerRef}
+      />
     </div>
   );
 }

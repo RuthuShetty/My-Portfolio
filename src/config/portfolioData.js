@@ -10,7 +10,18 @@ export const SITE_LINKS = {
   linkedin: 'https://www.linkedin.com/in/ruthushetty/',
   email: 'mailto:ruthusathish@gmail.com',
   emailAddress: 'ruthusathish@gmail.com',
-  resume: '/resume.pdf',
+  resume: '/Ruthu_S_Resume.pdf',
+};
+
+export const RESUME_DATA = {
+  windowTitle: 'POKÉDEX — RESUME',
+  title: 'RUTHU S — RESUME',
+  description:
+    'A little overview of my education, technical skills, projects and experience.',
+  viewLabel: 'VIEW RESUME',
+  downloadLabel: 'DOWNLOAD RESUME',
+  filePath: SITE_LINKS.resume,
+  fileName: 'Ruthu_S_Resume.pdf',
 };
 
 export const BIRTHDATE = {
@@ -34,7 +45,7 @@ export const NAV_ITEMS = [
   {
     id: 'resume',
     label: 'Resume',
-    type: 'external',
+    type: 'resume',
     href: SITE_LINKS.resume,
     tooltip: 'click to see my resume',
   },
@@ -84,13 +95,12 @@ export const PROFILE_DATA = {
 export const SKILLS_DATA = {
   heading: 'SKILL TREE',
   skills: [
-    'Frontend / Backend Development',
-    'Web Development',
+    'Full-Stack Development',
     'API Integration',
-    'Data Analysis / Data Pipelining',
+    'Cybersecurity Fundamentals',
     'ETL Workflows',
     'Exploratory Data Analysis (EDA)',
-    'Database Management',
+    'Computer Networks',
     'Analytical / Creative Thinking',
     'Problem Solving',
     'Open to New Perspectives',
@@ -122,16 +132,14 @@ export const TOOLKIT_DATA = {
     {
       name: 'Domain & Other Skills',
       items: [
-        'Database Management Systems (DBMS)',
-        'Computer Networks',
-        'Software Development',
-        'Full-Stack Development',
-        'Data Engineering',
-        'ETL Pipelines',
-        'Exploratory Data Analysis (EDA)',
-        'Statistical Analysis',
-        'REST API Integration',
+        'Data Pipelines',
+        'Data Cleaning',
+        'Database Management',
         'Data Visualization',
+        'Cybersecurity Fundamentals',
+        'Authentication & Access Control',
+        'Statistical Analysis',
+        'Linux (Learning)',
       ],
     },
   ],

@@ -4,7 +4,15 @@ import { NAV_ITEMS, SITE_LINKS } from '../config/portfolioData';
 import { AudioControls } from './AudioControls';
 import { SiteLogo } from './PixelIcons';
 
-export function Navbar({ activeSection, secretUnlocked, onRevealSecret, onSelectSection }) {
+export function Navbar({
+  activeSection,
+  secretUnlocked,
+  onRevealSecret,
+  onSelectSection,
+  resumeOpen,
+  onOpenResume,
+  resumeTriggerRef,
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState('');
   const copyTimerRef = useRef(null);
@@ -99,6 +107,20 @@ export function Navbar({ activeSection, secretUnlocked, onRevealSecret, onSelect
                   >
                     {item.label}
                   </a>
+                )}
+
+                {item.type === 'resume' && (
+                  <button
+                    ref={resumeTriggerRef}
+                    type="button"
+                    onClick={onOpenResume}
+                    aria-haspopup="dialog"
+                    aria-expanded={resumeOpen}
+                    title={item.tooltip}
+                    className={`nav-link-btn ${resumeOpen ? 'is-active' : ''}`}
+                  >
+                    {item.label}
+                  </button>
                 )}
 
                 {item.type === 'external' && (
