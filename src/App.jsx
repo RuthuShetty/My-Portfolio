@@ -111,37 +111,27 @@ export default function App() {
         resumeTriggerRef={resumeTriggerRef}
       />
 
-      <main className="dashboard-container">
-        {/* Row 1: Hello, Trainer!! (left) + Skill Tree (right) */}
-        <div className="dashboard-row dashboard-row--top">
-          <ProfileCard />
-          <SkillsCard />
-        </div>
+      <main className="dashboard-container dashboard-grid">
+        {/* Row 1: Hello, Trainer!! (col 1) + Skill Tree (col 2) */}
+        <ProfileCard />
+        <SkillsCard />
 
-        {/* Row 2: My Toolkit (left) + Player Records (right) */}
-        <div className="dashboard-row dashboard-row--mid">
-          <ToolkitCard />
-          <EducationCard />
-        </div>
+        {/* Row 2: My Toolkit (col 1) + Player Records (col 2) */}
+        <ToolkitCard />
+        <EducationCard />
 
-        {/* Row 3: Pokédex (Projects) + To-Do-List side by side */}
-        <div className="dashboard-row dashboard-row--projects">
-          <ProjectsCard />
-          <TodoCard />
-        </div>
+        {/* Row 3: Pokédex (Projects) (col 1) + To-Do-List (col 2) */}
+        <ProjectsCard />
+        <TodoCard />
 
         {/* Dedicated About Me section */}
-        <div className="dashboard-row dashboard-row--full">
-          <AboutSection activeQuest={activeQuest} onSelectQuest={handleSelectQuest} />
-        </div>
+        <AboutSection activeQuest={activeQuest} onSelectQuest={handleSelectQuest} />
 
         {/* Trainer Achievements collectible badge collection */}
-        <div className="dashboard-row dashboard-row--full">
-          <AchievementsCard
-            activeAchievement={activeAchievement}
-            onSelectAchievement={handleSelectAchievement}
-          />
-        </div>
+        <AchievementsCard
+          activeAchievement={activeAchievement}
+          onSelectAchievement={handleSelectAchievement}
+        />
 
         {/* Easter egg Secret Cat section */}
         <SecretCatSection

@@ -102,31 +102,19 @@ button {
   max-width: none;
   margin: 0 auto;
   padding: 8px 0 28px;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 1.5vw, 24px);
 }
 
-.dashboard-row {
+.dashboard-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(18px, 1.5vw, 24px);
   align-items: stretch;
 }
 
-.dashboard-row--top {
-  grid-template-columns: 1.15fr 0.85fr;
-}
-
-.dashboard-row--mid {
-  grid-template-columns: 1fr 1fr;
-}
-
-.dashboard-row--projects {
-  grid-template-columns: 1.45fr 0.75fr;
-}
-
-.dashboard-row--full {
-  grid-template-columns: 1fr;
+#about-me,
+#achievements,
+.secret-cat-section {
+  grid-column: 1 / -1;
 }
 
 /* Scroll anchor offset for sticky navbar */
@@ -135,10 +123,8 @@ button {
 }
 
 @media (max-width: 860px) {
-  .dashboard-row--top,
-  .dashboard-row--mid,
-  .dashboard-row--projects {
-    grid-template-columns: 1fr;
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -155,10 +141,9 @@ button {
 
   .dashboard-container {
     padding: 8px 0 22px;
-    gap: 14px;
   }
 
-  .dashboard-row {
+  .dashboard-grid {
     gap: 14px;
   }
 }
