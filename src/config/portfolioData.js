@@ -169,7 +169,7 @@ export const PROJECT_DATA = {
   project: {
     name: 'Fragmetrics',
     description:
-      'A gaming analytics data pipeline and dashboard, focused on player performance, match analysis and insights',
+      'A gaming analytics data pipeline and dashboard, focused on player performance, match analysis and insights.',
     tags: ['Valorant Analytics', 'Data Pipeline', 'ETL', 'Player Insights'],
   },
 };
