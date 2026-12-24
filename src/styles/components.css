@@ -805,18 +805,56 @@
   transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Sleeping Snorlax inside HELLO, TRAINER!! card */
+/* Sleeping Snorlax & balanced ambient scenery inside HELLO, TRAINER!! card */
 #profile .retro-card-body {
   display: flex;
   flex-direction: column;
 }
 
+.profile-lower-scene {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.profile-ambient-scenery {
+  position: relative;
+  flex: 1;
+  min-width: 120px;
+  min-height: 78px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.profile-ambient-cloud {
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  opacity: 0.65;
+}
+
+.profile-ambient-sparkle {
+  position: absolute;
+  opacity: 0.85;
+}
+
+.profile-ambient-flower {
+  position: absolute;
+  left: 6px;
+  bottom: 2px;
+  opacity: 0.82;
+}
+
 .profile-snorlax-deco {
   position: relative;
   z-index: 1;
-  align-self: flex-end;
-  margin-top: auto;
-  padding-top: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
   margin-right: clamp(2px, 0.5vw, 10px);
   width: clamp(150px, 13.8vw, 206px);
   pointer-events: none;
@@ -918,6 +956,24 @@
 /* ============================================================
    CARD 3: MY TOOLKIT (compact matching reference)
    ============================================================ */
+#toolkit .retro-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.toolkit-sparkle-group {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.82;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .toolkit-categories {
   position: relative;
   z-index: 1;
@@ -1076,6 +1132,13 @@
   flex-wrap: wrap;
 }
 
+.project-ambient-sparkle {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
 .project-name {
   margin: 0;
   font-family: var(--font-body);
@@ -1091,6 +1154,93 @@
   line-height: 1.24;
   color: var(--text-primary);
   max-width: 78ch;
+}
+
+/* ============================================================
+   CARD 5B: TO-DO-LIST (next to Projects)
+   ============================================================ */
+#todo-list .retro-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.todo-list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0 54px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.todo-list-row {
+  max-width: 100%;
+}
+
+.todo-item-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 9px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid var(--card-border-outer);
+  border-radius: 9px;
+  box-shadow: 0 2px 0 var(--card-border-outer);
+  color: var(--text-primary);
+  font-size: 1.28rem;
+  line-height: 1.15;
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.todo-item-btn:hover,
+.todo-item-btn:focus-visible {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--card-border-outer);
+}
+
+.todo-checkbox-box {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 2px solid var(--card-border-outer);
+  border-radius: 5px;
+  color: #ffffff;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.todo-item-btn.is-completed {
+  background: rgba(255, 255, 255, 0.48);
+  border-color: rgba(23, 20, 60, 0.6);
+  color: var(--text-muted);
+}
+
+.todo-item-btn.is-completed .todo-checkbox-box {
+  background: var(--card-header);
+  border-color: var(--card-border-outer);
+}
+
+.todo-item-label {
+  transition: opacity 0.18s ease;
+}
+
+.todo-item-btn.is-completed .todo-item-label {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.78;
 }
 
 /* ============================================================
@@ -1578,9 +1728,18 @@
     padding-right: 82px;
   }
 
+  .profile-lower-scene {
+    padding-top: 12px;
+    gap: 8px;
+  }
+
+  .profile-ambient-scenery {
+    min-width: 82px;
+    min-height: 70px;
+  }
+
   .profile-snorlax-deco {
     width: 152px;
-    padding-top: 12px;
     margin-right: 4px;
   }
 
@@ -1615,27 +1774,189 @@
 }
 
 /* ============================================================
-   POKÉDEX RESUME POPUP MODAL
+   CARD 7: TRAINER ACHIEVEMENTS (Collectible Badges)
    ============================================================ */
-.resume-modal-backdrop {
+.achievements-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.achievements-subtitle {
+  margin: 0;
+  font-size: 1.24rem;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.achievement-grid-cell {
+  display: flex;
+}
+
+.achievement-badge-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  text-align: left;
+  background: linear-gradient(180deg, #ffffff 0%, #f5e6ff 100%);
+  border: 2.5px solid var(--card-border-outer);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    0 3px 0 var(--card-border-outer);
+  color: var(--text-primary);
+  transition:
+    transform 0.18s ease,
+    background 0.2s ease,
+    box-shadow 0.18s ease;
+}
+
+.achievement-badge-btn:hover,
+.achievement-badge-btn:focus-visible,
+.achievement-badge-btn.is-selected {
+  background: linear-gradient(180deg, #fffbe2 0%, #ffea9f 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    0 5px 0 var(--card-border-outer);
+}
+
+.achievement-badge-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    0 1px 0 var(--card-border-outer);
+}
+
+.achievement-icon-slot {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  border: 2px solid var(--card-border-outer);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px var(--card-border-pink);
+}
+
+.achievement-badge-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.achievement-badge-name {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.achievement-badge-hint {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1;
+  color: var(--card-header-dark);
+}
+
+@media (max-width: 600px) {
+  .achievements-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ============================================================
+   UNIFIED PIXEL POPUP & MODAL SYSTEM
+   ============================================================ */
+@keyframes pixelModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pixel-popover-enter {
+  animation: pixelModalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pixel-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 120;
-  background: rgba(23, 20, 60, 0.58);
-  backdrop-filter: blur(3px);
+  z-index: 130;
+  background: rgba(14, 14, 34, 0.8);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: pixelBackdropFade 0.2s ease;
 }
 
-.resume-modal-card {
+@keyframes pixelBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pixel-modal-dialog {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  animation: pixelModalEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pixel-modal-dialog:focus {
+  outline: none;
+}
+
+.pixel-modal-dialog--window {
   width: 100%;
   max-width: 520px;
-  animation: resumeModalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.resume-modal-card:hover {
+.pixel-modal-dialog--achievement {
+  max-width: 480px;
+}
+
+.pixel-modal-dialog--pokedex {
+  width: min(92vw, 880px, calc((100vh - 48px) * 1024 / 766));
+  height: min(calc(100vh - 48px), calc(92vw * 766 / 1024), calc(880px * 766 / 1024));
+  background: transparent;
+  border: none;
+}
+
+.resume-modal-card,
+.achievement-modal-card {
+  width: 100%;
+}
+
+.resume-modal-card:hover,
+.achievement-modal-card:hover {
   transform: none;
 }
 
@@ -1653,7 +1974,8 @@
   outline-offset: 1px;
 }
 
-.resume-modal-body {
+.resume-modal-body,
+.achievement-modal-body {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1697,22 +2019,67 @@
   background: #5de88a;
 }
 
-.resume-modal-screen {
+.achievement-modal-tag {
+  margin-left: auto;
+  padding: 2px 9px;
+  background: #fff9d6;
+  border: 2px solid var(--card-border-outer);
+  border-radius: 999px;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  color: var(--text-primary);
+  box-shadow: 0 2px 0 var(--card-border-outer);
+}
+
+.resume-modal-screen,
+.achievement-modal-screen {
   position: relative;
   z-index: 1;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   border: 3px solid var(--card-border-outer);
   border-radius: 12px;
   padding: 16px 18px;
   box-shadow:
     inset 0 0 0 3px var(--card-border-lavender),
     0 3px 0 var(--card-border-outer);
+}
+
+.resume-modal-screen {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.resume-modal-title {
+.achievement-modal-screen {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.achievement-modal-icon-frame {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffe9f5 0%, #f1deff 100%);
+  border: 2.5px solid var(--card-border-outer);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    0 3px 0 var(--card-border-outer);
+}
+
+.achievement-modal-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-modal-title,
+.achievement-modal-name {
   margin: 0;
   font-family: var(--font-pixel);
   font-size: clamp(0.84rem, 1.4vw, 1.02rem);
@@ -1721,7 +2088,8 @@
   letter-spacing: 0.03em;
 }
 
-.resume-modal-desc {
+.resume-modal-desc,
+.achievement-modal-desc {
   margin: 0;
   font-size: 1.28rem;
   line-height: 1.25;
@@ -1787,73 +2155,6 @@
   outline-offset: 2px;
 }
 
-@keyframes resumeModalPop {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (max-width: 600px) {
-  .resume-modal-screen {
-    padding: 13px 14px;
-  }
-
-  .resume-modal-actions {
-    flex-direction: column;
-  }
-
-  .resume-action-btn {
-    flex: none;
-    width: 100%;
-    font-size: 0.6rem;
-    padding: 10px 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .resume-modal-card,
-  .pokedex-modal-dialog {
-    animation: none;
-  }
-}
-
-/* ============================================================
-   SIDE QUEST POKÉDEX POPUP MODAL
-   ============================================================ */
-.pokedex-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 130;
-  background: rgba(10, 10, 22, 0.88);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  overflow-y: auto;
-}
-
-.pokedex-modal-dialog {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: min(92vw, 880px, calc((100vh - 48px) * 1024 / 766));
-  height: min(calc(100vh - 48px), calc(92vw * 766 / 1024), calc(880px * 766 / 1024));
-  background: transparent;
-  border: none;
-  animation: resumeModalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.pokedex-modal-dialog:focus {
-  outline: none;
-}
-
 .pokedex-modal-img {
   display: block;
   width: 100%;
@@ -1869,12 +2170,41 @@
 }
 
 @media (max-width: 600px) {
-  .pokedex-modal-backdrop {
+  .pixel-modal-backdrop {
     padding: 16px;
   }
 
-  .pokedex-modal-dialog {
+  .pixel-modal-dialog--pokedex {
     width: min(calc(100vw - 32px), calc((100vh - 32px) * 1024 / 766));
     height: min(calc(100vh - 32px), calc((100vw - 32px) * 766 / 1024));
+  }
+
+  .resume-modal-screen,
+  .achievement-modal-screen {
+    padding: 13px 14px;
+  }
+
+  .achievement-modal-screen {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .resume-modal-actions {
+    flex-direction: column;
+  }
+
+  .resume-action-btn {
+    flex: none;
+    width: 100%;
+    font-size: 0.6rem;
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-modal-backdrop,
+  .pixel-modal-dialog,
+  .pixel-popover-enter {
+    animation: none;
   }
 }

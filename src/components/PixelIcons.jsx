@@ -300,3 +300,81 @@ export function HandheldConsoleSvg({ className = '' }) {
     </svg>
   );
 }
+
+const BADGE_ICON_MAP = {
+  'first-steps': () => (
+    <>
+      <rect x="5" y="15" width="7" height="5" fill="#FF78B8" stroke="#17143C" strokeWidth="1.5" />
+      <rect x="5" y="18" width="9" height="3" fill="#FFD83D" stroke="#17143C" strokeWidth="1.5" />
+      <rect x="13" y="9" width="6" height="5" fill="#B78BFF" stroke="#17143C" strokeWidth="1.5" />
+      <rect x="13" y="12" width="8" height="3" fill="#FFD83D" stroke="#17143C" strokeWidth="1.5" />
+      <path d="M9 3l1 2.2 2.4.3-1.8 1.6.4 2.3L9 8.2 7 9.4l.4-2.3L5.6 5.5 8 5.2z" fill="#FFD83D" stroke="#17143C" strokeWidth="1.2" />
+    </>
+  ),
+  'code-explorer': () => (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" fill="#438CF5" stroke="#17143C" strokeWidth="1.6" />
+      <rect x="5" y="6" width="14" height="12" fill="#17143C" />
+      <path d="M9 9.5L6.8 12 9 14.5M15 9.5L17.2 12 15 14.5M13 8.8l-2 6.4" stroke="#FFD83D" strokeWidth="1.6" strokeLinecap="square" fill="none" />
+    </>
+  ),
+  'data-detective': () => (
+    <>
+      <rect x="4" y="14" width="3" height="6" fill="#FF78B8" stroke="#17143C" strokeWidth="1.4" />
+      <rect x="8.5" y="10" width="3" height="10" fill="#B78BFF" stroke="#17143C" strokeWidth="1.4" />
+      <rect x="13" y="12" width="3" height="8" fill="#616FE6" stroke="#17143C" strokeWidth="1.4" />
+      <circle cx="13" cy="8.5" r="4.5" fill="#DDF1FF" stroke="#17143C" strokeWidth="1.6" />
+      <line x1="16.4" y1="11.8" x2="20.5" y2="16" stroke="#17143C" strokeWidth="2.4" strokeLinecap="square" />
+    </>
+  ),
+  'project-builder': () => (
+    <>
+      <rect x="4" y="8" width="16" height="12" rx="2" fill="#FFD83D" stroke="#17143C" strokeWidth="1.6" />
+      <rect x="7" y="11" width="10" height="6" fill="#FFE0F0" stroke="#17143C" strokeWidth="1.3" />
+      <rect x="9" y="4" width="6" height="4" fill="#FF78B8" stroke="#17143C" strokeWidth="1.5" />
+      <rect x="11" y="12.5" width="2" height="3" fill="#A93B91" />
+    </>
+  ),
+  'team-player': () => (
+    <>
+      <circle cx="8" cy="8" r="3" fill="#FF78B8" stroke="#17143C" strokeWidth="1.5" />
+      <path d="M3.5 18c0-3 2-5 4.5-5s4.5 2 4.5 5z" fill="#FF99CB" stroke="#17143C" strokeWidth="1.5" />
+      <circle cx="16" cy="8" r="3" fill="#B78BFF" stroke="#17143C" strokeWidth="1.5" />
+      <path d="M11.5 18c0-3 2-5 4.5-5s4.5 2 4.5 5z" fill="#D2B6FF" stroke="#17143C" strokeWidth="1.5" />
+      <path d="M12 4.2l.8 1.5 1.6.2-1.2 1.1.3 1.6L12 7.8l-1.5.8.3-1.6-1.2-1.1 1.6-.2z" fill="#FFD83D" stroke="#17143C" strokeWidth="1.1" />
+    </>
+  ),
+  'creative-mind': () => (
+    <>
+      <path d="M12 3C6.8 3 3 6.8 3 11.8c0 4.5 3.6 8.2 8.2 8.2 1.6 0 2.6-1 2.6-2.2 0-.9-.5-1.6-.5-2.3 0-.9.7-1.6 1.8-1.6h1.6c2.6 0 4.3-1.8 4.3-4.4C21 5.8 17 3 12 3z" fill="#FFE6B3" stroke="#17143C" strokeWidth="1.6" />
+      <circle cx="8" cy="9" r="1.5" fill="#FF4B72" stroke="#17143C" strokeWidth="1" />
+      <circle cx="12" cy="7" r="1.5" fill="#FFD83D" stroke="#17143C" strokeWidth="1" />
+      <circle cx="16" cy="9" r="1.5" fill="#616FE6" stroke="#17143C" strokeWidth="1" />
+      <circle cx="8.5" cy="13.5" r="1.5" fill="#5DE88A" stroke="#17143C" strokeWidth="1" />
+    </>
+  ),
+  'community-contributor': () => (
+    <>
+      <rect x="11" y="10" width="2" height="10" fill="#2E7D32" stroke="#17143C" strokeWidth="1" />
+      <path d="M11 14c-3.2 0-5.5-2-5.5-4.5 2.6 0 4.8 1.4 5.5 4.5z" fill="#5CC256" stroke="#17143C" strokeWidth="1.4" />
+      <path d="M13 13c3.2 0 5.5-2 5.5-4.5-2.6 0-4.8 1.4-5.5 4.5z" fill="#5CC256" stroke="#17143C" strokeWidth="1.4" />
+      <path d="M12 3.5c1.1-1.3 3.2-1.2 4.1.1.8 1.2.4 2.8-.8 3.9L12 10.4 8.7 7.5C7.5 6.4 7.1 4.8 7.9 3.6c.9-1.3 3-1.4 4.1-.1z" fill="#FF78B8" stroke="#17143C" strokeWidth="1.4" />
+    </>
+  ),
+};
+
+export function AchievementBadgeIcon({ iconId, size = 32, className = '' }) {
+  const renderArt = BADGE_ICON_MAP[iconId] || BADGE_ICON_MAP['first-steps'];
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      shapeRendering="crispEdges"
+      className={className}
+      aria-hidden="true"
+    >
+      {renderArt()}
+    </svg>
+  );
+}

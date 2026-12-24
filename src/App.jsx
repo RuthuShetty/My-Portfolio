@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { audioManager } from './utils/audioManager';
 import { AboutSection } from './components/AboutSection';
+import { AchievementModal } from './components/AchievementModal';
+import { AchievementsCard } from './components/AchievementsCard';
 import { EducationCard } from './components/EducationCard';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -11,6 +13,7 @@ import { ResumeModal } from './components/ResumeModal';
 import { SecretCatSection } from './components/SecretCatSection';
 import { SideQuestModal } from './components/SideQuestModal';
 import { SkillsCard } from './components/SkillsCard';
+import { TodoCard } from './components/TodoCard';
 import { ToolkitCard } from './components/ToolkitCard';
 
 export default function App() {
@@ -18,12 +21,19 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('');
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeQuest, setActiveQuest] = useState(null);
+  const [activeAchievement, setActiveAchievement] = useState(null);
   const resumeTriggerRef = useRef(null);
   const questTriggerRef = useRef(null);
+  const achievementTriggerRef = useRef(null);
 
   const handleSelectQuest = (questKey, triggerEl) => {
     questTriggerRef.current = triggerEl || null;
     setActiveQuest(questKey);
+  };
+
+  const handleSelectAchievement = (achievementItem, triggerEl) => {
+    achievementTriggerRef.current = triggerEl || null;
+    setActiveAchievement(achievementItem);
   };
 
   // Track which anchor section is currently in view for active nav indicator
@@ -114,14 +124,23 @@ export default function App() {
           <EducationCard />
         </div>
 
-        {/* Row 3: Pokédex (Projects) full width */}
-        <div className="dashboard-row dashboard-row--full">
+        {/* Row 3: Pokédex (Projects) + To-Do-List side by side */}
+        <div className="dashboard-row dashboard-row--projects">
           <ProjectsCard />
+          <TodoCard />
         </div>
 
         {/* Dedicated About Me section */}
         <div className="dashboard-row dashboard-row--full">
           <AboutSection activeQuest={activeQuest} onSelectQuest={handleSelectQuest} />
+        </div>
+
+        {/* Trainer Achievements collectible badge collection */}
+        <div className="dashboard-row dashboard-row--full">
+          <AchievementsCard
+            activeAchievement={activeAchievement}
+            onSelectAchievement={handleSelectAchievement}
+          />
         </div>
 
         {/* Easter egg Secret Cat section */}
@@ -143,6 +162,12 @@ export default function App() {
         activeQuest={activeQuest}
         onClose={() => setActiveQuest(null)}
         triggerRef={questTriggerRef}
+      />
+
+      <AchievementModal
+        achievement={activeAchievement}
+        onClose={() => setActiveAchievement(null)}
+        triggerRef={achievementTriggerRef}
       />
     </div>
   );

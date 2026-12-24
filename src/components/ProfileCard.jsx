@@ -2,6 +2,7 @@ import React from 'react';
 import { ASSETS } from '../config/assets';
 import { PROFILE_DATA } from '../config/portfolioData';
 import { LevelProgressBar } from './LevelProgressBar';
+import { FlowerCluster, PixelCloud, PixelStar } from './PixelIcons';
 import { RetroCard } from './RetroCard';
 
 export function ProfileCard() {
@@ -35,18 +36,41 @@ export function ProfileCard() {
 
       <LevelProgressBar />
 
-      <div className="profile-snorlax-deco" aria-hidden="true">
-        <span className="snorlax-zzz snorlax-zzz--1 anim-zzz">Z</span>
-        <span className="snorlax-zzz snorlax-zzz--2 anim-zzz">Z</span>
-        <span className="snorlax-zzz snorlax-zzz--3 anim-zzz">z</span>
-        <img
-          src={ASSETS.snorlax.src}
-          alt={ASSETS.snorlax.alt}
-          className="pixel-img anim-bob"
-          loading="lazy"
-          width={360}
-          height={218}
-        />
+      <div className="profile-lower-scene">
+        <div className="profile-ambient-scenery" aria-hidden="true">
+          <span className="profile-ambient-cloud anim-cloud-slow">
+            <PixelCloud width={56} />
+          </span>
+          <span
+            className="profile-ambient-sparkle anim-twinkle"
+            style={{ top: '2px', left: '66px' }}
+          >
+            <PixelStar size={11} fill="#FFD83D" />
+          </span>
+          <span
+            className="profile-ambient-sparkle anim-twinkle"
+            style={{ top: '18px', left: '112px', animationDelay: '0.9s' }}
+          >
+            <PixelStar size={9} fill="#FF78B8" />
+          </span>
+          <span className="profile-ambient-flower">
+            <FlowerCluster color="#FF8DC7" />
+          </span>
+        </div>
+
+        <div className="profile-snorlax-deco" aria-hidden="true">
+          <span className="snorlax-zzz snorlax-zzz--1 anim-zzz">Z</span>
+          <span className="snorlax-zzz snorlax-zzz--2 anim-zzz">Z</span>
+          <span className="snorlax-zzz snorlax-zzz--3 anim-zzz">z</span>
+          <img
+            src={ASSETS.snorlax.src}
+            alt={ASSETS.snorlax.alt}
+            className="pixel-img anim-breathe"
+            loading="lazy"
+            width={360}
+            height={218}
+          />
+        </div>
       </div>
     </RetroCard>
   );

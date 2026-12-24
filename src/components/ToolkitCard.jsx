@@ -2,6 +2,7 @@ import React from 'react';
 import { Code2, Workflow, Wrench } from 'lucide-react';
 import { ASSETS } from '../config/assets';
 import { TOOLKIT_DATA } from '../config/portfolioData';
+import { PixelStar } from './PixelIcons';
 import { RetroCard } from './RetroCard';
 
 const CATEGORY_ICONS = {
@@ -43,6 +44,18 @@ export function ToolkitCard() {
             </div>
           );
         })}
+      </div>
+
+      <div className="toolkit-sparkle-group" aria-hidden="true">
+        <span className="anim-twinkle" style={{ display: 'inline-block' }}>
+          <PixelStar size={12} fill="#FFD83D" />
+        </span>
+        <span
+          className="anim-twinkle"
+          style={{ display: 'inline-block', animationDelay: '0.8s' }}
+        >
+          <PixelStar size={10} fill="#B78BFF" />
+        </span>
       </div>
 
       <div className="toolkit-cubone-deco anim-bob" aria-hidden="true">

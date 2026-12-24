@@ -49,6 +49,12 @@ export function ProjectsCard() {
           <div className="project-title-row">
             <SiteLogo size={28} />
             <h3 className="project-name">{project.name}</h3>
+            <span
+              className="project-ambient-sparkle anim-twinkle"
+              aria-hidden="true"
+            >
+              <PixelStar size={13} fill="#FFD83D" />
+            </span>
           </div>
 
           <p className="project-description">{project.description}</p>

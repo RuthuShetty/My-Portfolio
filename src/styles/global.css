@@ -121,6 +121,10 @@ button {
   grid-template-columns: 1fr 1fr;
 }
 
+.dashboard-row--projects {
+  grid-template-columns: 1.45fr 0.75fr;
+}
+
 .dashboard-row--full {
   grid-template-columns: 1fr;
 }
@@ -132,7 +136,8 @@ button {
 
 @media (max-width: 860px) {
   .dashboard-row--top,
-  .dashboard-row--mid {
+  .dashboard-row--mid,
+  .dashboard-row--projects {
     grid-template-columns: 1fr;
   }
 }

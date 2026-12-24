@@ -1,59 +1,22 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Download, ExternalLink } from 'lucide-react';
 import { RESUME_DATA } from '../config/portfolioData';
 import { PokeballIcon, SiteLogo } from './PixelIcons';
+import { PixelModal } from './PixelModal';
 
 export function ResumeModal({ isOpen, onClose, triggerRef }) {
   const viewBtnRef = useRef(null);
-  const wasOpenRef = useRef(false);
-
-  useEffect(() => {
-    if (isOpen) {
-      wasOpenRef.current = true;
-      const timer = setTimeout(() => {
-        viewBtnRef.current?.focus();
-      }, 20);
-
-      const handleKeyDown = (e) => {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          onClose();
-        }
-      };
-
-      window.addEventListener('keydown', handleKeyDown);
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener('keydown', handleKeyDown);
-      };
-    }
-
-    if (wasOpenRef.current) {
-      wasOpenRef.current = false;
-      triggerRef?.current?.focus();
-    }
-  }, [isOpen, onClose, triggerRef]);
-
-  if (!isOpen) {
-    return null;
-  }
 
   return (
-    <div
-      className="resume-modal-backdrop"
-      data-sfx-skip="true"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose();
-        }
-      }}
+    <PixelModal
+      isOpen={isOpen}
+      onClose={onClose}
+      triggerRef={triggerRef}
+      initialFocusRef={viewBtnRef}
+      ariaLabelledBy="resume-modal-title"
+      dialogClassName="pixel-modal-dialog--window"
     >
-      <section
-        className="retro-card sheen-card resume-modal-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="resume-modal-title"
-      >
+      <section className="retro-card sheen-card resume-modal-card">
         <header className="retro-card-header">
           <div className="retro-card-title-wrap">
             <SiteLogo size={22} />
@@ -121,6 +84,6 @@ export function ResumeModal({ isOpen, onClose, triggerRef }) {
           </div>
         </div>
       </section>
-    </div>
+    </PixelModal>
   );
 }

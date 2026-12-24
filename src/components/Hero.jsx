@@ -178,7 +178,7 @@ export function Hero() {
               <img
                 src={ASSETS.calicoCatPixel.src}
                 alt={ASSETS.calicoCatPixel.alt}
-                className="pixel-img"
+                className="pixel-img anim-breathe"
               />
             </div>
           </div>

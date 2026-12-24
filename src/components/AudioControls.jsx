@@ -25,8 +25,18 @@ export function AudioControls() {
         setMixerOpen(false);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMixerOpen(false);
+      }
+    };
     document.addEventListener('pointerdown', handleOutside);
-    return () => document.removeEventListener('pointerdown', handleOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [mixerOpen]);
 
   const musicPct = Math.round(audioState.musicVolume * 100);
@@ -124,7 +134,7 @@ export function AudioControls() {
 
       {mixerOpen && (
         <div
-          className="audio-mixer-popover"
+          className="audio-mixer-popover pixel-popover-enter"
           role="dialog"
           aria-label="Audio volume settings"
         >

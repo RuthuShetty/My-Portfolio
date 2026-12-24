@@ -29,6 +29,26 @@ export function Navbar({
     };
   }, []);
 
+  useEffect(() => {
+    if (!copiedEmail) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setCopiedEmail('');
+      }
+    };
+    const handlePointerDown = (e) => {
+      if (!e.target.closest('.sticky-nav-outer')) {
+        setCopiedEmail('');
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [copiedEmail]);
+
   const handleAboutClick = (e) => {
     e.preventDefault();
     onSelectSection('about-me');
@@ -168,7 +188,7 @@ export function Navbar({
       </nav>
 
       {copiedEmail && (
-        <div role="status" aria-live="polite" className="nav-copy-toast">
+        <div role="status" aria-live="polite" className="nav-copy-toast pixel-popover-enter">
           <Check size={15} aria-hidden="true" />
           <span>Copied email: {copiedEmail}</span>
         </div>

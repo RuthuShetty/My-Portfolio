@@ -169,9 +169,20 @@ export const PROJECT_DATA = {
   project: {
     name: 'Fragmetrics',
     description:
-      'A gaming analytics data pipeline and dashboard for Valorant, focused on player performance, match analysis and insights.',
+      'A gaming analytics data pipeline and dashboard, focused on player performance, match analysis and insights',
     tags: ['Valorant Analytics', 'Data Pipeline', 'ETL', 'Player Insights'],
   },
+};
+
+export const TODO_DATA = {
+  heading: 'TO-DO-LIST',
+  items: [
+    {
+      id: 'linux',
+      label: 'Linux',
+      completed: false,
+    },
+  ],
 };
 
 export const ABOUT_DATA = {
@@ -223,4 +234,54 @@ export const FOOTER_DATA = {
   title: 'thank you for stopping by :3',
   subtitle: 'made with the help of my cat',
   credit: '♫ Background Music: Lost, Then Found! - OMORI OST',
+};
+
+export const ACHIEVEMENTS_DATA = {
+  heading: 'TRAINER ACHIEVEMENTS',
+  subtitle: 'Collectible milestone badges from my journey — click any badge to inspect it.',
+  modalWindowTitle: 'TRAINER ACHIEVEMENTS',
+  items: [
+    {
+      id: 'first-steps',
+      name: 'First Steps',
+      description: 'Started my Computer Science Engineering journey.',
+      icon: 'first-steps',
+    },
+    {
+      id: 'code-explorer',
+      name: 'Code Explorer',
+      description: 'Exploring programming languages and software development.',
+      icon: 'code-explorer',
+    },
+    {
+      id: 'data-detective',
+      name: 'Data Detective',
+      description: 'Exploring data analysis and uncovering meaningful insights.',
+      icon: 'data-detective',
+    },
+    {
+      id: 'project-builder',
+      name: 'Project Builder',
+      description: 'Turning ideas into working projects.',
+      icon: 'project-builder',
+    },
+    {
+      id: 'team-player',
+      name: 'Team Player',
+      description: 'Collaborating and contributing through teamwork.',
+      icon: 'team-player',
+    },
+    {
+      id: 'creative-mind',
+      name: 'Creative Mind',
+      description: 'Combining creativity, artwork and problem-solving.',
+      icon: 'creative-mind',
+    },
+    {
+      id: 'community-contributor',
+      name: 'Community Contributor',
+      description: 'Participating in social initiatives and volunteering through Mudita.',
+      icon: 'community-contributor',
+    },
+  ],
 };
