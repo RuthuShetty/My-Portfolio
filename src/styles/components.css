@@ -1991,8 +1991,8 @@
 }
 
 .pixel-modal-dialog--pokedex {
-  width: min(92vw, 880px, calc((100vh - 48px) * 1024 / 766));
-  height: min(calc(100vh - 48px), calc(92vw * 766 / 1024), calc(880px * 766 / 1024));
+  width: min(92vw, 880px, calc((100vh - 48px) * 1450 / 1085));
+  height: min(calc(100vh - 48px), calc(92vw * 1085 / 1450), calc(880px * 1085 / 1450));
   background: transparent;
   border: none;
 }
@@ -2222,8 +2222,8 @@
   }
 
   .pixel-modal-dialog--pokedex {
-    width: min(calc(100vw - 32px), calc((100vh - 32px) * 1024 / 766));
-    height: min(calc(100vh - 32px), calc((100vw - 32px) * 766 / 1024));
+    width: min(calc(100vw - 32px), calc((100vh - 32px) * 1450 / 1085));
+    height: min(calc(100vh - 32px), calc((100vw - 32px) * 1085 / 1450));
   }
 
   .resume-modal-screen,

@@ -212,7 +212,7 @@ export const SIDE_QUEST_POKEDEX = {
     id: 'art',
     label: 'Art',
     src: '/assets/art-pokedex.png',
-    alt: 'Red pixel-art Art Pokédex showcasing artwork and crafts',
+    alt: 'Pink pixel-art Art Pokédex showcasing artwork and crafts',
   },
   Reading: {
     id: 'reading',
