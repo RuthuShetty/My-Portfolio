@@ -190,6 +190,7 @@ export const ABOUT_DATA = {
   paragraphs: [
     "Hey! I'm Ruthu, a Computer Science Engineering student who enjoys exploring technology, building things and learning something new along the way.",
     "I'm particularly interested in software and front-end development, working with data, uncovering patterns, finding meaningful insights and exploring everything i possibly can. I tend to combine creativity and art with problem-solving, turning my ideas into actual working projects.",
+    'I\'m also part of a college club called "Mudita", contributing as a volunteer as well as the head of one of the subteams \'Content\'. I work alongside people who believe in giving back to society and are dedicated to community service through social initiatives, educational outreach, and volunteering activities while working towards the betterment of society.',
     'Outside of technology, I enjoy gaming, music, art and reading.',
   ],
   interests: ['Gaming', 'Music', 'Art', 'Reading'],
