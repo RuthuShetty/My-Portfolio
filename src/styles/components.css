@@ -1940,6 +1940,29 @@
   }
 }
 
+@keyframes pokedexCenterOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(0.76);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .pixel-popover-enter {
   animation: pixelModalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1995,11 +2018,21 @@
   height: min(calc(100vh - 48px), calc(92vw * 1085 / 1450), calc(880px * 1085 / 1450));
   background: transparent;
   border: none;
+  animation: none;
+}
+
+.pixel-modal-dialog--achievement {
+  animation: none;
 }
 
 .resume-modal-card,
 .achievement-modal-card {
   width: 100%;
+}
+
+.achievement-modal-card {
+  transform-origin: center center;
+  animation: pokedexCenterOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .resume-modal-card:hover,
@@ -2208,6 +2241,8 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
+  transform-origin: center center;
+  animation: pokedexCenterOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
@@ -2251,7 +2286,9 @@
 @media (prefers-reduced-motion: reduce) {
   .pixel-modal-backdrop,
   .pixel-modal-dialog,
-  .pixel-popover-enter {
+  .pixel-popover-enter,
+  .pokedex-modal-img,
+  .achievement-modal-card {
     animation: none;
   }
 }

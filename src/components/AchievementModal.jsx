@@ -13,7 +13,10 @@ export function AchievementModal({ achievement, onClose, triggerRef }) {
       dialogClassName="pixel-modal-dialog--window pixel-modal-dialog--achievement"
     >
       {achievement && (
-        <section className="retro-card sheen-card achievement-modal-card">
+        <section
+          key={achievement.id}
+          className="retro-card sheen-card achievement-modal-card"
+        >
           <header className="retro-card-header">
             <div className="retro-card-title-wrap">
               <SiteLogo size={22} />
