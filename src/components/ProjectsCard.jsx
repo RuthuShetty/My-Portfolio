@@ -30,20 +30,6 @@ export function ProjectsCard() {
 
         <div className="project-mascot-box">
           <div
-            className="anim-twinkle"
-            style={{ position: 'absolute', top: '4px', left: '6px' }}
-            aria-hidden="true"
-          >
-            <PixelStar size={14} fill="#FFD83D" />
-          </div>
-          <div
-            className="anim-twinkle"
-            style={{ position: 'absolute', bottom: '12px', left: '0px', animationDelay: '0.7s' }}
-            aria-hidden="true"
-          >
-            <PixelStar size={11} fill="#FF78B8" />
-          </div>
-          <div
             className="anim-bob"
             style={{ position: 'absolute', top: '0px', right: '10px', color: '#4B3A78' }}
             aria-hidden="true"
