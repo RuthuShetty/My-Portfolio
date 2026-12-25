@@ -125,7 +125,18 @@
 }
 
 /* Iridescent Holographic Card Sheen Sweep
-   Enters bottom-right -> upper-left on hover, smoothly reverses on leave */
+   Plays once (bottom-right -> upper-left) on cursor entry; hides immediately on leave */
+@keyframes holographicSheenSweep {
+  0% {
+    opacity: 1;
+    transform: translate3d(0%, 0%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-66.666%, -66.666%, 0);
+  }
+}
+
 .sheen-card {
   position: relative;
   overflow: hidden;
@@ -158,15 +169,15 @@
     rgba(255, 255, 255, 0) 65%,
     rgba(255, 255, 255, 0) 100%
   );
+  opacity: 0;
   transform: translate3d(0%, 0%, 0);
-  transition: transform 0.72s cubic-bezier(0.37, 0, 0.63, 1);
   pointer-events: none;
   z-index: 4;
 }
 
 .sheen-card:hover::after,
 .sheen-card:focus-visible::after {
-  transform: translate3d(-66.666%, -66.666%, 0);
+  animation: holographicSheenSweep 0.72s cubic-bezier(0.37, 0, 0.63, 1) 1 forwards;
 }
 
 /* Animation Utility Classes */
@@ -219,7 +230,8 @@
 /* Disable hover sheen on coarse touch pointers so taps don't leave stuck sheen */
 @media (hover: none) {
   .sheen-card:hover::after {
-    transform: translate3d(0%, 0%, 0);
+    animation: none;
+    opacity: 0;
   }
 }
 
@@ -248,7 +260,7 @@
   }
 
   .sheen-card::after {
-    transition: none !important;
+    animation: none !important;
     display: none;
   }
 }
