@@ -27,7 +27,8 @@ Features include:
 - Interactive cards with hover effects.
 - Personal introduction and skill tree.
 - Technical toolkit and player records.
-- Project showcase.
+- Project showcase, and a To-Do List.
+- Player Badges showing off my achievements. 
 - Secret section featuring my cat, Kuro.
 - Background music and button interaction sounds.
 - Dynamic birthday-based level and progress bar.
