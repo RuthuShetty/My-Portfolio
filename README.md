@@ -4,13 +4,41 @@ Welcome to my little corner of the internet!
 
 I'm **Ruthu S**, a third-year Computer Science Engineering student at Dayananda Sagar College of Engineering (DSCE), Bangalore, India.
 
-I'm particularly interested in **software development, data engineering, and front-end development**. I tend to combine creativity with problem-solving, exploring new technologies, turning my ideas into actual working projects, finding meaningful insights and exploring everything i possibly can.
+I'm particularly interested in **software development, data engineering, and front-end development**. I tend to combine creativity with problem-solving, exploring new technologies, turning my ideas into actual working projects, finding meaningful insights and exploring everything I possibly can.
 
 This portfolio is designed as a Pokémon-inspired interactive experience, bringing together my technical interests, skills, projects, and a little bit of personality.
 
-## ♡ Link: https://ruthusathish.runs-on.dev/
-<img width="1887" height="670" alt="image" src="https://github.com/user-attachments/assets/12239cda-59a0-4cc9-8344-ffe35c67da92" />
+## ♡ Live Site
 
+https://ruthusathish.runs-on.dev/
+
+<img width="1887" height="670" alt="Portfolio hero banner preview" src="https://github.com/user-attachments/assets/12239cda-59a0-4cc9-8344-ffe35c67da92" />
+
+---
+
+## ♡ Local Setup & Scripts
+
+Requires Node.js (v20+ recommended) and `npm`.
+
+```bash
+# Install exact dependencies
+npm ci
+
+# Start local development server
+npm run dev
+
+# Build production bundle into dist/
+npm run build
+
+# Preview production bundle locally
+npm run preview
+
+# Run ESLint across the codebase
+npm run lint
+
+# Run Playwright end-to-end tests (first install Chromium: npx playwright install chromium)
+npm run test:e2e
+```
 
 ---
 
@@ -21,52 +49,48 @@ A personal, single-page portfolio built with a Pokémon-inspired pixel-art aesth
 Features include:
 
 - Interactive Pokémon-themed interface.
-- Responsive, scrollable single-page layout.
-- Smooth scrolling and section transitions.
+- Responsive, scrollable single-page layout with mobile navigation drawer below 900px.
+- Smooth scrolling and hash deep-link support.
 - Pixel-art illustrations and custom visual elements.
 - Interactive cards with hover effects.
 - Personal introduction and skill tree.
 - Technical toolkit and player records.
-- Project showcase, and a To-Do List.
-- Player Badges showing off my achievements. 
+- Project showcase and an interactive status To-Do List.
+- Player Badges showing milestone achievements in accessible modal popups.
 - Secret section featuring my cat, Kuro.
-- Background music and button interaction sounds.
+- Opt-in background music (Web Audio API gapless looper) and retro click SFX.
 - Dynamic birthday-based level and progress bar.
-- Functional navigation and external links.
-- Light and Dark mode where the UI changes as well
+- Light Mode (Day) and Dark Mode (Night) themes with matching assets and favicon.
 
 ## ♡ Tech Stack
 
 **Frontend**
-- React
-- JavaScript(ES6+)
+- React 19
+- JavaScript (ES6+)
 - HTML5
-- CSS3
+- Modular CSS3
 
-**Build Tools**
+**Build & Tooling**
 - Vite
-- npm
+- ESLint & Playwright
+- `lucide-react`
 
-**Version Control**
-- Git
-- GitHub
-
-**Additional Technologies**
-- CSS Animations & Transitions
-- Responsive Web Design
-- JavaScript Audio API
-- Browser Local Storage
+**Browser APIs**
+- Web Audio API & HTML5 Audio fallback
+- Local Storage & Intersection Observer
 
 ## ♡ Featured Project
 
 ### Fragmetrics
 
-A gaming analytics data pipeline and dashboard for Valorant, focused on player performance, match analysis, and insights.
+A gaming analytics data pipeline and dashboard, focused on player performance, match analysis and insights.
 
+- **Live Website:** https://fragmetricsgg.vercel.app/
 
 ## ♡ Connect With Me
 
-- **LinkedIn:** https://www.linkedin.com/in/ruthushetty
+- **GitHub:** https://github.com/RuthuShetty?tab=repositories
+- **LinkedIn:** https://www.linkedin.com/in/ruthushetty/
 - **Email:** ruthusathish@gmail.com
 - **Location:** Bangalore, India
 
@@ -74,7 +98,7 @@ A gaming analytics data pipeline and dashboard for Valorant, focused on player p
 
 This portfolio is a reflection of my love for games, my interests, creativity, pixel art, and my knowledge of technology.
 
-And of course, a special mention to Kuro(my cat), my loyal supporter who loves sitting on my laptop while I work because it gets warm.
+And of course, a special mention to Kuro (my cat), my loyal supporter who loves sitting on my laptop while I work since it gets warm.
 
 Thank you for stopping by :3 ♡
 
