@@ -2368,3 +2368,744 @@
     animation: none;
   }
 }
+
+/* ============================================================
+   DAY / NIGHT SLIDER THEME TOGGLE & DARK MODE THEME
+   ============================================================ */
+.nav-right-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 58px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #2b1a54;
+  border-radius: 999px;
+  background: #4eb4ff;
+  box-shadow: 0 2px 0 #2b1a54;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.theme-toggle-sky {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.theme-toggle-bg-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-toggle-sky--day {
+  opacity: 1;
+}
+
+.theme-toggle-sky--night {
+  opacity: 0;
+}
+
+.theme-toggle-btn.is-dark .theme-toggle-sky--day {
+  opacity: 0;
+}
+
+.theme-toggle-btn.is-dark .theme-toggle-sky--night {
+  opacity: 1;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #17143c;
+  background: #ffd83d;
+  box-shadow: 0 1px 0 rgba(23, 20, 60, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform: translateX(0);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.theme-toggle-btn.is-dark .theme-toggle-thumb {
+  transform: translateX(30px);
+  background: #e3ecff;
+  border-color: #829bd8;
+}
+
+.theme-toggle-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease;
+}
+
+.theme-toggle-face svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.theme-toggle-face--sun {
+  opacity: 1;
+}
+
+.theme-toggle-face--moon {
+  opacity: 0;
+}
+
+.theme-toggle-btn.is-dark .theme-toggle-face svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.theme-toggle-face--sun {
+  opacity: 0;
+}
+
+.theme-toggle-btn.is-dark .theme-toggle-face--moon {
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .theme-toggle-btn {
+  border-color: #829bd8;
+  box-shadow: 0 2px 0 #0a0e22;
+}
+
+/* Smooth transitions across themed surfaces without resetting animations */
+.hero-section,
+.hero-landscape-img,
+.hud-pill,
+.pixel-nav,
+.nav-link-btn,
+.audio-ctrl-btn,
+.audio-mixer-popover,
+.retro-card,
+.retro-card-header,
+.win-btn,
+.trainer-portrait-frame,
+.level-progress-wrap,
+.level-bar-track,
+.toolkit-pill-heading,
+.skill-item,
+.todo-heart-tooltip,
+.achievement-tooltip,
+.hero-char-tooltip,
+.about-bottom-bar,
+.interest-badge,
+.secret-photo-frame,
+.secret-achievement,
+.secret-hide-btn,
+.pixel-footer,
+.footer-landscape-bg,
+.footer-inner,
+.footer-btn,
+.resume-modal-screen,
+.achievement-modal-screen,
+.achievement-modal-icon-frame,
+.resume-action-btn {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+}
+
+/* Dark Mode Hero night sky + moon/stars */
+.hero-night-deco {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+
+:root[data-theme='dark'] .hero-cloud,
+:root[data-theme='dark'] .hero-sparkle {
+  z-index: 2;
+}
+
+.hero-night-moon {
+  position: absolute;
+  top: 42px;
+  right: 26%;
+  z-index: 2;
+}
+
+:root[data-theme='dark'] .hero-night-deco {
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .hero-section {
+  background-color: #10152f;
+  border-bottom-color: #829bd8;
+}
+
+:root[data-theme='dark'] .hero-scenery::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 21, 47, 0.56) 0%,
+    rgba(25, 35, 68, 0.32) 55%,
+    rgba(16, 21, 47, 0.4) 100%
+  );
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .hero-landscape-img {
+  filter: brightness(0.56) saturate(0.76) hue-rotate(14deg) contrast(1.06);
+}
+
+:root[data-theme='dark'] .hero-cloud {
+  opacity: 0.35;
+}
+
+:root[data-theme='dark'] .hero-title-logo-img {
+  filter: drop-shadow(0 0 12px rgba(114, 201, 232, 0.32))
+    drop-shadow(0 4px 0 rgba(10, 14, 34, 0.6));
+}
+
+:root[data-theme='dark'] .hud-pill {
+  background: linear-gradient(180deg, #26365f 0%, #192344 100%);
+  color: #b8c9f0;
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 2px 0 rgba(184, 201, 240, 0.2),
+    0 3px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .hero-heart-bubble {
+  background: #192344;
+  border-color: #829bd8;
+  box-shadow: 0 2px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .hero-heart-bubble::after {
+  background: #192344;
+  border-right-color: #829bd8;
+  border-bottom-color: #829bd8;
+}
+
+:root[data-theme='dark'] .hero-zzz {
+  color: #b8c9f0;
+  text-shadow: 1px 1px 0 #10152f;
+}
+
+:root[data-theme='dark'] .hero-char-tooltip,
+:root[data-theme='dark'] .todo-heart-tooltip,
+:root[data-theme='dark'] .achievement-tooltip {
+  background: linear-gradient(180deg, #26365f 0%, #192344 100%);
+  color: #b8c9f0;
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 1px 0 rgba(184, 201, 240, 0.25),
+    0 3px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .hero-char-tooltip::after,
+:root[data-theme='dark'] .todo-heart-tooltip::after,
+:root[data-theme='dark'] .achievement-tooltip::after {
+  background: #192344;
+  border-right-color: #829bd8;
+  border-bottom-color: #829bd8;
+}
+
+/* Dark Mode Navbar & Audio Controls */
+:root[data-theme='dark'] .sticky-nav-outer.is-scrolled {
+  background: rgba(16, 21, 47, 0.92);
+  box-shadow: 0 6px 18px rgba(4, 8, 24, 0.6);
+}
+
+:root[data-theme='dark'] .pixel-nav {
+  background: linear-gradient(180deg, #26365f 0%, #192344 100%);
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 0 0 2px #526db2,
+    inset 0 0 0 5px #192344,
+    0 4px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .nav-sep {
+  color: #829bd8;
+}
+
+:root[data-theme='dark'] .nav-link-btn {
+  color: #b8c9f0;
+}
+
+:root[data-theme='dark'] .nav-link-btn:hover {
+  background-color: #526db2;
+  color: #ffffff;
+  border-color: #72c9e8;
+}
+
+:root[data-theme='dark'] .nav-link-btn.is-active {
+  background-color: #72c9e8;
+  color: #10152f;
+  border-color: #b8c9f0;
+}
+
+:root[data-theme='dark'] .nav-link-btn.is-copied {
+  background-color: #526db2;
+  color: #72c9e8;
+  border-color: #72c9e8;
+}
+
+:root[data-theme='dark'] .nav-link-btn--secret {
+  color: #72c9e8;
+}
+
+:root[data-theme='dark'] .nav-link-btn--secret:hover {
+  background-color: #192344;
+  border-color: #72c9e8;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .nav-copy-toast {
+  background: #192344;
+  color: #b8c9f0;
+  border-color: #72c9e8;
+  box-shadow: 0 3px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .audio-controls-wrap {
+  border-left-color: rgba(130, 155, 216, 0.35);
+}
+
+:root[data-theme='dark'] .audio-ctrl-btn {
+  background: linear-gradient(180deg, #26365f 0%, #192344 100%);
+  color: #b8c9f0;
+  border-color: #829bd8;
+  box-shadow: 0 2px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .audio-ctrl-btn:hover {
+  background: #526db2;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .audio-ctrl-btn.is-playing,
+:root[data-theme='dark'] .audio-ctrl-btn.is-active {
+  background: #526db2;
+  border-color: #72c9e8;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .audio-ctrl-btn.is-muted {
+  background: #192344;
+  color: #829bd8;
+}
+
+:root[data-theme='dark'] .audio-range-inline,
+:root[data-theme='dark'] .audio-range-mixer {
+  accent-color: #72c9e8;
+}
+
+:root[data-theme='dark'] .audio-mixer-popover {
+  background: linear-gradient(180deg, #26365f 0%, #192344 100%);
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 0 0 2px #526db2,
+    0 5px 0 #0b0f26;
+}
+
+/* Dark Mode Retro Cards & Dashboard Components */
+:root[data-theme='dark'] .retro-card {
+  background-color: #26365f;
+  border-color: #0b0f26;
+  box-shadow:
+    inset 0 0 0 3px #829bd8,
+    inset 0 0 0 6px #526db2,
+    0 5px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .retro-card:hover {
+  box-shadow:
+    inset 0 0 0 3px #829bd8,
+    inset 0 0 0 6px #526db2,
+    0 7px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .retro-card-header {
+  background: linear-gradient(180deg, #627ec7 0%, #526db2 100%);
+  border-bottom-color: #0b0f26;
+}
+
+:root[data-theme='dark'] .retro-card-title {
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #10152f;
+}
+
+:root[data-theme='dark'] .win-btn {
+  background: #829bd8;
+  border-color: #10152f;
+  color: #10152f;
+  box-shadow: inset 0 -2px 0 rgba(16, 21, 47, 0.25);
+}
+
+:root[data-theme='dark'] .win-btn--close:hover,
+:root[data-theme='dark'] .win-btn--close:focus-visible {
+  background: #72c9e8;
+  outline-color: #b8c9f0;
+}
+
+:root[data-theme='dark'] .card-watermark {
+  opacity: 0.14;
+  filter: hue-rotate(190deg) saturate(0.75) brightness(1.18);
+}
+
+:root[data-theme='dark'] .trainer-portrait-frame {
+  background: #192344;
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 0 0 3px #526db2,
+    0 3px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .trainer-portrait-frame img {
+  border-color: #10152f;
+}
+
+:root[data-theme='dark'] .pixel-bullet,
+:root[data-theme='dark'] .toolkit-dot {
+  color: #72c9e8;
+}
+
+:root[data-theme='dark'] .bio-label,
+:root[data-theme='dark'] .level-badge,
+:root[data-theme='dark'] .project-name {
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .level-days-text,
+:root[data-theme='dark'] .about-interests-label {
+  color: #72c9e8;
+}
+
+:root[data-theme='dark'] .level-progress-wrap {
+  border-top-color: rgba(130, 155, 216, 0.42);
+}
+
+:root[data-theme='dark'] .level-bar-track {
+  background: #10152f;
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 2px 0 rgba(0, 0, 0, 0.35),
+    0 2px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .level-bar-fill {
+  background: linear-gradient(180deg, #9ce6fc 0%, #72c9e8 55%, #526db2 100%);
+}
+
+:root[data-theme='dark'] .snorlax-zzz {
+  color: #b8c9f0;
+  text-shadow: 1px 1px 0 #10152f;
+}
+
+:root[data-theme='dark'] .skill-item:hover {
+  background-color: rgba(16, 21, 47, 0.65);
+  border-color: #72c9e8;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .toolkit-pill-heading {
+  background: linear-gradient(180deg, #627ec7 0%, #526db2 100%);
+  border-color: #829bd8;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .toolkit-item-text:hover {
+  color: #72c9e8;
+}
+
+:root[data-theme='dark'] .project-divider {
+  background: rgba(130, 155, 216, 0.38);
+}
+
+:root[data-theme='dark'] .project-ext-link:hover,
+:root[data-theme='dark'] .project-ext-link:focus-visible {
+  filter: brightness(1.16) drop-shadow(0 0 5px rgba(114, 201, 232, 0.5));
+}
+
+:root[data-theme='dark'] .todo-updating-note {
+  color: rgba(184, 201, 240, 0.7);
+}
+
+:root[data-theme='dark'] .about-bottom-bar {
+  border-top-color: rgba(130, 155, 216, 0.35);
+}
+
+:root[data-theme='dark'] .interest-badge {
+  background: linear-gradient(180deg, #526db2 0%, #192344 100%);
+  border-color: #829bd8;
+  color: #b8c9f0;
+  box-shadow: 0 2px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .interest-badge--interactive:hover,
+:root[data-theme='dark'] .interest-badge--interactive:focus-visible,
+:root[data-theme='dark'] .interest-badge--interactive.is-selected {
+  background: linear-gradient(180deg, #72c9e8 0%, #526db2 100%);
+  color: #10152f;
+  border-color: #b8c9f0;
+  box-shadow: 0 4px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .achievement-badge-img {
+  filter: drop-shadow(0 3px 0 rgba(10, 14, 34, 0.55));
+}
+
+:root[data-theme='dark'] .achievement-badge-btn:hover .achievement-badge-img,
+:root[data-theme='dark'] .achievement-badge-btn:focus-visible .achievement-badge-img,
+:root[data-theme='dark'] .achievement-badge-btn.is-selected .achievement-badge-img {
+  filter: drop-shadow(0 6px 0 rgba(10, 14, 34, 0.72));
+}
+
+/* Dark Mode Modals & Secret Cat */
+:root[data-theme='dark'] .pixel-modal-backdrop {
+  background: rgba(8, 11, 26, 0.85);
+}
+
+:root[data-theme='dark'] .achievement-modal-tag {
+  background: #192344;
+  border-color: #829bd8;
+  color: #72c9e8;
+  box-shadow: 0 2px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .resume-modal-screen,
+:root[data-theme='dark'] .achievement-modal-screen {
+  background: rgba(16, 21, 47, 0.88);
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 0 0 3px #526db2,
+    0 3px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .achievement-modal-icon-frame {
+  background: linear-gradient(180deg, #26365f 0%, #192344 100%);
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 0 0 2px #526db2,
+    0 3px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .resume-modal-title,
+:root[data-theme='dark'] .achievement-modal-name {
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .resume-action-btn {
+  border-color: #829bd8;
+  box-shadow: 0 3px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .resume-action-btn--view {
+  background: #526db2;
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .resume-action-btn--view:hover,
+:root[data-theme='dark'] .resume-action-btn--view:focus-visible {
+  background: #3f5794;
+}
+
+:root[data-theme='dark'] .resume-action-btn--download {
+  background: #72c9e8;
+  color: #10152f;
+}
+
+:root[data-theme='dark'] .resume-action-btn--download:hover,
+:root[data-theme='dark'] .resume-action-btn--download:focus-visible {
+  background: #92d8f0;
+}
+
+:root[data-theme='dark'] .secret-photo-frame {
+  background: linear-gradient(135deg, #26365f 0%, #192344 100%);
+  border-color: #829bd8;
+  box-shadow:
+    inset 0 0 0 4px #526db2,
+    inset 0 0 0 8px #72c9e8,
+    0 5px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .secret-subheading {
+  color: #72c9e8;
+}
+
+:root[data-theme='dark'] .secret-achievement {
+  background: #192344;
+  border-color: #72c9e8;
+  color: #b8c9f0;
+  box-shadow: 0 3px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .secret-hide-btn {
+  background: #192344;
+  border-color: #829bd8;
+  color: #b8c9f0;
+  box-shadow: 0 2px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .secret-hide-btn:hover {
+  background: #526db2;
+  color: #ffffff;
+}
+
+/* Dark Mode Footer */
+:root[data-theme='dark'] .pixel-footer {
+  background-color: #10152f;
+  border-top-color: #829bd8;
+}
+
+:root[data-theme='dark'] .pixel-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 21, 47, 0.5) 0%,
+    rgba(25, 35, 68, 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .footer-landscape-bg {
+  filter: brightness(0.56) saturate(0.76) hue-rotate(14deg) contrast(1.06);
+}
+
+:root[data-theme='dark'] .footer-inner {
+  background: #26365f;
+  border-color: #0b0f26;
+  box-shadow:
+    inset 0 0 0 3px #829bd8,
+    inset 0 0 0 5px #526db2,
+    0 5px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .footer-title {
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .footer-credit {
+  color: #72c9e8;
+}
+
+:root[data-theme='dark'] .footer-btn--top {
+  background: #526db2;
+  border-color: #829bd8;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #0b0f26;
+}
+
+:root[data-theme='dark'] .footer-btn--top:hover {
+  background: #72c9e8;
+  color: #10152f;
+}
+
+@media (max-width: 600px) {
+  .nav-right-controls {
+    gap: 6px;
+  }
+
+  .theme-toggle-btn {
+    width: 50px;
+    height: 26px;
+  }
+
+  .theme-toggle-thumb {
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .theme-toggle-btn.is-dark .theme-toggle-thumb {
+    transform: translateX(24px);
+  }
+
+  .hero-night-moon {
+    top: 32px;
+    right: 16%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-btn,
+  .theme-toggle-sky,
+  .theme-toggle-thumb,
+  .theme-toggle-face,
+  .hero-night-deco,
+  .hero-section,
+  .hero-landscape-img,
+  .hud-pill,
+  .pixel-nav,
+  .nav-link-btn,
+  .audio-ctrl-btn,
+  .audio-mixer-popover,
+  .retro-card,
+  .retro-card-header,
+  .win-btn,
+  .trainer-portrait-frame,
+  .level-progress-wrap,
+  .level-bar-track,
+  .toolkit-pill-heading,
+  .skill-item,
+  .todo-heart-tooltip,
+  .achievement-tooltip,
+  .hero-char-tooltip,
+  .about-bottom-bar,
+  .interest-badge,
+  .secret-photo-frame,
+  .secret-achievement,
+  .secret-hide-btn,
+  .pixel-footer,
+  .footer-landscape-bg,
+  .footer-inner,
+  .footer-btn,
+  .resume-modal-screen,
+  .achievement-modal-screen,
+  .achievement-modal-icon-frame,
+  .resume-action-btn {
+    transition: none;
+  }
+}

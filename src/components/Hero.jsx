@@ -4,6 +4,7 @@ import { HERO_DATA } from '../config/portfolioData';
 import {
   PixelCloud,
   PixelHeart,
+  PixelMoon,
   PixelPin,
   PixelStar,
   SiteLogo,
@@ -69,6 +70,23 @@ export function Hero() {
           style={{ top: '188px', left: '43%', animationDelay: '1.4s' }}
         >
           <PixelStar size={11} fill="#FFB8E0" />
+        </div>
+
+        {/* Subtle Dark Mode night-sky moon and extra starlight */}
+        <div className="hero-night-deco hero-night-moon anim-bob">
+          <PixelMoon size={30} />
+        </div>
+        <div
+          className="hero-night-deco hero-sparkle anim-twinkle"
+          style={{ top: '62px', left: '22%', animationDelay: '0.4s' }}
+        >
+          <PixelStar size={11} fill="#72C9E8" />
+        </div>
+        <div
+          className="hero-night-deco hero-sparkle anim-twinkle"
+          style={{ top: '148px', right: '18%', animationDelay: '1.1s' }}
+        >
+          <PixelStar size={12} fill="#B8C9F0" />
         </div>
       </div>
 

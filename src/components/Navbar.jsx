@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { NAV_ITEMS, SITE_LINKS } from '../config/portfolioData';
 import { AudioControls } from './AudioControls';
 import { SiteLogo } from './PixelIcons';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar({
   activeSection,
@@ -12,6 +13,8 @@ export function Navbar({
   resumeOpen,
   onOpenResume,
   resumeTriggerRef,
+  theme,
+  onToggleTheme,
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState('');
@@ -184,7 +187,10 @@ export function Navbar({
           })}
         </div>
 
-        <AudioControls />
+        <div className="nav-right-controls">
+          <AudioControls />
+          <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
+        </div>
       </nav>
 
       {copiedEmail && (

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { audioManager } from './utils/audioManager';
+import { applyTheme, getInitialTheme } from './utils/themeManager';
 import { AboutSection } from './components/AboutSection';
 import { AchievementModal } from './components/AchievementModal';
 import { AchievementsCard } from './components/AchievementsCard';
@@ -17,7 +18,16 @@ import { TodoCard } from './components/TodoCard';
 import { ToolkitCard } from './components/ToolkitCard';
 
 export default function App() {
+  const [theme, setTheme] = useState(() => getInitialTheme());
   const [secretUnlocked, setSecretUnlocked] = useState(false);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
   const [activeSection, setActiveSection] = useState('');
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeQuest, setActiveQuest] = useState(null);
@@ -109,6 +119,8 @@ export default function App() {
         resumeOpen={resumeOpen}
         onOpenResume={() => setResumeOpen(true)}
         resumeTriggerRef={resumeTriggerRef}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main className="dashboard-container dashboard-grid">

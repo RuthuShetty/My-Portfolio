@@ -9,6 +9,12 @@
     />
     <title>Ruthu S | My Portfolio</title>
     <script>
+      try {
+        var savedTheme = localStorage.getItem('ruthu-portfolio-theme');
+        document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
       if ('scrollRestoration' in window.history) {
         window.history.scrollRestoration = 'manual';
       }

@@ -34,6 +34,34 @@
   --container-max: 97%;
 }
 
+:root[data-theme='dark'] {
+  --bg-sky: #192344;
+  --bg-sky-mid: #26365f;
+  --bg-sky-light: #526db2;
+  --bg-periwinkle: #10152f;
+  --bg-periwinkle-light: #192344;
+
+  --card-bg: #26365f;
+  --card-bg-alt: #192344;
+  --card-header: #526db2;
+  --card-header-dark: #3f5794;
+  --card-border-outer: #0b0f26;
+  --card-border-pink: #829bd8;
+  --card-border-lavender: #526db2;
+
+  --text-primary: #b8c9f0;
+  --text-muted: #9eb3e2;
+  --text-light: #ffffff;
+
+  --accent-yellow: #ffd83d;
+  --accent-yellow-shade: #f5a623;
+  --accent-pink: #72c9e8;
+  --accent-magenta: #72c9e8;
+  --lavender: #829bd8;
+  --pill-blue: #526db2;
+  --pill-blue-dark: #3b5290;
+}
+
 *,
 *::before,
 *::after {
@@ -61,6 +89,19 @@ body {
   overflow-x: clip;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+:root[data-theme='dark'] body {
+  background-image:
+    radial-gradient(rgba(184, 201, 240, 0.16) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(114, 201, 232, 0.14) 1.5px, transparent 1.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }
 
 img {
