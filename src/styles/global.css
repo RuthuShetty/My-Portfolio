@@ -147,9 +147,22 @@ button {
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: clamp(18px, 1.5vw, 24px);
   align-items: stretch;
+}
+
+/* Alternating asymmetric rows: wider card alternates right -> left -> right */
+#profile,
+#records,
+#projects {
+  grid-column: span 5;
+}
+
+#skills,
+#toolkit,
+#todo-list {
+  grid-column: span 7;
 }
 
 #about-me,
@@ -166,6 +179,15 @@ button {
 @media (max-width: 860px) {
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  #profile,
+  #skills,
+  #toolkit,
+  #records,
+  #projects,
+  #todo-list {
+    grid-column: 1 / -1;
   }
 }
 
