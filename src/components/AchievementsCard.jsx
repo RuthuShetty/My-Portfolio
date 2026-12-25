@@ -10,7 +10,7 @@ export function AchievementsCard({ activeAchievement, onSelectAchievement }) {
         <p className="achievements-subtitle">{ACHIEVEMENTS_DATA.subtitle}</p>
 
         <div className="achievements-grid" role="list">
-          {ACHIEVEMENTS_DATA.items.map((item, idx) => {
+          {ACHIEVEMENTS_DATA.items.map((item) => {
             const isSelected = activeAchievement?.id === item.id;
             const badgeAsset = ASSETS.kantoBadges[item.icon];
             return (
@@ -20,11 +20,11 @@ export function AchievementsCard({ activeAchievement, onSelectAchievement }) {
                   onClick={(e) => onSelectAchievement(item, e.currentTarget)}
                   aria-haspopup="dialog"
                   aria-expanded={isSelected}
-                  aria-label={`Collectible trainer badge ${idx + 1} — Click to inspect`}
+                  aria-label={`${item.name} — Click to inspect`}
                   className={`achievement-badge-btn ${isSelected ? 'is-selected' : ''}`}
                 >
                   <span className="achievement-tooltip" aria-hidden="true">
-                    Click to inspect
+                    {item.name} — Click to inspect
                   </span>
                   {badgeAsset && (
                     <img
