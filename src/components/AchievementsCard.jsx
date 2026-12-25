@@ -1,6 +1,6 @@
 import React from 'react';
+import { ASSETS } from '../config/assets';
 import { ACHIEVEMENTS_DATA } from '../config/portfolioData';
-import { AchievementBadgeIcon } from './PixelIcons';
 import { RetroCard } from './RetroCard';
 
 export function AchievementsCard({ activeAchievement, onSelectAchievement }) {
@@ -12,6 +12,7 @@ export function AchievementsCard({ activeAchievement, onSelectAchievement }) {
         <div className="achievements-grid" role="list">
           {ACHIEVEMENTS_DATA.items.map((item, idx) => {
             const isSelected = activeAchievement?.id === item.id;
+            const badgeAsset = ASSETS.kantoBadges[item.icon];
             return (
               <div key={item.id} role="listitem" className="achievement-grid-cell">
                 <button
@@ -25,9 +26,14 @@ export function AchievementsCard({ activeAchievement, onSelectAchievement }) {
                   <span className="achievement-tooltip" aria-hidden="true">
                     Click to inspect
                   </span>
-                  <span className="achievement-icon-slot" aria-hidden="true">
-                    <AchievementBadgeIcon iconId={item.icon} size={42} />
-                  </span>
+                  {badgeAsset && (
+                    <img
+                      src={badgeAsset.src}
+                      alt=""
+                      className="achievement-badge-img"
+                      draggable="false"
+                    />
+                  )}
                 </button>
               </div>
             );

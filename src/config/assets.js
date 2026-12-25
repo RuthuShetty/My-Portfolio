@@ -21,6 +21,14 @@ import mimikyuImg from '../assets/mimikyu.png';
 import tulipPatchImg from '../assets/tulip-patch.png';
 import horseaImg from '../assets/horsea.png';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
+import boulderBadgeImg from '../assets/badges/boulder-badge.png';
+import cascadeBadgeImg from '../assets/badges/cascade-badge.png';
+import thunderBadgeImg from '../assets/badges/thunder-badge.png';
+import rainbowBadgeImg from '../assets/badges/rainbow-badge.png';
+import soulBadgeImg from '../assets/badges/soul-badge.png';
+import marshBadgeImg from '../assets/badges/marsh-badge.png';
+import volcanoBadgeImg from '../assets/badges/volcano-badge.png';
+import earthBadgeImg from '../assets/badges/earth-badge.png';
 import calicoCatRealImg from '../assets/calico-cat-real.jpg';
 import heroLandscapeImg from '../assets/background-elements/hero-landscape.png';
 import footerLandscapeImg from '../assets/background-elements/footer-landscape.png';
@@ -89,5 +97,15 @@ export const ASSETS = {
   footerLandscape: {
     src: footerLandscapeImg,
     alt: '16-bit pixel-art footer landscape with trees, lake, skyline, flowers, and Pokéball wooden sign',
+  },
+  kantoBadges: {
+    boulder: { src: boulderBadgeImg, alt: 'Kanto Boulder Badge' },
+    cascade: { src: cascadeBadgeImg, alt: 'Kanto Cascade Badge' },
+    thunder: { src: thunderBadgeImg, alt: 'Kanto Thunder Badge' },
+    rainbow: { src: rainbowBadgeImg, alt: 'Kanto Rainbow Badge' },
+    soul: { src: soulBadgeImg, alt: 'Kanto Soul Badge' },
+    marsh: { src: marshBadgeImg, alt: 'Kanto Marsh Badge' },
+    volcano: { src: volcanoBadgeImg, alt: 'Kanto Volcano Badge' },
+    earth: { src: earthBadgeImg, alt: 'Kanto Earth Badge' },
   },
 };

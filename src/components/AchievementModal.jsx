@@ -1,9 +1,12 @@
 import React from 'react';
+import { ASSETS } from '../config/assets';
 import { ACHIEVEMENTS_DATA } from '../config/portfolioData';
-import { AchievementBadgeIcon, PokeballIcon, SiteLogo } from './PixelIcons';
+import { PokeballIcon, SiteLogo } from './PixelIcons';
 import { PixelModal } from './PixelModal';
 
 export function AchievementModal({ achievement, onClose, triggerRef }) {
+  const badgeAsset = achievement ? ASSETS.kantoBadges[achievement.icon] : null;
+
   return (
     <PixelModal
       isOpen={Boolean(achievement)}
@@ -56,7 +59,14 @@ export function AchievementModal({ achievement, onClose, triggerRef }) {
 
             <div className="achievement-modal-screen">
               <div className="achievement-modal-icon-frame" aria-hidden="true">
-                <AchievementBadgeIcon iconId={achievement.icon} size={52} />
+                {badgeAsset && (
+                  <img
+                    src={badgeAsset.src}
+                    alt=""
+                    className="achievement-modal-badge-img"
+                    draggable="false"
+                  />
+                )}
               </div>
 
               <div className="achievement-modal-text">
