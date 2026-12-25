@@ -50,6 +50,14 @@ const scrollToHashTarget = (behavior = 'auto') => {
   return true;
 };
 
+const scheduleHashScroll = () => {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      scrollToHashTarget('auto');
+    });
+  });
+};
+
 if (!window.location.hash) {
   if ('scrollRestoration' in window.history) {
     window.history.scrollRestoration = 'manual';
@@ -62,16 +70,6 @@ if (!window.location.hash) {
       resetScrollToTopOnLoad();
     }
   });
-} else {
-  const scheduleHashScroll = () => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        scrollToHashTarget('auto');
-      });
-    });
-  };
-  scheduleHashScroll();
-  window.addEventListener('load', () => scrollToHashTarget('auto'), { once: true });
 }
 
 window.addEventListener('hashchange', () => {
@@ -85,3 +83,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <App />
   </React.StrictMode>
 );
+
+if (window.location.hash) {
+  scheduleHashScroll();
+  window.addEventListener('load', () => scrollToHashTarget('auto'), { once: true });
+  document.fonts?.ready?.then(() => scrollToHashTarget('auto'));
+}

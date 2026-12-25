@@ -19,13 +19,13 @@ export function TodoCard() {
     return () => document.removeEventListener('pointerdown', handleOutside);
   }, []);
 
-  const handleMouseEnter = (id) => {
-    openedByHoverAtRef.current = Date.now();
+  const handleMouseEnter = (id, event) => {
+    openedByHoverAtRef.current = event.timeStamp;
     setOpenTooltipId(id);
   };
 
-  const handleTap = (id) => {
-    if (Date.now() - openedByHoverAtRef.current < 250) {
+  const handleTap = (id, event) => {
+    if (event.timeStamp - openedByHoverAtRef.current < 250) {
       return;
     }
     setOpenTooltipId((prev) => (prev === id ? null : id));
@@ -49,11 +49,11 @@ export function TodoCard() {
                     className={`todo-heart-btn ${isOpen ? 'is-tooltip-open' : ''}`}
                     aria-label={`${item.label} status: ${statusMeta.label}`}
                     aria-describedby={tooltipId}
-                    onMouseEnter={() => handleMouseEnter(item.id)}
+                    onMouseEnter={(e) => handleMouseEnter(item.id, e)}
                     onMouseLeave={() => setOpenTooltipId((prev) => (prev === item.id ? null : prev))}
                     onFocus={() => setOpenTooltipId(item.id)}
                     onBlur={() => setOpenTooltipId((prev) => (prev === item.id ? null : prev))}
-                    onClick={() => handleTap(item.id)}
+                    onClick={(e) => handleTap(item.id, e)}
                   >
                     <span id={tooltipId} role="tooltip" className="todo-heart-tooltip">
                       {statusMeta.label}

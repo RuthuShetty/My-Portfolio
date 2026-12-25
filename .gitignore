@@ -5,6 +5,10 @@ node_modules/
 dist/
 dist-ssr/
 
+# Test & QA artifacts
+playwright-report/
+test-results/
+
 # Logs
 logs
 *.log

@@ -11,25 +11,26 @@ export function RetroCard({
   forceVisible = false,
 }) {
   const cardRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(forceVisible);
+  const [observedVisible, setObservedVisible] = useState(
+    () => forceVisible || typeof IntersectionObserver === 'undefined'
+  );
+  const isVisible = forceVisible || observedVisible;
 
   useEffect(() => {
-    if (forceVisible) {
-      setIsVisible(true);
-      return;
+    if (forceVisible || typeof IntersectionObserver === 'undefined') {
+      return undefined;
     }
 
     const node = cardRef.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setIsVisible(true);
-      return;
+    if (!node) {
+      return undefined;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setIsVisible(true);
+            setObservedVisible(true);
             observer.unobserve(entry.target);
           }
         });
