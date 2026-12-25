@@ -79,11 +79,8 @@ class PortfolioAudioManager {
       sfxMuted: saved.sfxMuted,
       sfxVolume: saved.sfxVolume,
       musicUnavailable: false,
-      sfxUnavailable: false,
-      sfxIsPlaceholder: true,
     };
 
-    this.sfxAudio = null;
     this.musicAudio = null;
 
     if (typeof window !== 'undefined' && typeof Audio !== 'undefined') {
@@ -221,20 +218,6 @@ class PortfolioAudioManager {
   }
 
   _initAudioElements() {
-    // Preload single reusable click SFX audio instance
-    try {
-      const sfx = new Audio(AUDIO_CONFIG.sfx.buttonClick);
-      sfx.preload = 'auto';
-      sfx.volume = this.state.sfxVolume;
-      sfx.addEventListener('error', () => {
-        this.state.sfxUnavailable = true;
-        this._emit();
-      });
-      this.sfxAudio = sfx;
-    } catch {
-      this.state.sfxUnavailable = true;
-    }
-
     // Initialize single reusable native HTMLAudioElement fallback
     try {
       const music = new Audio(AUDIO_CONFIG.music.background);
@@ -258,8 +241,6 @@ class PortfolioAudioManager {
     } catch {
       this.state.musicUnavailable = true;
     }
-
-    this._inspectAssetSize(AUDIO_CONFIG.sfx.buttonClick, 'sfxIsPlaceholder', 'sfxUnavailable');
 
     window.addEventListener('pageshow', this._onVisibilityOrShow);
     document.addEventListener('visibilitychange', this._onVisibilityOrShow);
@@ -332,25 +313,6 @@ class PortfolioAudioManager {
     }
   }
 
-  async _inspectAssetSize(url, placeholderKey, unavailableKey) {
-    if (typeof fetch !== 'function') return;
-    try {
-      const res = await fetch(url, { method: 'HEAD' });
-      if (!res.ok) {
-        this.state[unavailableKey] = true;
-        this._emit();
-        return;
-      }
-      const len = Number(res.headers.get('content-length') || '0');
-      if (len > AUDIO_CONFIG.defaults.placeholderByteLimit) {
-        this.state[placeholderKey] = false;
-        this._emit();
-      }
-    } catch {
-      // Ignore HEAD failures gracefully
-    }
-  }
-
   _emit() {
     const snapshot = this.getState();
     this.listeners.forEach((cb) => cb(snapshot));
@@ -366,7 +328,7 @@ class PortfolioAudioManager {
     return () => this.listeners.delete(listener);
   }
 
-  _playRetroBlipFallback() {
+  _playRetroBlip() {
     if (typeof window === 'undefined') return;
     const ctx = this._ensureAudioContext();
     if (!ctx) return;
@@ -409,21 +371,7 @@ class PortfolioAudioManager {
     }
     this.lastClickAt = now;
 
-    if (this.sfxAudio && !this.state.sfxUnavailable && !this.state.sfxIsPlaceholder) {
-      try {
-        this.sfxAudio.volume = this.state.sfxVolume;
-        this.sfxAudio.currentTime = 0;
-        const p = this.sfxAudio.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => {});
-        }
-        return;
-      } catch {
-        // Fall through gracefully
-      }
-    }
-
-    this._playRetroBlipFallback();
+    this._playRetroBlip();
   }
 
   async _startMusicPlayback() {
@@ -588,9 +536,6 @@ class PortfolioAudioManager {
   setSfxVolume(volume) {
     const clamped = Math.min(1, Math.max(0, Number(volume)));
     this.state.sfxVolume = Number.isFinite(clamped) ? clamped : AUDIO_CONFIG.defaults.sfxVolume;
-    if (this.sfxAudio) {
-      this.sfxAudio.volume = this.state.sfxVolume;
-    }
     this._savePreferences();
     this._emit();
   }
