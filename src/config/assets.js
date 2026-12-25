@@ -8,18 +8,18 @@
  * No component code needs to be edited when swapping assets.
  */
 
-import girlHeroImg from '../assets/girl-hero.png';
-import girlPortraitImg from '../assets/girl-portrait.jpg';
-import calicoCatPixelImg from '../assets/calico-cat-pixel.png';
-import gastlyImg from '../assets/gastly.png';
-import jigglypuffImg from '../assets/jigglypuff.png';
-import vaporeonImg from '../assets/vaporeon.png';
-import dittoImg from '../assets/ditto.png';
-import cuboneImg from '../assets/cubone.png';
-import snorlaxImg from '../assets/snorlax.png';
-import mimikyuImg from '../assets/mimikyu.png';
+import girlHeroImg from '../assets/girl-hero.webp';
+import girlPortraitImg from '../assets/girl-portrait.webp';
+import calicoCatPixelImg from '../assets/calico-cat-pixel.webp';
+import gastlyImg from '../assets/gastly.webp';
+import jigglypuffImg from '../assets/jigglypuff.webp';
+import vaporeonImg from '../assets/vaporeon.webp';
+import dittoImg from '../assets/ditto.webp';
+import cuboneImg from '../assets/cubone.webp';
+import snorlaxImg from '../assets/snorlax.webp';
+import mimikyuImg from '../assets/mimikyu.webp';
 import tulipPatchImg from '../assets/tulip-patch.png';
-import tangelaImg from '../assets/tangela.png';
+import tangelaImg from '../assets/tangela.webp';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
 import pokeballLogoDarkImg from '../assets/pokeball-logo-dark.png';
 import externalLinkPixelImg from '../assets/external-link-pixel.png';
@@ -31,10 +31,10 @@ import soulBadgeImg from '../assets/badges/soul-badge.png';
 import marshBadgeImg from '../assets/badges/marsh-badge.png';
 import volcanoBadgeImg from '../assets/badges/volcano-badge.png';
 import earthBadgeImg from '../assets/badges/earth-badge.png';
-import calicoCatRealImg from '../assets/calico-cat-real.jpg';
-import heroLandscapeImg from '../assets/background-elements/hero-landscape.png';
-import heroTitleLogoImg from '../assets/hero-title-logo.png';
-import footerLandscapeImg from '../assets/background-elements/footer-landscape.png';
+import calicoCatRealImg from '../assets/calico-cat-real.webp';
+import heroLandscapeImg from '../assets/background-elements/hero-landscape.webp';
+import heroTitleLogoImg from '../assets/hero-title-logo.webp';
+import footerLandscapeImg from '../assets/background-elements/footer-landscape.webp';
 
 export const ASSETS = {
   girlHero: {
