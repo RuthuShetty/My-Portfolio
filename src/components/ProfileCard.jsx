@@ -2,7 +2,7 @@ import React from 'react';
 import { ASSETS } from '../config/assets';
 import { PROFILE_DATA } from '../config/portfolioData';
 import { LevelProgressBar } from './LevelProgressBar';
-import { FlowerCluster, PixelCloud, PixelStar } from './PixelIcons';
+import { PixelCloud, PixelStar } from './PixelIcons';
 import { RetroCard } from './RetroCard';
 
 export function ProfileCard() {
@@ -54,7 +54,14 @@ export function ProfileCard() {
             <PixelStar size={9} fill="#FF78B8" />
           </span>
           <span className="profile-ambient-flower">
-            <FlowerCluster color="#FF8DC7" />
+            <img
+              src={ASSETS.tulipPatch.src}
+              alt=""
+              className="pixel-img"
+              loading="lazy"
+              width={180}
+              height={92}
+            />
           </span>
         </div>
 

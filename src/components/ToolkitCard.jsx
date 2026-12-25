@@ -17,7 +17,6 @@ export function ToolkitCard() {
       id="toolkit"
       title={TOOLKIT_DATA.heading}
       delayMs={120}
-      showWatermark={false}
     >
       <div className="toolkit-categories">
         {TOOLKIT_DATA.categories.map((category) => {

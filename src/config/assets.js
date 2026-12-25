@@ -18,6 +18,7 @@ import dittoImg from '../assets/ditto.png';
 import cuboneImg from '../assets/cubone.png';
 import snorlaxImg from '../assets/snorlax.png';
 import mimikyuImg from '../assets/mimikyu.png';
+import tulipPatchImg from '../assets/tulip-patch.png';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
 import calicoCatRealImg from '../assets/calico-cat-real.jpg';
 import heroLandscapeImg from '../assets/background-elements/hero-landscape.png';
@@ -63,6 +64,10 @@ export const ASSETS = {
   mimikyu: {
     src: mimikyuImg,
     alt: 'Cute shy 16-bit pixel-art Mimikyu wearing its handmade Pikachu disguise',
+  },
+  tulipPatch: {
+    src: tulipPatchImg,
+    alt: 'Small 16-bit pixel-art grass patch with pink, yellow, and lavender tulips',
   },
   siteLogo: {
     src: pokeballLogoImg,

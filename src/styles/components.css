@@ -845,9 +845,15 @@
 
 .profile-ambient-flower {
   position: absolute;
-  left: 6px;
-  bottom: 2px;
-  opacity: 0.82;
+  left: 4px;
+  bottom: 0px;
+  width: clamp(66px, 5.4vw, 84px);
+  opacity: 0.94;
+}
+
+.profile-ambient-flower img {
+  width: 100%;
+  height: auto;
 }
 
 .profile-snorlax-deco {
@@ -1766,7 +1772,11 @@
 
   .profile-ambient-scenery {
     min-width: 82px;
-    min-height: 70px;
+    min-height: 76px;
+  }
+
+  .profile-ambient-flower {
+    width: 66px;
   }
 
   .profile-snorlax-deco {
