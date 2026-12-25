@@ -2,6 +2,7 @@ import React from 'react';
 import { ASSETS } from '../config/assets';
 import { PROFILE_DATA } from '../config/portfolioData';
 import { LevelProgressBar } from './LevelProgressBar';
+import { SiteLogo } from './PixelIcons';
 import { RetroCard } from './RetroCard';
 
 export function ProfileCard() {
@@ -21,9 +22,7 @@ export function ProfileCard() {
         <ul className="trainer-bio-list">
           {PROFILE_DATA.fields.map((field) => (
             <li key={field.label} className="trainer-bio-item">
-              <span className="pixel-bullet" aria-hidden="true">
-                ▸
-              </span>
+              <SiteLogo size={18} className="trainer-bullet-icon" />
               <div>
                 <span className="bio-label">{field.label}:</span>{' '}
                 <span>{field.value}</span>

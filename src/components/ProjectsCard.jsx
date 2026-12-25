@@ -43,8 +43,6 @@ export function ProjectsCard() {
           <p className="project-description">{project.description}</p>
         </div>
 
-        <div className="project-divider" aria-hidden="true" />
-
         <div className="project-mascot-box">
           <div
             className="anim-bob"

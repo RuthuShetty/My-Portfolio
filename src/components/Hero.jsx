@@ -120,7 +120,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="hero-title-wrap">
+        <div className="hero-title-wrap anim-bob">
           <h1 className="hero-title-h1">
             <img
               src={ASSETS.heroTitleLogo.src}

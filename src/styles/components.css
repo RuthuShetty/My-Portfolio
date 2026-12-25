@@ -663,9 +663,13 @@
 .trainer-bio-item {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
   font-size: 1.24rem;
   line-height: 1.18;
+}
+
+.trainer-bullet-icon {
+  margin-top: 2px;
 }
 
 .pixel-bullet {
