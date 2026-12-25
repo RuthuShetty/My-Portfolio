@@ -121,6 +121,7 @@ export const TOOLKIT_DATA = {
         'React',
         'Node.js',
         'MongoDB',
+        'PostgreSQL',
         'SQL',
         'Git',
         'GitHub',
@@ -132,14 +133,13 @@ export const TOOLKIT_DATA = {
     {
       name: 'Domain & Other Skills',
       items: [
-        'Data Pipelines',
+        'ETL Pipelines',
         'Data Cleaning',
         'Database Management',
         'Data Visualization',
         'Cybersecurity Fundamentals',
         'Authentication & Access Control',
-        'Statistical Analysis',
-        'Linux (Learning)',
+        'FastAPI',
       ],
     },
   ],
@@ -197,7 +197,7 @@ export const TODO_DATA = {
     },
     {
       id: 'telemetry-event-bus',
-      label: 'Mini game-telemetry event bus',
+      label: 'Mini game-telemetry event bus (project)',
       status: 'half',
     },
   ],
