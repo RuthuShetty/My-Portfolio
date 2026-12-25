@@ -147,22 +147,27 @@ button {
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.3fr) minmax(0, 0.85fr);
   gap: clamp(18px, 1.5vw, 24px);
   align-items: stretch;
 }
 
-/* Alternating asymmetric rows: wider card alternates right -> left -> right */
 #profile,
-#records,
 #projects {
-  grid-column: span 5;
+  grid-column: 1 / span 2;
 }
 
 #skills,
-#toolkit,
 #todo-list {
-  grid-column: span 7;
+  grid-column: 3 / span 1;
+}
+
+#toolkit {
+  grid-column: 1 / span 1;
+}
+
+#records {
+  grid-column: 2 / span 2;
 }
 
 #about-me,
