@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, SITE_LINKS } from '../config/portfolioData';
 import { AudioControls } from './AudioControls';
 import { SiteLogo } from './PixelIcons';
@@ -17,6 +17,7 @@ export function Navbar({
   onToggleTheme,
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState('');
   const copyTimerRef = useRef(null);
 
@@ -33,27 +34,37 @@ export function Navbar({
   }, []);
 
   useEffect(() => {
-    if (!copiedEmail) return;
+    if (!copiedEmail && !mobileMenuOpen) return;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setCopiedEmail('');
+        setMobileMenuOpen(false);
       }
     };
     const handlePointerDown = (e) => {
       if (!e.target.closest('.sticky-nav-outer')) {
         setCopiedEmail('');
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 900) {
+        setMobileMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('resize', handleResize);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('resize', handleResize);
     };
-  }, [copiedEmail]);
+  }, [copiedEmail, mobileMenuOpen]);
 
   const handleAboutClick = (e) => {
     e.preventDefault();
+    setMobileMenuOpen(false);
     onSelectSection('about-me');
     const el = document.getElementById('about-me');
     if (el) {
@@ -63,6 +74,7 @@ export function Navbar({
 
   const handleSecretClick = (e) => {
     e.preventDefault();
+    setMobileMenuOpen(false);
     onSelectSection('secret-cat');
     onRevealSecret();
   };
@@ -109,7 +121,22 @@ export function Navbar({
           <SiteLogo size={26} />
         </a>
 
-        <div className="nav-links-scroll">
+        <button
+          type="button"
+          className={`nav-menu-toggle ${mobileMenuOpen ? 'is-open' : ''}`}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="primary-nav-links"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+        >
+          {mobileMenuOpen ? <X size={14} aria-hidden="true" /> : <Menu size={14} aria-hidden="true" />}
+          <span>Menu</span>
+        </button>
+
+        <div
+          id="primary-nav-links"
+          className={`nav-links-scroll ${mobileMenuOpen ? 'is-mobile-open' : ''}`}
+        >
           {NAV_ITEMS.map((item, idx) => {
             const isAboutActive = item.id === 'about' && activeSection === 'about-me';
 
@@ -136,7 +163,10 @@ export function Navbar({
                   <button
                     ref={resumeTriggerRef}
                     type="button"
-                    onClick={onOpenResume}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenResume();
+                    }}
                     aria-haspopup="dialog"
                     aria-expanded={resumeOpen}
                     title={item.tooltip}
@@ -151,6 +181,7 @@ export function Navbar({
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
                     title={item.tooltip}
                     className="nav-link-btn"
                   >
@@ -161,7 +192,10 @@ export function Navbar({
                 {item.type === 'copy-email' && (
                   <button
                     type="button"
-                    onClick={() => handleCopyEmail(item.email)}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleCopyEmail(item.email);
+                    }}
                     title={item.tooltip}
                     aria-label={`Copy email address ${item.email}`}
                     className={`nav-link-btn ${copiedEmail ? 'is-copied' : ''}`}
