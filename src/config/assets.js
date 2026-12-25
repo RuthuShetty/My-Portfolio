@@ -21,6 +21,7 @@ import mimikyuImg from '../assets/mimikyu.png';
 import tulipPatchImg from '../assets/tulip-patch.png';
 import tangelaImg from '../assets/tangela.png';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
+import externalLinkPixelImg from '../assets/external-link-pixel.png';
 import boulderBadgeImg from '../assets/badges/boulder-badge.png';
 import cascadeBadgeImg from '../assets/badges/cascade-badge.png';
 import thunderBadgeImg from '../assets/badges/thunder-badge.png';
@@ -86,6 +87,10 @@ export const ASSETS = {
   siteLogo: {
     src: pokeballLogoImg,
     alt: 'Pink heart pixel-art Pokéball logo',
+  },
+  externalLinkIcon: {
+    src: externalLinkPixelImg,
+    alt: 'Open FragMetrics project website in a new tab',
   },
   calicoCatReal: {
     src: calicoCatRealImg,

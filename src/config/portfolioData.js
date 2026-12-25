@@ -168,6 +168,7 @@ export const PROJECT_DATA = {
   heading: 'POKÉDEX (PROJECTS)',
   project: {
     name: 'Fragmetrics',
+    url: 'https://fragmetricsgg.vercel.app/',
     description:
       'A gaming analytics data pipeline and dashboard, focused on player performance, match analysis and insights.',
     tags: ['Valorant Analytics', 'Data Pipeline', 'ETL', 'Player Insights'],

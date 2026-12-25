@@ -15,6 +15,23 @@ export function ProjectsCard() {
           <div className="project-title-row">
             <SiteLogo size={28} />
             <h3 className="project-name">{project.name}</h3>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-ext-link"
+              aria-label="Visit FragMetrics website"
+              title="Visit FragMetrics website"
+            >
+              <img
+                src={ASSETS.externalLinkIcon.src}
+                alt=""
+                className="project-ext-link-img pixel-img"
+                width={107}
+                height={116}
+                draggable="false"
+              />
+            </a>
             <span
               className="project-ambient-sparkle anim-twinkle"
               aria-hidden="true"

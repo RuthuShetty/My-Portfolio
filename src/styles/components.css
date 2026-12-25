@@ -1113,6 +1113,31 @@
   flex-wrap: wrap;
 }
 
+.project-ext-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  margin-left: -2px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.project-ext-link:hover,
+.project-ext-link:focus-visible {
+  transform: translate(1px, -1px);
+  filter: brightness(1.14) drop-shadow(0 1px 0 rgba(169, 59, 145, 0.35));
+}
+
+.project-ext-link-img {
+  display: block;
+  width: 17px;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .project-ambient-sparkle {
   display: inline-flex;
   align-items: center;
