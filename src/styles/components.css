@@ -396,6 +396,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  max-width: calc(100vw - 24px);
   padding: 5px 14px;
   background: #fff9d6;
   color: var(--text-primary);
@@ -406,6 +407,16 @@
   font-size: 1.15rem;
   white-space: nowrap;
   z-index: 45;
+}
+
+.nav-copy-mailto {
+  text-decoration: underline;
+  font-weight: 700;
+  color: var(--card-header-dark);
+}
+
+:root[data-theme='dark'] .nav-copy-mailto {
+  color: #72c9e8;
 }
 
 .nav-link-btn--secret {

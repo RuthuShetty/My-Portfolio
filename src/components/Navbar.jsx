@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Menu, X } from 'lucide-react';
+import { Check, Mail, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, SITE_LINKS } from '../config/portfolioData';
 import { AudioControls } from './AudioControls';
 import { SiteLogo } from './PixelIcons';
@@ -18,7 +18,7 @@ export function Navbar({
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState('');
+  const [emailStatus, setEmailStatus] = useState(null);
   const copyTimerRef = useRef(null);
 
   useEffect(() => {
@@ -34,16 +34,16 @@ export function Navbar({
   }, []);
 
   useEffect(() => {
-    if (!copiedEmail && !mobileMenuOpen) return;
+    if (!emailStatus && !mobileMenuOpen) return;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setCopiedEmail('');
+        setEmailStatus(null);
         setMobileMenuOpen(false);
       }
     };
     const handlePointerDown = (e) => {
       if (!e.target.closest('.sticky-nav-outer')) {
-        setCopiedEmail('');
+        setEmailStatus(null);
         setMobileMenuOpen(false);
       }
     };
@@ -60,7 +60,7 @@ export function Navbar({
       document.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('resize', handleResize);
     };
-  }, [copiedEmail, mobileMenuOpen]);
+  }, [emailStatus, mobileMenuOpen]);
 
   const handleAboutClick = (e) => {
     e.preventDefault();
@@ -81,29 +81,45 @@ export function Navbar({
 
   const handleCopyEmail = async (address) => {
     const targetEmail = address || SITE_LINKS.emailAddress;
+    let copySucceeded = false;
+
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(targetEmail);
-      } else {
-        throw new Error('Clipboard API unavailable');
+        copySucceeded = true;
       }
     } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = targetEmail;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
+      copySucceeded = false;
     }
 
-    setCopiedEmail(targetEmail);
+    if (!copySucceeded) {
+      let textarea;
+      try {
+        textarea = document.createElement('textarea');
+        textarea.value = targetEmail;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copySucceeded = document.execCommand('copy') === true;
+      } catch {
+        copySucceeded = false;
+      } finally {
+        if (textarea && textarea.parentNode) {
+          textarea.parentNode.removeChild(textarea);
+        }
+      }
+    }
+
+    setEmailStatus({ ok: copySucceeded, address: targetEmail });
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => {
-      setCopiedEmail('');
-    }, 2600);
+    copyTimerRef.current = setTimeout(
+      () => {
+        setEmailStatus(null);
+      },
+      copySucceeded ? 2600 : 6000
+    );
   };
 
   return (
@@ -198,7 +214,7 @@ export function Navbar({
                     }}
                     title={item.tooltip}
                     aria-label={`Copy email address ${item.email}`}
-                    className={`nav-link-btn ${copiedEmail ? 'is-copied' : ''}`}
+                    className={`nav-link-btn ${emailStatus?.ok ? 'is-copied' : ''}`}
                   >
                     {item.label}
                   </button>
@@ -227,10 +243,24 @@ export function Navbar({
         </div>
       </nav>
 
-      {copiedEmail && (
+      {emailStatus && (
         <div role="status" aria-live="polite" className="nav-copy-toast pixel-popover-enter">
-          <Check size={15} aria-hidden="true" />
-          <span>Copied email: {copiedEmail}</span>
+          {emailStatus.ok ? (
+            <>
+              <Check size={15} aria-hidden="true" />
+              <span>Copied email: {emailStatus.address}</span>
+            </>
+          ) : (
+            <>
+              <Mail size={15} aria-hidden="true" />
+              <span>
+                Copy failed —{' '}
+                <a href={`mailto:${emailStatus.address}`} className="nav-copy-mailto">
+                  {emailStatus.address}
+                </a>
+              </span>
+            </>
+          )}
         </div>
       )}
     </div>
