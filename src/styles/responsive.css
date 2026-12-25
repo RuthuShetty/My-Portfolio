@@ -1,0 +1,238 @@
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+@media (max-width: 900px) {
+  .audio-range-inline {
+    display: none;
+  }
+
+  .pixel-nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 10px;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+    margin-right: auto;
+  }
+
+  .nav-links-scroll {
+    display: none;
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 8px;
+    padding: 8px 0 2px;
+    border-top: 2px dashed rgba(169, 59, 145, 0.32);
+    overflow-x: visible;
+  }
+
+  .nav-links-scroll.is-mobile-open {
+    display: flex;
+  }
+
+  :root[data-theme='dark'] .nav-links-scroll {
+    border-top-color: rgba(130, 155, 216, 0.35);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-section {
+    height: 430px;
+  }
+
+  .hero-characters-left {
+    margin-left: 10px;
+  }
+
+  .hero-gastly-wrap {
+    margin-right: 110px;
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    height: 390px;
+  }
+
+  .hero-inner {
+    padding: 10px 0 0;
+  }
+
+  .hud-pill {
+    padding: 5px 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  .hero-stage {
+    height: 175px;
+    padding-bottom: 6px;
+  }
+
+  .hero-characters-left {
+    margin-left: 0;
+  }
+
+  .hero-girl-wrap {
+    width: 118px;
+  }
+
+  .hero-cat-wrap {
+    width: 74px;
+  }
+
+  .hero-char-tooltip {
+    font-size: 1.04rem;
+    padding: 2px 9px;
+  }
+
+  .hero-char-tooltip--girl {
+    left: 20%;
+    bottom: calc(100% - 6px);
+  }
+
+  .hero-char-tooltip--cat {
+    left: 65%;
+    bottom: calc(100% + 26px);
+  }
+
+  .hero-gastly-wrap {
+    width: 82px;
+    margin-right: 44px;
+    margin-bottom: 42px;
+  }
+
+  .trainer-layout,
+  .records-layout,
+  .project-layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trainer-portrait-frame,
+  .records-mascot,
+  .project-mascot-box {
+    align-self: center;
+  }
+
+  #records .card-watermark {
+    right: 16px;
+    top: 50%;
+  }
+
+  #projects .card-watermark {
+    right: 16px;
+    top: 14px;
+    transform: none;
+  }
+
+  .project-info {
+    padding-right: 0;
+  }
+
+  .secret-cat-body {
+    justify-content: center;
+  }
+
+  .secret-photo-frame {
+    width: 196px;
+    height: 245px;
+  }
+
+  .pixel-nav {
+    padding: 5px 10px;
+  }
+
+  .nav-link-btn {
+    font-size: 1.16rem;
+    padding: 3px 8px;
+  }
+
+  .audio-controls-wrap {
+    padding-left: 7px;
+  }
+
+  .audio-controls-bar {
+    gap: 4px;
+  }
+
+  .audio-ctrl-btn {
+    height: 26px;
+    padding: 0 5px;
+  }
+
+  .skill-list {
+    padding-right: 96px;
+  }
+
+  .skill-ditto-deco {
+    width: 84px;
+    right: 10px;
+    bottom: 8px;
+  }
+
+  .toolkit-cubone-deco {
+    width: 64px;
+    bottom: 8px;
+    right: 10px;
+  }
+
+  .toolkit-category:last-child .toolkit-items-line {
+    padding-right: 82px;
+  }
+
+  .profile-lower-scene {
+    padding-top: 12px;
+    gap: 8px;
+  }
+
+  .profile-ambient-scenery {
+    min-width: 82px;
+    min-height: 76px;
+  }
+
+  .profile-ambient-flower {
+    width: 66px;
+  }
+
+  .profile-snorlax-deco {
+    width: 152px;
+    margin-right: 4px;
+  }
+
+  .snorlax-zzz--1 {
+    right: 0px;
+  }
+
+  .snorlax-zzz--2 {
+    right: -7px;
+  }
+
+  .snorlax-zzz--3 {
+    right: -13px;
+  }
+
+  .about-paragraphs {
+    padding-right: 0;
+  }
+
+  .about-bottom-bar {
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .about-mimikyu-deco {
+    width: 66px;
+  }
+
+  .footer-inner {
+    padding: 14px;
+  }
+}

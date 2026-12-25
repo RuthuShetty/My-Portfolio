@@ -1,0 +1,648 @@
+/* ============================================================
+   CARD 1: HELLO, TRAINER!!
+   ============================================================ */
+.trainer-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.6vw, 28px);
+}
+
+.trainer-portrait-frame {
+  flex-shrink: 0;
+  width: clamp(148px, 10.5vw, 178px);
+  background: #ffffff;
+  border: 3px solid var(--card-border-outer);
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow:
+    inset 0 0 0 3px #b7c8ff,
+    0 3px 0 var(--card-border-outer);
+}
+
+.trainer-portrait-frame img {
+  width: 100%;
+  border-radius: 7px;
+  border: 2px solid var(--card-border-outer);
+}
+
+.trainer-bio-list {
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.trainer-bio-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 1.24rem;
+  line-height: 1.18;
+}
+
+.trainer-bullet-icon {
+  margin-top: 2px;
+}
+
+.bio-label {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Trainer Level Progress Bar */
+.level-progress-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed rgba(169, 59, 145, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.level-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.level-days-text {
+  font-family: var(--font-body);
+  font-size: 1.24rem;
+  line-height: 1;
+  color: var(--card-header-dark);
+  font-weight: 700;
+}
+
+.level-bar-track {
+  width: 100%;
+  height: 16px;
+  background: #ffffff;
+  border: 2.5px solid var(--card-border-outer);
+  border-radius: 999px;
+  padding: 2px;
+  box-shadow:
+    inset 0 2px 0 rgba(23, 20, 60, 0.14),
+    0 2px 0 rgba(23, 20, 60, 0.22);
+  overflow: hidden;
+}
+
+.level-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff99cb 0%, #ff63ae 55%, #c43d9f 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sleeping Snorlax & balanced ambient scenery inside HELLO, TRAINER!! card */
+#profile .retro-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-lower-scene {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.profile-ambient-scenery {
+  position: relative;
+  flex: 1;
+  min-width: 120px;
+  min-height: 78px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.profile-ambient-flower {
+  position: absolute;
+  left: 4px;
+  bottom: 0px;
+  width: clamp(66px, 5.4vw, 84px);
+  opacity: 0.94;
+}
+
+.profile-ambient-flower img {
+  width: 100%;
+  height: auto;
+}
+
+.profile-snorlax-deco {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: clamp(2px, 0.5vw, 10px);
+  width: clamp(150px, 13.8vw, 206px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.profile-snorlax-deco img {
+  width: 100%;
+  height: auto;
+}
+
+.snorlax-zzz {
+  position: absolute;
+  font-family: var(--font-pixel);
+  color: var(--card-border-outer);
+  text-shadow: 1.5px 1.5px 0 #ffffff;
+  line-height: 1;
+}
+
+.snorlax-zzz--1 {
+  top: 20%;
+  right: 2px;
+  font-size: 0.64rem;
+  animation-delay: 0s;
+}
+
+.snorlax-zzz--2 {
+  top: 9%;
+  right: -8px;
+  font-size: 0.54rem;
+  animation-delay: 0.55s;
+}
+
+.snorlax-zzz--3 {
+  top: -1%;
+  right: -16px;
+  font-size: 0.44rem;
+  animation-delay: 1.1s;
+}
+
+/* ============================================================
+   CARD 2: SKILL TREE
+   ============================================================ */
+.skill-list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0 118px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.skill-item {
+  display: inline-flex;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  gap: 9px;
+  padding: 3px 12px 3px 8px;
+  border-radius: 7px;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.15;
+  border: 2px solid transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.skill-item img {
+  margin-top: 2px;
+}
+
+.skill-item span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.skill-item:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: var(--accent-pink);
+  transform: translateX(4px);
+}
+
+.skill-ditto-deco {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  width: 105px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============================================================
+   CARD 3: MY TOOLKIT (compact matching reference)
+   ============================================================ */
+#toolkit .retro-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.toolkit-categories {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.toolkit-category {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.toolkit-pill-heading {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 13px;
+  background: linear-gradient(180deg, #5867de 0%, var(--pill-blue) 100%);
+  color: #ffffff;
+  border: 2px solid var(--card-border-outer);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 0 var(--card-border-outer);
+}
+
+.toolkit-items-line {
+  margin: 0;
+  padding-left: 8px;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px 7px;
+}
+
+.toolkit-category:last-child .toolkit-items-line {
+  padding-right: 98px;
+}
+
+.toolkit-dot {
+  color: var(--card-border-outer);
+  opacity: 0.75;
+}
+
+.toolkit-item-text {
+  transition: color 0.15s ease;
+}
+
+.toolkit-item-text:hover {
+  color: var(--card-header);
+}
+
+.toolkit-cubone-deco {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  width: 78px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============================================================
+   CARD 4: PLAYER RECORDS
+   ============================================================ */
+.records-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 1.6vw, 28px);
+}
+
+#records .card-watermark {
+  right: clamp(148px, 10.5vw, 190px);
+  top: 48%;
+}
+
+.records-mascot {
+  flex-shrink: 0;
+  width: clamp(106px, 7.5vw, 134px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.records-list {
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 1.2rem;
+  line-height: 1.18;
+}
+
+.records-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.records-bullet-icon {
+  margin-top: 2px;
+}
+
+.exploring-sublist {
+  list-style: disc;
+  margin: 3px 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ============================================================
+   CARD 5: POKÉDEX (PROJECTS)
+   ============================================================ */
+.project-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 2vw, 32px);
+}
+
+#projects .card-watermark {
+  top: 14px;
+  right: clamp(224px, 16.5vw, 286px);
+  transform: none;
+}
+
+.project-mascot-box {
+  flex-shrink: 0;
+  width: clamp(148px, 10vw, 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.project-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 0;
+}
+
+.project-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-ext-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  margin-left: -2px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.project-ext-link:hover,
+.project-ext-link:focus-visible {
+  transform: translate(1px, -1px);
+  filter: brightness(1.14) drop-shadow(0 1px 0 rgba(169, 59, 145, 0.35));
+}
+
+.project-ext-link-img {
+  display: block;
+  width: 17px;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.project-ambient-sparkle {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.project-name {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.85rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.project-description {
+  margin: 0;
+  font-size: 1.28rem;
+  line-height: 1.24;
+  color: var(--text-primary);
+  max-width: 78ch;
+}
+
+.project-tags {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 8px;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5e6ff 100%);
+  border: 2px solid var(--card-border-outer);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+  box-shadow: 0 2px 0 var(--card-border-outer);
+}
+
+/* ============================================================
+   CARD 5B: TO-DO-LIST (next to Projects)
+   ============================================================ */
+#todo-list .retro-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-card-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.todo-main-row {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.todo-list {
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: auto 0;
+  padding: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.todo-tangela-deco {
+  flex-shrink: 0;
+  width: clamp(68px, 5.4vw, 82px);
+  align-self: flex-end;
+  pointer-events: none;
+  user-select: none;
+}
+
+.todo-tangela-deco img {
+  width: 100%;
+  height: auto;
+}
+
+.todo-item {
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+  min-width: 0;
+  gap: 9px;
+  padding: 2px 6px 2px 4px;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.todo-heart-btn {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3px;
+  padding: 2px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.todo-heart-tooltip {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: -4px;
+  padding: 2px 9px;
+  background: linear-gradient(180deg, #ffe9f5 0%, #efd8ff 100%);
+  color: var(--text-primary);
+  border: 2.5px solid #2b1a54;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 #2b1a54;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(5px);
+  z-index: 12;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.todo-heart-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 11px;
+  width: 8px;
+  height: 8px;
+  background: #efd8ff;
+  border-right: 2.5px solid #2b1a54;
+  border-bottom: 2.5px solid #2b1a54;
+  transform: rotate(45deg);
+}
+
+.todo-heart-btn.is-tooltip-open .todo-heart-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.todo-item-text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-heart-tooltip {
+    transition: none;
+  }
+}
+
+.todo-updating-note {
+  align-self: flex-end;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--card-header-dark);
+  text-align: right;
+}

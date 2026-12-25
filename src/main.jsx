@@ -3,7 +3,14 @@ import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import './styles/global.css';
 import './styles/animations.css';
-import './styles/components.css';
+import './styles/hero.css';
+import './styles/navbar.css';
+import './styles/retro-card.css';
+import './styles/cards.css';
+import './styles/about-secret-footer.css';
+import './styles/responsive.css';
+import './styles/achievements-modals.css';
+import './styles/theme-dark.css';
 
 const resetScrollToTopOnLoad = () => {
   if (window.location.hash) {

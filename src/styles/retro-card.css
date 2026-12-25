@@ -1,0 +1,95 @@
+/* ============================================================
+   RETRO POKÉMON WINDOW CARD (matching reference layered borders)
+   ============================================================ */
+.retro-card {
+  position: relative;
+  background-color: var(--card-bg);
+  border: 3px solid var(--card-border-outer);
+  border-radius: 15px;
+  box-shadow:
+    inset 0 0 0 3px #ffffff,
+    inset 0 0 0 6px var(--card-border-pink),
+    0 5px 0 var(--card-border-outer);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.retro-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 3px #ffffff,
+    inset 0 0 0 6px var(--card-border-pink),
+    0 7px 0 var(--card-border-outer);
+}
+
+.retro-card-header {
+  background: linear-gradient(180deg, var(--card-header) 0%, var(--card-header-dark) 100%);
+  border-bottom: 3px solid var(--card-border-outer);
+  margin: 0;
+  border-radius: 12px 12px 0 0;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.retro-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.retro-card-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.68rem, 1.15vw, 0.86rem);
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 var(--card-border-outer);
+  line-height: 1.35;
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.win-btn {
+  width: 21px;
+  height: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5d8f0;
+  border: 2px solid var(--card-border-outer);
+  border-radius: 4px;
+  color: var(--card-border-outer);
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  line-height: 1;
+  box-shadow: inset 0 -2px 0 rgba(169, 59, 145, 0.28);
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+}
+
+.retro-card-body {
+  position: relative;
+  padding: 18px clamp(20px, 1.8vw, 32px) 20px;
+  flex: 1;
+}
+
+.card-watermark {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+}

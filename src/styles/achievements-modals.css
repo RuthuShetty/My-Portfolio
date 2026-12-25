@@ -1,0 +1,521 @@
+/* ============================================================
+   CARD 7: TRAINER ACHIEVEMENTS (Collectible Badge Case)
+   ============================================================ */
+.achievements-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.achievements-subtitle {
+  margin: 0;
+  font-size: 1.24rem;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 76px);
+  justify-content: flex-start;
+  gap: 18px 22px;
+}
+
+.achievement-grid-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.achievement-badge-btn {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  box-shadow: none;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.achievement-badge-img {
+  display: block;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 0 rgba(23, 20, 60, 0.24));
+  transition: transform 0.18s ease, filter 0.18s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.achievement-badge-btn:hover .achievement-badge-img,
+.achievement-badge-btn:focus-visible .achievement-badge-img,
+.achievement-badge-btn.is-selected .achievement-badge-img {
+  transform: translateY(-4px) scale(1.07);
+  filter: drop-shadow(0 6px 0 rgba(43, 26, 84, 0.34));
+}
+
+.achievement-badge-btn:active .achievement-badge-img {
+  transform: translateY(1px) scale(0.98);
+  filter: drop-shadow(0 2px 0 rgba(23, 20, 60, 0.24));
+}
+
+.achievement-tooltip {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: 2px 9px;
+  background: linear-gradient(180deg, #ffe9f5 0%, #efd8ff 100%);
+  color: var(--text-primary);
+  border: 2.5px solid #2b1a54;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 #2b1a54;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.achievement-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #efd8ff;
+  border-right: 2.5px solid #2b1a54;
+  border-bottom: 2.5px solid #2b1a54;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.achievement-badge-btn:hover .achievement-tooltip,
+.achievement-badge-btn:focus-visible .achievement-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: none) {
+  .achievement-badge-btn:hover .achievement-tooltip {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-tooltip,
+  .achievement-badge-img {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .achievements-grid {
+    grid-template-columns: repeat(4, minmax(54px, 64px));
+    justify-content: space-between;
+    gap: 14px 8px;
+  }
+
+  .achievement-badge-btn {
+    width: 62px;
+    height: 62px;
+    padding: 0;
+  }
+
+  .achievement-badge-img {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* ============================================================
+   UNIFIED PIXEL POPUP & MODAL SYSTEM
+   ============================================================ */
+@keyframes pixelModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pokedexCenterOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(0.76);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pixel-popover-enter {
+  animation: pixelModalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pixel-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(14, 14, 34, 0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: pixelBackdropFade 0.2s ease;
+}
+
+@keyframes pixelBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pixel-modal-dialog {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  animation: pixelModalEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pixel-modal-dialog:focus {
+  outline: none;
+}
+
+.pixel-modal-dialog--window {
+  width: 100%;
+  max-width: 520px;
+}
+
+.pixel-modal-dialog--achievement {
+  max-width: 480px;
+}
+
+.pixel-modal-dialog--pokedex {
+  width: min(92vw, 880px, calc((100vh - 48px) * 1450 / 1085));
+  height: min(calc(100vh - 48px), calc(92vw * 1085 / 1450), calc(880px * 1085 / 1450));
+  background: transparent;
+  border: none;
+  animation: none;
+}
+
+.pixel-modal-dialog--achievement {
+  animation: none;
+}
+
+.resume-modal-card,
+.achievement-modal-card {
+  width: 100%;
+}
+
+.achievement-modal-card {
+  transform-origin: center center;
+  animation: pokedexCenterOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.resume-modal-card:hover,
+.achievement-modal-card:hover {
+  transform: none;
+}
+
+.win-btn--close {
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 0;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.win-btn--close:hover,
+.win-btn--close:focus-visible {
+  background: #ff99cb;
+  transform: translateY(-1px);
+  outline: 2px solid var(--card-border-outer);
+  outline-offset: 1px;
+}
+
+.resume-modal-body,
+.achievement-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pokedex-lights-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pokedex-lens {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e4f8ff 0%, #52c4ff 45%, #2b6be6 100%);
+  border: 2.5px solid var(--card-border-outer);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.72),
+    0 2px 0 var(--card-border-outer);
+}
+
+.pokedex-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--card-border-outer);
+}
+
+.pokedex-led--red {
+  background: #ff5b7f;
+}
+
+.pokedex-led--yellow {
+  background: var(--accent-yellow);
+}
+
+.pokedex-led--green {
+  background: #5de88a;
+}
+
+.achievement-modal-tag {
+  margin-left: auto;
+  padding: 2px 9px;
+  background: #fff9d6;
+  border: 2px solid var(--card-border-outer);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: 0 2px 0 var(--card-border-outer);
+}
+
+.resume-modal-screen,
+.achievement-modal-screen {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.88);
+  border: 3px solid var(--card-border-outer);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow:
+    inset 0 0 0 3px var(--card-border-lavender),
+    0 3px 0 var(--card-border-outer);
+}
+
+.resume-modal-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.achievement-modal-screen {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.achievement-modal-icon-frame {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffe9f5 0%, #f1deff 100%);
+  border: 2.5px solid var(--card-border-outer);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    0 3px 0 var(--card-border-outer);
+}
+
+.achievement-modal-badge-img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.achievement-modal-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-modal-title,
+.achievement-modal-name {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.84rem, 1.4vw, 1.02rem);
+  color: var(--text-primary);
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+}
+
+.resume-modal-desc,
+.achievement-modal-desc {
+  margin: 0;
+  font-size: 1.28rem;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+.resume-modal-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+
+.resume-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 180px;
+  padding: 10px 16px;
+  border: 3px solid var(--card-border-outer);
+  border-radius: 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--card-border-outer);
+  transition:
+    transform 0.16s ease,
+    background-color 0.2s ease,
+    box-shadow 0.16s ease;
+}
+
+.resume-action-btn--view {
+  background: var(--card-header);
+  color: #ffffff;
+}
+
+.resume-action-btn--view:hover,
+.resume-action-btn--view:focus-visible {
+  background: var(--card-header-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--card-border-outer);
+  outline: 2px solid var(--card-border-outer);
+  outline-offset: 2px;
+}
+
+.resume-action-btn--download {
+  background: var(--accent-yellow);
+  color: var(--text-primary);
+}
+
+.resume-action-btn--download:hover,
+.resume-action-btn--download:focus-visible {
+  background: #ffe36e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--card-border-outer);
+  outline: 2px solid var(--card-border-outer);
+  outline-offset: 2px;
+}
+
+.pokedex-modal-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform-origin: center center;
+  animation: pokedexCenterOpen 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  background: transparent;
+  border: none;
+  user-select: none;
+}
+
+@media (max-width: 600px) {
+  .pixel-modal-backdrop {
+    padding: 16px;
+  }
+
+  .pixel-modal-dialog--pokedex {
+    width: min(calc(100vw - 32px), calc((100vh - 32px) * 1450 / 1085));
+    height: min(calc(100vh - 32px), calc((100vw - 32px) * 1085 / 1450));
+  }
+
+  .resume-modal-screen,
+  .achievement-modal-screen {
+    padding: 13px 14px;
+  }
+
+  .achievement-modal-screen {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .resume-modal-actions {
+    flex-direction: column;
+  }
+
+  .resume-action-btn {
+    flex: none;
+    width: 100%;
+    font-size: 0.75rem;
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-modal-backdrop,
+  .pixel-modal-dialog,
+  .pixel-popover-enter,
+  .pokedex-modal-img,
+  .achievement-modal-card {
+    animation: none;
+  }
+}
