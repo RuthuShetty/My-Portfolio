@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { Download, ExternalLink } from 'lucide-react';
 import { RESUME_DATA } from '../config/portfolioData';
-import { PokeballIcon, SiteLogo } from './PixelIcons';
+import { SiteLogo } from './PixelIcons';
 import { PixelModal } from './PixelModal';
 
 export function ResumeModal({ isOpen, onClose, triggerRef }) {
@@ -42,10 +42,6 @@ export function ResumeModal({ isOpen, onClose, triggerRef }) {
         </header>
 
         <div className="retro-card-body resume-modal-body">
-          <div className="card-watermark" aria-hidden="true">
-            <PokeballIcon size={82} />
-          </div>
-
           <div className="pokedex-lights-row" aria-hidden="true">
             <span className="pokedex-lens" />
             <span className="pokedex-led pokedex-led--red" />
