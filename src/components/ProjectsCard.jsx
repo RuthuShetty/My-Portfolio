@@ -41,6 +41,16 @@ export function ProjectsCard() {
           </div>
 
           <p className="project-description">{project.description}</p>
+
+          {Array.isArray(project.tags) && project.tags.length > 0 && (
+            <ul className="project-tags" aria-label="Technologies used">
+              {project.tags.map((tag) => (
+                <li key={tag} className="project-tag">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="project-mascot-box">

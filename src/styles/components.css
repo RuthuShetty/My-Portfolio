@@ -1185,6 +1185,29 @@
   max-width: 78ch;
 }
 
+.project-tags {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 8px;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5e6ff 100%);
+  border: 2px solid var(--card-border-outer);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+  box-shadow: 0 2px 0 var(--card-border-outer);
+}
+
 /* ============================================================
    CARD 5B: TO-DO-LIST (next to Projects)
    ============================================================ */
@@ -2939,6 +2962,13 @@
 
 :root[data-theme='dark'] .project-ambient-sparkle {
   display: none;
+}
+
+:root[data-theme='dark'] .project-tag {
+  background: linear-gradient(180deg, #2b3d6e 0%, #192344 100%);
+  border-color: #829bd8;
+  color: #b8c9f0;
+  box-shadow: 0 2px 0 #0b0f26;
 }
 
 :root[data-theme='dark'] #records .retro-card-body {
