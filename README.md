@@ -4,12 +4,13 @@ Welcome to my little corner of the internet!
 
 I'm **Ruthu S**, a third-year Computer Science Engineering student at Dayananda Sagar College of Engineering (DSCE), Bangalore, India.
 
-I'm particularly interested in **software development, data engineering, and statistical analytics**. I enjoy combining creativity with problem-solving, exploring new technologies, and turning ideas into working projects.
+I'm particularly interested in **software development, data engineering, and front-end development**. I tend to combine creativity with problem-solving, exploring new technologies, turning my ideas into actual working projects, finding meaningful insights and exploring everything i possibly can.
 
 This portfolio is designed as a Pokémon-inspired interactive experience, bringing together my technical interests, skills, projects, and a little bit of personality.
 
 ## ♡ Link: https://ruthusathish.runs-on.dev/
-<img width="1887" height="660" alt="image" src="https://github.com/user-attachments/assets/8380767d-7d84-4db9-8567-fa0bd307998f" />
+<img width="1887" height="670" alt="image" src="https://github.com/user-attachments/assets/12239cda-59a0-4cc9-8344-ffe35c67da92" />
+
 
 ---
 
@@ -31,6 +32,7 @@ Features include:
 - Background music and button interaction sounds.
 - Dynamic birthday-based level and progress bar.
 - Functional navigation and external links.
+- Light and Dark mode where the UI changes as well
 
 ## ♡ Tech Stack
 
@@ -56,7 +58,7 @@ Features include:
 
 ## ♡ Featured Project
 
-### FragMetrics
+### Fragmetrics
 
 A gaming analytics data pipeline and dashboard for Valorant, focused on player performance, match analysis, and insights.
 
