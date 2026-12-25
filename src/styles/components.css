@@ -2610,6 +2610,10 @@
     0 3px 0 #0b0f26;
 }
 
+:root[data-theme='dark'] .hud-hearts {
+  display: none;
+}
+
 :root[data-theme='dark'] .hero-zzz {
   color: #b8c9f0;
   text-shadow: 1px 1px 0 #10152f;
@@ -2846,6 +2850,26 @@
 
 :root[data-theme='dark'] .project-divider {
   background: rgba(130, 155, 216, 0.38);
+}
+
+:root[data-theme='dark'] .project-ambient-sparkle {
+  display: none;
+}
+
+:root[data-theme='dark'] #records .retro-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-theme='dark'] #records .records-layout {
+  flex: 1;
+}
+
+@media (min-width: 641px) {
+  :root[data-theme='dark'] #records .records-mascot {
+    align-self: flex-end;
+    margin-bottom: -4px;
+  }
 }
 
 :root[data-theme='dark'] .project-ext-link:hover,
