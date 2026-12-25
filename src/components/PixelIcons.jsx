@@ -2,16 +2,28 @@ import React from 'react';
 import { ASSETS } from '../config/assets';
 
 export function SiteLogo({ size = 24, className = '' }) {
+  const sharedStyle = { width: size, height: size, objectFit: 'contain', flexShrink: 0 };
   return (
-    <img
-      src={ASSETS.siteLogo.src}
-      alt=""
-      aria-hidden="true"
-      width={size}
-      height={size}
-      className={`pixel-img ${className}`.trim()}
-      style={{ width: size, height: size, objectFit: 'contain', flexShrink: 0 }}
-    />
+    <>
+      <img
+        src={ASSETS.siteLogo.src}
+        alt=""
+        aria-hidden="true"
+        width={size}
+        height={size}
+        className={`pixel-img site-logo-img site-logo-img--light ${className}`.trim()}
+        style={sharedStyle}
+      />
+      <img
+        src={ASSETS.siteLogoDark.src}
+        alt=""
+        aria-hidden="true"
+        width={size}
+        height={size}
+        className={`pixel-img site-logo-img site-logo-img--dark ${className}`.trim()}
+        style={sharedStyle}
+      />
+    </>
   );
 }
 

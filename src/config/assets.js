@@ -21,6 +21,7 @@ import mimikyuImg from '../assets/mimikyu.png';
 import tulipPatchImg from '../assets/tulip-patch.png';
 import tangelaImg from '../assets/tangela.png';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
+import pokeballLogoDarkImg from '../assets/pokeball-logo-dark.png';
 import externalLinkPixelImg from '../assets/external-link-pixel.png';
 import boulderBadgeImg from '../assets/badges/boulder-badge.png';
 import cascadeBadgeImg from '../assets/badges/cascade-badge.png';
@@ -87,6 +88,10 @@ export const ASSETS = {
   siteLogo: {
     src: pokeballLogoImg,
     alt: 'Pink heart pixel-art Pokéball logo',
+  },
+  siteLogoDark: {
+    src: pokeballLogoDarkImg,
+    alt: 'Blue and white pixel-art Pokéball logo',
   },
   externalLinkIcon: {
     src: externalLinkPixelImg,

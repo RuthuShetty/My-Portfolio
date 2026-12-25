@@ -2553,6 +2553,22 @@
   opacity: 1;
 }
 
+.site-logo-img--light {
+  display: block;
+}
+
+.site-logo-img--dark {
+  display: none;
+}
+
+:root[data-theme='dark'] .site-logo-img--light {
+  display: none;
+}
+
+:root[data-theme='dark'] .site-logo-img--dark {
+  display: block;
+}
+
 :root[data-theme='dark'] .hero-section {
   background-color: #10152f;
   border-bottom-color: #829bd8;
