@@ -1112,7 +1112,14 @@
   z-index: 1;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: clamp(20px, 2vw, 32px);
+}
+
+#projects .card-watermark {
+  top: 14px;
+  right: clamp(224px, 16.5vw, 286px);
+  transform: none;
 }
 
 .project-mascot-box {
@@ -1138,7 +1145,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-right: 48px;
+  padding-right: 0;
 }
 
 .project-title-row {
@@ -1741,6 +1748,12 @@
   #records .card-watermark {
     right: 16px;
     top: 50%;
+  }
+
+  #projects .card-watermark {
+    right: 16px;
+    top: 14px;
+    transform: none;
   }
 
   .project-info {

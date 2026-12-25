@@ -11,6 +11,23 @@ export function ProjectsCard() {
   return (
     <RetroCard id="projects" title={PROJECT_DATA.heading} delayMs={210}>
       <div className="project-layout">
+        <div className="project-info">
+          <div className="project-title-row">
+            <SiteLogo size={28} />
+            <h3 className="project-name">{project.name}</h3>
+            <span
+              className="project-ambient-sparkle anim-twinkle"
+              aria-hidden="true"
+            >
+              <PixelStar size={13} fill="#FFD83D" />
+            </span>
+          </div>
+
+          <p className="project-description">{project.description}</p>
+        </div>
+
+        <div className="project-divider" aria-hidden="true" />
+
         <div className="project-mascot-box">
           <div
             className="anim-twinkle"
@@ -41,23 +58,6 @@ export function ProjectsCard() {
             width={136}
             height={146}
           />
-        </div>
-
-        <div className="project-divider" aria-hidden="true" />
-
-        <div className="project-info">
-          <div className="project-title-row">
-            <SiteLogo size={28} />
-            <h3 className="project-name">{project.name}</h3>
-            <span
-              className="project-ambient-sparkle anim-twinkle"
-              aria-hidden="true"
-            >
-              <PixelStar size={13} fill="#FFD83D" />
-            </span>
-          </div>
-
-          <p className="project-description">{project.description}</p>
         </div>
       </div>
     </RetroCard>
