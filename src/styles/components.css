@@ -1201,15 +1201,15 @@
   gap: 10px;
 }
 
-.todo-horsea-deco {
+.todo-tangela-deco {
   flex-shrink: 0;
-  width: clamp(56px, 4.6vw, 68px);
+  width: clamp(68px, 5.4vw, 82px);
   align-self: flex-end;
   pointer-events: none;
   user-select: none;
 }
 
-.todo-horsea-deco img {
+.todo-tangela-deco img {
   width: 100%;
   height: auto;
 }

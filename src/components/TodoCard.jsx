@@ -66,14 +66,14 @@ export function TodoCard() {
             })}
           </ul>
 
-          <div className="todo-horsea-deco anim-bob" aria-hidden="true">
+          <div className="todo-tangela-deco anim-bob" aria-hidden="true">
             <img
-              src={ASSETS.horsea.src}
+              src={ASSETS.tangela.src}
               alt=""
               className="pixel-img"
               loading="lazy"
-              width={175}
-              height={225}
+              width={264}
+              height={242}
             />
           </div>
         </div>
