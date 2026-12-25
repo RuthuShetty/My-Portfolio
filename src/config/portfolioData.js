@@ -177,12 +177,10 @@ export const PROJECT_DATA = {
 export const TODO_DATA = {
   heading: 'TO-DO-LIST',
   items: [
-    {
-      id: 'linux',
-      label: 'Linux',
-      completed: false,
-    },
+    'Learning Linux',
+    'Mini game-telemetry event bus (halfway done)',
   ],
+  note: 'constantly updating this',
 };
 
 export const ABOUT_DATA = {
