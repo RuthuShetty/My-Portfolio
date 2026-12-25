@@ -19,6 +19,7 @@ import cuboneImg from '../assets/cubone.png';
 import snorlaxImg from '../assets/snorlax.png';
 import mimikyuImg from '../assets/mimikyu.png';
 import tulipPatchImg from '../assets/tulip-patch.png';
+import horseaImg from '../assets/horsea.png';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
 import calicoCatRealImg from '../assets/calico-cat-real.jpg';
 import heroLandscapeImg from '../assets/background-elements/hero-landscape.png';
@@ -68,6 +69,10 @@ export const ASSETS = {
   tulipPatch: {
     src: tulipPatchImg,
     alt: 'Small 16-bit pixel-art grass patch with pink, yellow, and lavender tulips',
+  },
+  horsea: {
+    src: horseaImg,
+    alt: 'Cute 16-bit pixel-art Horsea floating with curled tail',
   },
   siteLogo: {
     src: pokeballLogoImg,

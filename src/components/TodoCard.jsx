@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ASSETS } from '../config/assets';
 import { TODO_DATA, TODO_STATUS_META } from '../config/portfolioData';
 import { TodoPixelHeart } from './PixelIcons';
 import { RetroCard } from './RetroCard';
@@ -33,36 +34,49 @@ export function TodoCard() {
   return (
     <RetroCard id="todo-list" title={TODO_DATA.heading} delayMs={240}>
       <div className="todo-card-content">
-        <ul className="todo-list" ref={listRef}>
-          {TODO_DATA.items.map((item) => {
-            const statusMeta = TODO_STATUS_META[item.status] || TODO_STATUS_META.empty;
-            const isOpen = openTooltipId === item.id;
-            const tooltipId = `todo-tooltip-${item.id}`;
+        <div className="todo-main-row">
+          <ul className="todo-list" ref={listRef}>
+            {TODO_DATA.items.map((item) => {
+              const statusMeta = TODO_STATUS_META[item.status] || TODO_STATUS_META.empty;
+              const isOpen = openTooltipId === item.id;
+              const tooltipId = `todo-tooltip-${item.id}`;
 
-            return (
-              <li key={item.id} className="todo-item">
-                <button
-                  type="button"
-                  data-sfx-skip="true"
-                  className={`todo-heart-btn ${isOpen ? 'is-tooltip-open' : ''}`}
-                  aria-label={`${item.label} status: ${statusMeta.label}`}
-                  aria-describedby={tooltipId}
-                  onMouseEnter={() => handleMouseEnter(item.id)}
-                  onMouseLeave={() => setOpenTooltipId((prev) => (prev === item.id ? null : prev))}
-                  onFocus={() => setOpenTooltipId(item.id)}
-                  onBlur={() => setOpenTooltipId((prev) => (prev === item.id ? null : prev))}
-                  onClick={() => handleTap(item.id)}
-                >
-                  <span id={tooltipId} role="tooltip" className="todo-heart-tooltip">
-                    {statusMeta.label}
-                  </span>
-                  <TodoPixelHeart status={item.status} size={20} />
-                </button>
-                <span className="todo-item-text">{item.label}</span>
-              </li>
-            );
-          })}
-        </ul>
+              return (
+                <li key={item.id} className="todo-item">
+                  <button
+                    type="button"
+                    data-sfx-skip="true"
+                    className={`todo-heart-btn ${isOpen ? 'is-tooltip-open' : ''}`}
+                    aria-label={`${item.label} status: ${statusMeta.label}`}
+                    aria-describedby={tooltipId}
+                    onMouseEnter={() => handleMouseEnter(item.id)}
+                    onMouseLeave={() => setOpenTooltipId((prev) => (prev === item.id ? null : prev))}
+                    onFocus={() => setOpenTooltipId(item.id)}
+                    onBlur={() => setOpenTooltipId((prev) => (prev === item.id ? null : prev))}
+                    onClick={() => handleTap(item.id)}
+                  >
+                    <span id={tooltipId} role="tooltip" className="todo-heart-tooltip">
+                      {statusMeta.label}
+                    </span>
+                    <TodoPixelHeart status={item.status} size={20} />
+                  </button>
+                  <span className="todo-item-text">{item.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="todo-horsea-deco anim-bob" aria-hidden="true">
+            <img
+              src={ASSETS.horsea.src}
+              alt=""
+              className="pixel-img"
+              loading="lazy"
+              width={175}
+              height={225}
+            />
+          </div>
+        </div>
 
         <p className="todo-updating-note">{TODO_DATA.note}</p>
       </div>
