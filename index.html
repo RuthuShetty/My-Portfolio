@@ -27,10 +27,19 @@
       rel="stylesheet"
     />
     <link
+      id="site-favicon"
       rel="icon"
       type="image/png"
-      href="/src/assets/pokeball-logo.png"
+      href="/assets/favicon-light.png"
     />
+    <script>
+      try {
+        var iconLink = document.getElementById('site-favicon');
+        if (iconLink && document.documentElement.dataset.theme === 'dark') {
+          iconLink.setAttribute('href', '/assets/favicon-dark.png');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
