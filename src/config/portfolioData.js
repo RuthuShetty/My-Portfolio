@@ -113,16 +113,16 @@ export const TOOLKIT_DATA = {
   categories: [
     {
       name: 'Languages',
-      items: ['Python', 'C / C++', 'Java', 'JavaScript', 'SQL'],
+      items: ['Python', 'C / C++', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
     },
     {
       name: 'Frameworks & Tools',
       items: [
         'React',
+        'FastAPI',
         'Node.js',
         'MongoDB',
         'PostgreSQL',
-        'SQL',
         'Git',
         'GitHub',
         'Tableau',
@@ -139,7 +139,6 @@ export const TOOLKIT_DATA = {
         'Data Visualization',
         'Cybersecurity Fundamentals',
         'Authentication & Access Control',
-        'FastAPI',
       ],
     },
   ],
