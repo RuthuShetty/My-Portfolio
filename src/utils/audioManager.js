@@ -90,7 +90,7 @@ class PortfolioAudioManager {
 
   _loadPreferences() {
     const fallback = {
-      musicEnabled: true,
+      musicEnabled: false,
       musicMuted: false,
       musicVolume: AUDIO_CONFIG.defaults.musicVolume,
       sfxMuted: false,
@@ -217,12 +217,14 @@ class PortfolioAudioManager {
     this.musicSource = null;
   }
 
-  _initAudioElements() {
-    // Initialize single reusable native HTMLAudioElement fallback
+  _ensureMusicAudio() {
+    if (this.musicAudio) return this.musicAudio;
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return null;
+
     try {
       const music = new Audio(AUDIO_CONFIG.music.background);
       music.loop = true;
-      music.preload = 'auto';
+      music.preload = 'none';
       music.volume = this.state.musicVolume;
       music.muted = this.state.musicMuted;
       music.addEventListener('error', () => {
@@ -238,14 +240,18 @@ class PortfolioAudioManager {
         }
       });
       this.musicAudio = music;
+      return music;
     } catch {
       this.state.musicUnavailable = true;
+      return null;
     }
+  }
 
+  _initAudioElements() {
     window.addEventListener('pageshow', this._onVisibilityOrShow);
     document.addEventListener('visibilitychange', this._onVisibilityOrShow);
 
-    // Attempt autoplay whenever music is enabled in preferences
+    // Attempt autoplay only if the visitor previously enabled music
     if (this.state.musicEnabled) {
       this._attemptAutoplayOrUnlock();
     }
@@ -375,7 +381,7 @@ class PortfolioAudioManager {
   }
 
   async _startMusicPlayback() {
-    if (this.state.musicUnavailable || this._startingMusic) {
+    if (!this.state.musicEnabled || this.state.musicUnavailable || this._startingMusic) {
       return this.state.isPlaying;
     }
     if (this.musicSource && this.state.isPlaying) {
@@ -424,18 +430,19 @@ class PortfolioAudioManager {
       }
 
       // Fallback to native HTMLAudioElement loop if Web Audio context isn't running yet
-      if (this.musicAudio && this.state.musicEnabled && !this.state.isPlaying) {
-        this.musicAudio.loop = true;
-        this.musicAudio.volume = this.state.musicVolume;
-        this.musicAudio.muted = this.state.musicMuted;
+      const music = this.state.musicEnabled && !this.state.isPlaying ? this._ensureMusicAudio() : null;
+      if (music && this.state.musicEnabled && !this.state.isPlaying) {
+        music.loop = true;
+        music.volume = this.state.musicVolume;
+        music.muted = this.state.musicMuted;
         if (this.pausedOffset !== null && Number.isFinite(this.pausedOffset)) {
           try {
-            this.musicAudio.currentTime = this.pausedOffset;
+            music.currentTime = this.pausedOffset;
           } catch {
             // Ignore seek before metadata loaded
           }
         }
-        await this.musicAudio.play();
+        await music.play();
         this.state.isPlaying = true;
         this._emit();
         // Keep unlock listeners attached until Web Audio gapless source takes over on gesture
