@@ -6,7 +6,6 @@ import {
   PixelHeart,
   PixelPin,
   PixelStar,
-  PokeballIcon,
   SiteLogo,
 } from './PixelIcons';
 
@@ -105,13 +104,15 @@ export function Hero() {
 
         <div className="hero-title-wrap">
           <h1 className="hero-title-h1">
-            <span className="hero-title-top">{HERO_DATA.titleTop}</span>
-            <span className="hero-title-bottom">{HERO_DATA.titleBottom}</span>
+            <img
+              src={ASSETS.heroTitleLogo.src}
+              alt={ASSETS.heroTitleLogo.alt}
+              className="hero-title-logo-img pixel-img"
+              width={1653}
+              height={516}
+              draggable="false"
+            />
           </h1>
-          <div className="hero-title-bar" aria-hidden="true">
-            <PokeballIcon size={17} className="hero-title-bar-ball" />
-            <PokeballIcon size={17} className="hero-title-bar-ball" />
-          </div>
         </div>
 
         <div className="hero-stage">

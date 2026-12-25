@@ -31,6 +31,7 @@ import volcanoBadgeImg from '../assets/badges/volcano-badge.png';
 import earthBadgeImg from '../assets/badges/earth-badge.png';
 import calicoCatRealImg from '../assets/calico-cat-real.jpg';
 import heroLandscapeImg from '../assets/background-elements/hero-landscape.png';
+import heroTitleLogoImg from '../assets/hero-title-logo.png';
 import footerLandscapeImg from '../assets/background-elements/footer-landscape.png';
 
 export const ASSETS = {
@@ -93,6 +94,10 @@ export const ASSETS = {
   heroLandscape: {
     src: heroLandscapeImg,
     alt: '16-bit pixel-art landscape with cherry blossom tree, mountains, lake, skyline, Pokémon Center, and flowers',
+  },
+  heroTitleLogo: {
+    src: heroTitleLogoImg,
+    alt: 'MY PORTFOLIO',
   },
   footerLandscape: {
     src: footerLandscapeImg,
