@@ -45,7 +45,6 @@ export function RetroCard({
     <section
       id={id}
       ref={cardRef}
-      tabIndex={0}
       style={{ '--reveal-delay': `${delayMs}ms` }}
       className={`retro-card sheen-card reveal-card ${
         isVisible ? 'is-visible' : ''
