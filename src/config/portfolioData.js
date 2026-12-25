@@ -174,11 +174,31 @@ export const PROJECT_DATA = {
   },
 };
 
+export const TODO_STATUS_META = {
+  full: {
+    label: 'Fully done :D',
+  },
+  half: {
+    label: 'Halfway there :0',
+  },
+  empty: {
+    label: 'Not yet started :(',
+  },
+};
+
 export const TODO_DATA = {
   heading: 'TO-DO-LIST',
   items: [
-    'Learning Linux',
-    'Mini game-telemetry event bus (halfway done)',
+    {
+      id: 'learning-linux',
+      label: 'Learning Linux',
+      status: 'half',
+    },
+    {
+      id: 'telemetry-event-bus',
+      label: 'Mini game-telemetry event bus',
+      status: 'half',
+    },
   ],
   note: 'constantly updating this',
 };

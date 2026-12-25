@@ -1177,11 +1177,11 @@
 .todo-list {
   list-style: none;
   margin: auto 0;
-  padding: 0;
+  padding: 16px 0 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
 }
 
 .todo-item {
@@ -1197,13 +1197,70 @@
   color: var(--text-primary);
 }
 
-.todo-item img {
-  margin-top: 2px;
+.todo-heart-btn {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3px;
+  padding: 2px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-.todo-item span {
+.todo-heart-tooltip {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: -4px;
+  padding: 2px 9px;
+  background: linear-gradient(180deg, #ffe9f5 0%, #efd8ff 100%);
+  color: var(--text-primary);
+  border: 2.5px solid #2b1a54;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 #2b1a54;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(5px);
+  z-index: 12;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.todo-heart-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 11px;
+  width: 8px;
+  height: 8px;
+  background: #efd8ff;
+  border-right: 2.5px solid #2b1a54;
+  border-bottom: 2.5px solid #2b1a54;
+  transform: rotate(45deg);
+}
+
+.todo-heart-btn.is-tooltip-open .todo-heart-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.todo-item-text {
   min-width: 0;
   overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-heart-tooltip {
+    transition: none;
+  }
 }
 
 .todo-updating-note {

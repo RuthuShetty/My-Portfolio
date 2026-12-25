@@ -378,3 +378,70 @@ export function AchievementBadgeIcon({ iconId, size = 32, className = '' }) {
     </svg>
   );
 }
+
+/**
+ * 12x10 true pixel-grid status heart (exclusively for the TO-DO-LIST card):
+ * - 'full'  : fully filled pink heart
+ * - 'half'  : half pink (left), half white (right)
+ * - 'empty' : outlined empty white heart
+ */
+export function TodoPixelHeart({ status = 'half', size = 20, className = '' }) {
+  const isLeftPink = status === 'full' || status === 'half';
+  const isRightPink = status === 'full';
+  const leftFill = isLeftPink ? '#FF78B8' : '#FFFFFF';
+  const rightFill = isRightPink ? '#FF78B8' : '#FFFFFF';
+  const height = Math.round((size * 10) / 12);
+
+  return (
+    <svg
+      width={size}
+      height={height}
+      viewBox="0 0 12 10"
+      shapeRendering="crispEdges"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Left half fill */}
+      <rect x="2" y="1" width="2" height="1" fill={leftFill} />
+      <rect x="1" y="2" width="4" height="1" fill={leftFill} />
+      <rect x="1" y="3" width="5" height="2" fill={leftFill} />
+      <rect x="2" y="5" width="4" height="1" fill={leftFill} />
+      <rect x="3" y="6" width="3" height="1" fill={leftFill} />
+      <rect x="4" y="7" width="2" height="1" fill={leftFill} />
+      <rect x="5" y="8" width="1" height="1" fill={leftFill} />
+
+      {/* Right half fill */}
+      <rect x="8" y="1" width="2" height="1" fill={rightFill} />
+      <rect x="7" y="2" width="4" height="1" fill={rightFill} />
+      <rect x="6" y="3" width="5" height="2" fill={rightFill} />
+      <rect x="6" y="5" width="4" height="1" fill={rightFill} />
+      <rect x="6" y="6" width="3" height="1" fill={rightFill} />
+      <rect x="6" y="7" width="2" height="1" fill={rightFill} />
+      <rect x="6" y="8" width="1" height="1" fill={rightFill} />
+
+      {/* Pixel shine on pink highlight & subtle inner rim */}
+      {isLeftPink && <rect x="2" y="2" width="1" height="1" fill="#FFE6F3" />}
+      {isLeftPink && <rect x="2" y="3" width="1" height="1" fill="#FFD1E8" />}
+
+      {/* Stepped dark navy-purple pixel outline */}
+      <rect x="2" y="0" width="2" height="1" fill="#17143C" />
+      <rect x="8" y="0" width="2" height="1" fill="#17143C" />
+      <rect x="1" y="1" width="1" height="1" fill="#17143C" />
+      <rect x="4" y="1" width="1" height="1" fill="#17143C" />
+      <rect x="7" y="1" width="1" height="1" fill="#17143C" />
+      <rect x="10" y="1" width="1" height="1" fill="#17143C" />
+      <rect x="0" y="2" width="1" height="3" fill="#17143C" />
+      <rect x="5" y="2" width="2" height="1" fill="#17143C" />
+      <rect x="11" y="2" width="1" height="3" fill="#17143C" />
+      <rect x="1" y="5" width="1" height="1" fill="#17143C" />
+      <rect x="10" y="5" width="1" height="1" fill="#17143C" />
+      <rect x="2" y="6" width="1" height="1" fill="#17143C" />
+      <rect x="9" y="6" width="1" height="1" fill="#17143C" />
+      <rect x="3" y="7" width="1" height="1" fill="#17143C" />
+      <rect x="8" y="7" width="1" height="1" fill="#17143C" />
+      <rect x="4" y="8" width="1" height="1" fill="#17143C" />
+      <rect x="7" y="8" width="1" height="1" fill="#17143C" />
+      <rect x="5" y="9" width="2" height="1" fill="#17143C" />
+    </svg>
+  );
+}
