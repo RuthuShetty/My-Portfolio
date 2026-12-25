@@ -1,6 +1,22 @@
-MIT License
+MIT License (Source Code Only)
 
 Copyright (c) 2026 Ruthu Shetty
+
+Scope Notice:
+The MIT License below applies exclusively to the original source code
+(HTML, CSS, JavaScript/JSX, configuration, and tests) authored in this
+repository. It does NOT grant rights to:
+- Custom personal artwork, portraits, photos, or resume PDF (`public/Ruthu_S_Resume.pdf`),
+  which remain Copyright (c) 2026 Ruthu Shetty.
+- Pokémon characters, Pokéball/Pokédex/Badge concepts, and related trademarks,
+  which belong to Nintendo, Game Freak, and Creatures Inc.
+- Third-party game icons, album covers, and book covers displayed inside the
+  Side Quest Pokédex popups, which belong to their respective owners.
+- Background music (`public/music/background-music.mp3`: "Lost, Then Found!"
+  from the OMORI OST), which belongs to OMOCAT / Pedro Silva and respective
+  rights holders.
+
+--------------------------------------------------------------------------------
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

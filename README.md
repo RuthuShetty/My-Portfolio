@@ -102,6 +102,12 @@ And of course, a special mention to Kuro (my cat), my loyal supporter who loves 
 
 Thank you for stopping by :3 ♡
 
+## ♡ License & Assets
+
+- **Source Code:** Licensed under the [MIT License](LICENSE) (Copyright © 2026 Ruthu Shetty) for original code, styles, and scripts in this repository only.
+- **Custom Artwork & Personal Media:** Original pixel-art illustrations, portraits, photography, and resume document are created/owned by Ruthu Shetty and are not licensed under MIT.
+- **Third-Party IP:** Pokémon characters, Pokéballs, Pokédex, and badge designs are trademarks of Nintendo, Game Freak, and Creatures Inc. Featured game, album, and book thumbnails belong to their respective creators/publishers. Background music (*Lost, Then Found!* — *OMORI OST*) belongs to OMOCAT / Pedro Silva.
+
 ---
 
 Made with creativity, love and with the help of my cat. ᓚᘏᗢ
