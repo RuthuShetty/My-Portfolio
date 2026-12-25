@@ -1057,7 +1057,13 @@
   z-index: 1;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: clamp(16px, 1.6vw, 28px);
+}
+
+#records .card-watermark {
+  right: clamp(148px, 10.5vw, 190px);
+  top: 48%;
 }
 
 .records-mascot {
@@ -1730,6 +1736,11 @@
   .records-mascot,
   .project-mascot-box {
     align-self: center;
+  }
+
+  #records .card-watermark {
+    right: 16px;
+    top: 50%;
   }
 
   .project-info {

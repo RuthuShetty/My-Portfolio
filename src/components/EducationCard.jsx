@@ -8,17 +8,6 @@ export function EducationCard() {
   return (
     <RetroCard id="records" title={EDUCATION_DATA.heading} delayMs={180}>
       <div className="records-layout">
-        <div className="records-mascot anim-bob">
-          <img
-            src={ASSETS.vaporeon.src}
-            alt={ASSETS.vaporeon.alt}
-            className="pixel-img"
-            loading="lazy"
-            width={106}
-            height={118}
-          />
-        </div>
-
         <ul className="records-list">
           {EDUCATION_DATA.records.map((rec) => (
             <li key={rec.label} className="records-row">
@@ -42,6 +31,17 @@ export function EducationCard() {
             </div>
           </li>
         </ul>
+
+        <div className="records-mascot anim-bob">
+          <img
+            src={ASSETS.vaporeon.src}
+            alt={ASSETS.vaporeon.alt}
+            className="pixel-img"
+            loading="lazy"
+            width={106}
+            height={118}
+          />
+        </div>
       </div>
     </RetroCard>
   );
