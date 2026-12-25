@@ -62,49 +62,6 @@ Features include:
 
 A gaming analytics data pipeline and dashboard for Valorant, focused on player performance, match analysis, and insights.
 
-## ♡ Getting Started
-
-To run this project locally:
-
-1. Clone the repository:
-
-   ```bash
-   git clone <the_repository_url>
-   ```
-
-2. Navigate into the project directory:
-
-   ```bash
-   cd portfolio
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open the local URL displayed in your terminal.
-
-### Production Build
-
-To create an optimized production build:
-
-```bash
-npm run build
-```
-
-To preview the production build:
-
-```bash
-npm run preview
-```
 
 ## ♡ Connect With Me
 
