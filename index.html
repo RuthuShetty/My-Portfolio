@@ -15,10 +15,12 @@
       } catch (e) {
         document.documentElement.dataset.theme = 'light';
       }
-      if ('scrollRestoration' in window.history) {
-        window.history.scrollRestoration = 'manual';
+      if (!window.location.hash) {
+        if ('scrollRestoration' in window.history) {
+          window.history.scrollRestoration = 'manual';
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

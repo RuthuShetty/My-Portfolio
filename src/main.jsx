@@ -5,11 +5,10 @@ import './styles/global.css';
 import './styles/animations.css';
 import './styles/components.css';
 
-if ('scrollRestoration' in window.history) {
-  window.history.scrollRestoration = 'manual';
-}
-
 const resetScrollToTopOnLoad = () => {
+  if (window.location.hash) {
+    return;
+  }
   const html = document.documentElement;
   const prevScrollBehavior = html.style.scrollBehavior;
   html.style.scrollBehavior = 'auto';
@@ -21,12 +20,56 @@ const resetScrollToTopOnLoad = () => {
   html.style.scrollBehavior = prevScrollBehavior;
 };
 
-resetScrollToTopOnLoad();
-window.addEventListener('DOMContentLoaded', resetScrollToTopOnLoad, { once: true });
-window.addEventListener('load', resetScrollToTopOnLoad, { once: true });
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) {
-    resetScrollToTopOnLoad();
+const scrollToHashTarget = (behavior = 'auto') => {
+  const rawHash = window.location.hash;
+  if (!rawHash || rawHash.length <= 1) {
+    return false;
+  }
+  let targetId = '';
+  try {
+    targetId = decodeURIComponent(rawHash.slice(1));
+  } catch {
+    targetId = rawHash.slice(1);
+  }
+  const target = document.getElementById(targetId);
+  if (!target) {
+    return false;
+  }
+  const html = document.documentElement;
+  const prevScrollBehavior = html.style.scrollBehavior;
+  html.style.scrollBehavior = behavior;
+  target.scrollIntoView({ behavior, block: 'start' });
+  html.style.scrollBehavior = prevScrollBehavior;
+  return true;
+};
+
+if (!window.location.hash) {
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+  resetScrollToTopOnLoad();
+  window.addEventListener('DOMContentLoaded', resetScrollToTopOnLoad, { once: true });
+  window.addEventListener('load', resetScrollToTopOnLoad, { once: true });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      resetScrollToTopOnLoad();
+    }
+  });
+} else {
+  const scheduleHashScroll = () => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scrollToHashTarget('auto');
+      });
+    });
+  };
+  scheduleHashScroll();
+  window.addEventListener('load', () => scrollToHashTarget('auto'), { once: true });
+}
+
+window.addEventListener('hashchange', () => {
+  if (window.location.hash) {
+    scrollToHashTarget('smooth');
   }
 });
 
