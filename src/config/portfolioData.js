@@ -221,12 +221,16 @@ export const SIDE_QUEST_POKEDEX = {
     label: 'Gaming',
     src: '/assets/gaming-pokedex.png',
     alt: 'Pink pixel-art Gaming Pokédex showcasing favorite games',
+    darkSrc: '/assets/gaming-pokedex-dark.png',
+    darkAlt: 'Blue pixel-art Gaming Pokédex showcasing favorite games',
   },
   Music: {
     id: 'music',
     label: 'Music',
     src: '/assets/music-pokedex.png',
     alt: 'Pink pixel-art Music Pokédex showcasing favorite albums and tracks',
+    darkSrc: '/assets/music-pokedex-dark.png',
+    darkAlt: 'Blue pixel-art Music Pokédex showcasing favorite albums and tracks',
   },
   Art: {
     id: 'art',
@@ -239,6 +243,8 @@ export const SIDE_QUEST_POKEDEX = {
     label: 'Reading',
     src: '/assets/reading-pokedex.png',
     alt: 'Pink pixel-art Reading Pokédex showcasing favorite books and manga',
+    darkSrc: '/assets/reading-pokedex-dark.png',
+    darkAlt: 'Blue pixel-art Reading Pokédex showcasing favorite books and manga',
   },
 };
 

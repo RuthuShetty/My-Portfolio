@@ -162,6 +162,7 @@ export default function App() {
 
       <SideQuestModal
         activeQuest={activeQuest}
+        theme={theme}
         onClose={() => setActiveQuest(null)}
         triggerRef={questTriggerRef}
       />
