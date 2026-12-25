@@ -9,7 +9,7 @@
  */
 
 import girlHeroImg from '../assets/girl-hero.png';
-import girlPortraitImg from '../assets/girl-portrait.png';
+import girlPortraitImg from '../assets/girl-portrait.jpg';
 import calicoCatPixelImg from '../assets/calico-cat-pixel.png';
 import gastlyImg from '../assets/gastly.png';
 import jigglypuffImg from '../assets/jigglypuff.png';
@@ -32,7 +32,7 @@ export const ASSETS = {
   },
   girlPortrait: {
     src: girlPortraitImg,
-    alt: 'Pixel-art portrait of Ruthu resting her hands against her cheeks',
+    alt: 'Pixel-art portrait of Ruthu winking and giving a peace sign',
   },
   calicoCatPixel: {
     src: calicoCatPixelImg,
