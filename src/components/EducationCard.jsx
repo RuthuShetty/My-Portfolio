@@ -1,6 +1,7 @@
 import React from 'react';
 import { ASSETS } from '../config/assets';
 import { EDUCATION_DATA } from '../config/portfolioData';
+import { SiteLogo } from './PixelIcons';
 import { RetroCard } from './RetroCard';
 
 export function EducationCard() {
@@ -21,9 +22,7 @@ export function EducationCard() {
         <ul className="records-list">
           {EDUCATION_DATA.records.map((rec) => (
             <li key={rec.label} className="records-row">
-              <span className="pixel-bullet" aria-hidden="true">
-                ▸
-              </span>
+              <SiteLogo size={18} className="records-bullet-icon" />
               <div>
                 <span className="bio-label">{rec.label}:</span>{' '}
                 <span>{rec.value}</span>
@@ -32,9 +31,7 @@ export function EducationCard() {
           ))}
 
           <li className="records-row">
-            <span className="pixel-bullet" aria-hidden="true">
-              ▸
-            </span>
+            <SiteLogo size={18} className="records-bullet-icon" />
             <div>
               <span className="bio-label">{EDUCATION_DATA.exploringLabel}:</span>
               <ul className="exploring-sublist">
