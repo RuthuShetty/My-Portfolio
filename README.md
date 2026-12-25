@@ -114,7 +114,7 @@ npm run preview
 
 ## ♡ A Little Something Extra
 
-This portfolio is a reflection of my interests, creativity, and love for games, pixel art, and technology.
+This portfolio is a reflection of my love for games, my interests, creativity, pixel art, and my knowledge of technology.
 
 And of course, a special mention to Kuro(my cat), my loyal supporter who loves sitting on my laptop while I work because it gets warm.
 
@@ -122,4 +122,4 @@ Thank you for stopping by :3 ♡
 
 ---
 
-Made with curiosity, creativity, and with the help of my cat. ᓚᘏᗢ
+Made with creativity, love and with the help of my cat. ᓚᘏᗢ
