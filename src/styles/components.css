@@ -311,11 +311,11 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #e06da8;
-  font-family: var(--font-display), sans-serif;
-  font-size: 0.66rem;
+  color: #e878b2;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: 0.76rem;
   line-height: 1;
-  opacity: 0.85;
+  opacity: 0.88;
   user-select: none;
   transition: color 0.35s ease;
 }
@@ -2645,7 +2645,7 @@
 }
 
 :root[data-theme='dark'] .nav-sep {
-  color: #72c9e8;
+  color: #9bb8f2;
 }
 
 :root[data-theme='dark'] .nav-link-btn {
