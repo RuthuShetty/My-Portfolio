@@ -114,10 +114,10 @@ export function Navbar({
             const isAboutActive = item.id === 'about' && activeSection === 'about-me';
 
             return (
-              <div key={item.id} className="nav-item-group">
+              <React.Fragment key={item.id}>
                 {idx > 0 && (
                   <span className="nav-sep" aria-hidden="true">
-                    ▸
+                    ★
                   </span>
                 )}
 
@@ -182,7 +182,7 @@ export function Navbar({
                     {item.label}
                   </button>
                 )}
-              </div>
+              </React.Fragment>
             );
           })}
         </div>
