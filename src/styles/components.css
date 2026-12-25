@@ -108,13 +108,6 @@
   margin-left: -2px;
 }
 
-.hud-hearts {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding-left: 10px;
-}
-
 /* Main Hero Title ("MY PORTFOLIO") */
 .hero-title-wrap {
   display: flex;
@@ -2610,10 +2603,6 @@
   box-shadow:
     inset 0 2px 0 rgba(184, 201, 240, 0.2),
     0 3px 0 #0b0f26;
-}
-
-:root[data-theme='dark'] .hud-hearts {
-  display: none;
 }
 
 :root[data-theme='dark'] .hero-zzz {

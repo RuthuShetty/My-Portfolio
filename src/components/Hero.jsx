@@ -3,7 +3,6 @@ import { ASSETS } from '../config/assets';
 import { HERO_DATA } from '../config/portfolioData';
 import {
   PixelCloud,
-  PixelHeart,
   PixelMoon,
   PixelPin,
   PixelStar,
@@ -99,11 +98,6 @@ export function Hero() {
                 <SiteLogo size={24} />
               </span>
               <span>{HERO_DATA.playerLabel}</span>
-            </div>
-            <div className="hud-hearts" aria-label="4 health hearts">
-              {Array.from({ length: HERO_DATA.heartsCount }).map((_, idx) => (
-                <PixelHeart key={idx} size={16} fill="#FF73B9" />
-              ))}
             </div>
           </div>
 
