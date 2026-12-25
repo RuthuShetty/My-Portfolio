@@ -158,9 +158,6 @@ export function Hero() {
               <span id="hero-tooltip-girl" role="tooltip" className="hero-char-tooltip hero-char-tooltip--girl">
                 me!!
               </span>
-              <div className="hero-heart-bubble anim-bob" aria-hidden="true">
-                <PixelHeart size={16} fill="#FF4B72" />
-              </div>
               <img
                 src={ASSETS.girlHero.src}
                 alt={ASSETS.girlHero.alt}
