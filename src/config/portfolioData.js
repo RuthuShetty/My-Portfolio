@@ -98,9 +98,9 @@ export const SKILLS_DATA = {
     'Full-Stack Development',
     'API Integration',
     'Cybersecurity Fundamentals',
-    'ETL Workflows',
+    'ETL Pipelines',
     'Exploratory Data Analysis (EDA)',
-    'Computer Networks',
+    'Database Management',
     'Analytical / Creative Thinking',
     'Problem Solving',
     'Open to New Perspectives',
@@ -113,7 +113,7 @@ export const TOOLKIT_DATA = {
   categories: [
     {
       name: 'Languages',
-      items: ['Python', 'C / C++', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
+      items: ['Python', 'C', 'C++', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
     },
     {
       name: 'Frameworks & Tools',
@@ -133,8 +133,7 @@ export const TOOLKIT_DATA = {
     {
       name: 'Domain & Other Skills',
       items: [
-        'ETL Pipelines',
-        'Database Management',
+        'Computer Networking',
         'Cybersecurity Fundamentals',
         'Authentication & Access Control',
       ],

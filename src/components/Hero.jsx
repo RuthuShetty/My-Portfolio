@@ -47,7 +47,7 @@ export function Hero() {
           className="hero-landscape-img pixel-img"
         />
 
-        {/* Subtle animated sky clouds & twinkling stars over the landscape */}
+        {/* Subtle animated sky clouds over the landscape */}
         <div className="hero-cloud hero-cloud--1 anim-cloud-slow">
           <PixelCloud width={88} />
         </div>
@@ -55,38 +55,23 @@ export function Hero() {
           <PixelCloud width={76} />
         </div>
 
-        <div className="hero-sparkle anim-twinkle" style={{ top: '76px', left: '34%' }}>
-          <PixelStar size={12} fill="#FFE97A" />
-        </div>
-        <div
-          className="hero-sparkle anim-twinkle"
-          style={{ top: '112px', right: '32%', animationDelay: '0.8s' }}
-        >
-          <PixelStar size={14} fill="#FFFFFF" />
-        </div>
-        <div
-          className="hero-sparkle anim-twinkle"
-          style={{ top: '188px', left: '43%', animationDelay: '1.4s' }}
-        >
-          <PixelStar size={11} fill="#FFB8E0" />
-        </div>
-
-        {/* Subtle Dark Mode night-sky moon and extra starlight */}
+        {/* Subtle Dark Mode night-sky moon and animated yellow/white stars */}
         <div className="hero-night-deco hero-night-moon anim-bob">
           <PixelMoon size={30} />
         </div>
-        <div
-          className="hero-night-deco hero-sparkle anim-twinkle"
-          style={{ top: '62px', left: '22%', animationDelay: '0.4s' }}
-        >
-          <PixelStar size={11} fill="#72C9E8" />
-        </div>
-        <div
-          className="hero-night-deco hero-sparkle anim-twinkle"
-          style={{ top: '148px', right: '18%', animationDelay: '1.1s' }}
-        >
-          <PixelStar size={12} fill="#B8C9F0" />
-        </div>
+        {[
+          { style: { top: '70px', left: '16%', animationDelay: '0s', animationDuration: '2.9s' }, size: 10, fill: '#FFFFFF' },
+          { style: { top: '46px', left: '29%', animationDelay: '0.7s', animationDuration: '3.3s' }, size: 12, fill: '#FFE97A' },
+          { style: { top: '98px', left: '38%', animationDelay: '1.4s', animationDuration: '2.6s' }, size: 9, fill: '#FFFFFF' },
+          { style: { top: '54px', right: '35%', animationDelay: '0.3s', animationDuration: '3.5s' }, size: 11, fill: '#FFD83D' },
+          { style: { top: '116px', right: '29%', animationDelay: '1.1s', animationDuration: '2.8s' }, size: 13, fill: '#FFFFFF' },
+          { style: { top: '82px', right: '17%', animationDelay: '1.8s', animationDuration: '3.1s' }, size: 10, fill: '#FFE97A' },
+          { style: { top: '150px', right: '14%', animationDelay: '0.5s', animationDuration: '2.7s' }, size: 9, fill: '#FFFFFF' },
+        ].map((star, idx) => (
+          <div key={idx} className="dark-only-star hero-sparkle anim-twinkle" style={star.style}>
+            <PixelStar size={star.size} fill={star.fill} />
+          </div>
+        ))}
       </div>
 
       {/* Foreground HUD, Title, and Character Slots */}

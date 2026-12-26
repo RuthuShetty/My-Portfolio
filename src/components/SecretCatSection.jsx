@@ -23,7 +23,7 @@ export function SecretCatSection({ isVisible, onHide }) {
             <div className="secret-deco-top-left anim-bob" aria-hidden="true">
               <PixelHeart size={22} fill="#FF78B8" />
             </div>
-            <div className="secret-deco-top-right anim-twinkle" aria-hidden="true">
+            <div className="secret-deco-top-right dark-only-star anim-twinkle" aria-hidden="true">
               <PixelStar size={22} fill="#FFD83D" />
             </div>
             <div className="secret-deco-bottom-right anim-bob" aria-hidden="true">

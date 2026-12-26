@@ -222,17 +222,24 @@ test.describe('Portfolio smoke, layout & interactive flows', () => {
     await expect(navPanel).not.toHaveClass(/is-mobile-open/);
   });
 
-  test('MY TOOLKIT removes Data Cleaning/Visualization and Fragmetrics redirect icon adapts to theme', async ({
+  test('MY TOOLKIT, SKILL TREE, Fragmetrics redirect icon, and Dark-only stars match spec', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1366, height: 840 });
     await page.goto('/');
 
     const toolkit = page.locator('#toolkit');
-    await expect(toolkit.getByText('ETL Pipelines')).toBeVisible();
-    await expect(toolkit.getByText('Database Management')).toBeVisible();
-    await expect(toolkit.getByText('Data Cleaning')).toHaveCount(0);
-    await expect(toolkit.getByText('Data Visualization')).toHaveCount(0);
+    await expect(toolkit.getByText('C', { exact: true })).toBeVisible();
+    await expect(toolkit.getByText('C++', { exact: true })).toBeVisible();
+    await expect(toolkit.getByText('Computer Networking')).toBeVisible();
+    await expect(toolkit.getByText('ETL Pipelines')).toHaveCount(0);
+    await expect(toolkit.getByText('Database Management')).toHaveCount(0);
+
+    const skills = page.locator('#skills');
+    await expect(skills.getByText('ETL Pipelines')).toBeVisible();
+    await expect(skills.getByText('Database Management')).toBeVisible();
+    await expect(skills.getByText('ETL Workflows')).toHaveCount(0);
+    await expect(skills.getByText('Computer Networks')).toHaveCount(0);
 
     const extLink = page.locator('#projects a.project-ext-link');
     await expect(extLink).toHaveAttribute('href', 'https://fragmetricsgg.vercel.app/');
@@ -240,13 +247,28 @@ test.describe('Portfolio smoke, layout & interactive flows', () => {
     const lightImg = page.locator('.project-ext-link-img--light');
     const darkImg = page.locator('.project-ext-link-img--dark');
 
-    // Light Mode shows pink icon
+    // Light Mode: pink icon, ZERO visible twinkling stars, ZERO stars in #projects
     await expect(lightImg).toBeVisible();
     await expect(darkImg).toBeHidden();
+    const lightTwinkling = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.anim-twinkle')).filter((el) => {
+        const st = getComputedStyle(el);
+        return st.display !== 'none' && el.offsetParent !== null;
+      }).length
+    );
+    expect(lightTwinkling).toBe(0);
+    await expect(page.locator('#projects .anim-twinkle')).toHaveCount(0);
 
-    // Dark Mode shows blue icon
+    // Dark Mode: blue icon, Dark-only twinkling stars appear, #projects still has ZERO stars
     await page.getByRole('switch', { name: /switch to dark mode/i }).click();
     await expect(lightImg).toBeHidden();
     await expect(darkImg).toBeVisible();
+    const darkTwinkling = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.anim-twinkle')).filter(
+        (el) => getComputedStyle(el).display !== 'none'
+      ).length
+    );
+    expect(darkTwinkling).toBeGreaterThan(10);
+    await expect(page.locator('#projects .anim-twinkle')).toHaveCount(0);
   });
 });

@@ -458,13 +458,6 @@
   -webkit-user-drag: none;
 }
 
-.project-ambient-sparkle {
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.85;
-  pointer-events: none;
-}
-
 .project-name {
   margin: 0;
   font-family: var(--font-body);

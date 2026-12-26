@@ -2,7 +2,7 @@ import React from 'react';
 import { Music } from 'lucide-react';
 import { ASSETS } from '../config/assets';
 import { PROJECT_DATA } from '../config/portfolioData';
-import { PixelStar, SiteLogo } from './PixelIcons';
+import { SiteLogo } from './PixelIcons';
 import { RetroCard } from './RetroCard';
 
 export function ProjectsCard() {
@@ -40,12 +40,6 @@ export function ProjectsCard() {
                 draggable="false"
               />
             </a>
-            <span
-              className="project-ambient-sparkle anim-twinkle"
-              aria-hidden="true"
-            >
-              <PixelStar size={13} fill="#FFD83D" />
-            </span>
           </div>
 
           <p className="project-description">{project.description}</p>

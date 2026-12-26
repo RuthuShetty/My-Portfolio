@@ -176,10 +176,17 @@
 
 /* Dark Mode Hero night sky + moon/stars */
 .hero-night-deco {
-  opacity: 0;
+  display: none;
   pointer-events: none;
   z-index: 2;
-  transition: opacity 0.4s ease;
+}
+
+.card-night-star,
+.footer-night-star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 0 4px rgba(255, 240, 150, 0.35));
 }
 
 :root[data-theme='dark'] .hero-cloud,
@@ -195,7 +202,11 @@
 }
 
 :root[data-theme='dark'] .hero-night-deco {
-  opacity: 1;
+  display: block;
+}
+
+:root[data-theme='dark'] .hero-sparkle {
+  filter: drop-shadow(0 0 4px rgba(255, 242, 160, 0.45));
 }
 
 .site-logo-img--light,
@@ -504,10 +515,6 @@
 
 :root[data-theme='dark'] .toolkit-item-text:hover {
   color: #72c9e8;
-}
-
-:root[data-theme='dark'] .project-ambient-sparkle {
-  display: none;
 }
 
 :root[data-theme='dark'] .project-tag {

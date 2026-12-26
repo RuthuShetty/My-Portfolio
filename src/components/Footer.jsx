@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { ASSETS } from '../config/assets';
 import { FOOTER_DATA } from '../config/portfolioData';
-import { SiteLogo } from './PixelIcons';
+import { PixelStar, SiteLogo } from './PixelIcons';
 
 export function Footer() {
   const scrollToTop = () => {
@@ -18,6 +18,27 @@ export function Footer() {
         className="footer-landscape-bg pixel-img"
         loading="lazy"
       />
+
+      {[
+        { top: '14px', left: '11%', size: 10, fill: '#FFFFFF', delay: '0.4s', duration: '3.0s' },
+        { top: '22px', left: '48%', size: 9, fill: '#FFE97A', delay: '1.3s', duration: '2.8s' },
+        { top: '12px', right: '13%', size: 11, fill: '#FFFFFF', delay: '0.9s', duration: '3.3s' },
+      ].map((star, idx) => (
+        <span
+          key={idx}
+          className="dark-only-star footer-night-star anim-twinkle"
+          aria-hidden="true"
+          style={{
+            top: star.top,
+            left: star.left,
+            right: star.right,
+            animationDelay: star.delay,
+            animationDuration: star.duration,
+          }}
+        >
+          <PixelStar size={star.size} fill={star.fill} />
+        </span>
+      ))}
 
       <div className="footer-inner">
         <div className="footer-message">

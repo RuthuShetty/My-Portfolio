@@ -57,12 +57,12 @@
 @keyframes twinkleStar {
   0%,
   100% {
-    opacity: 0.45;
-    transform: scale(0.85);
+    opacity: 0.28;
+    transform: scale(0.84);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.12);
+    opacity: 0.92;
+    transform: scale(1.08);
   }
 }
 
@@ -202,7 +202,22 @@
 }
 
 .anim-twinkle {
-  animation: twinkleStar 2.4s ease-in-out infinite;
+  animation: twinkleStar 2.9s ease-in-out infinite;
+}
+
+/* Dark Mode exclusive animated stars (completely hidden and unanimated in Light Mode) */
+.dark-only-star {
+  display: none;
+  pointer-events: none;
+  animation-name: none;
+}
+
+:root[data-theme='dark'] .dark-only-star {
+  display: block;
+}
+
+:root[data-theme='dark'] .dark-only-star.anim-twinkle {
+  animation-name: twinkleStar;
 }
 
 .anim-zzz {
@@ -243,6 +258,7 @@
   .anim-bob,
   .anim-breathe,
   .anim-twinkle,
+  :root[data-theme='dark'] .dark-only-star.anim-twinkle,
   .anim-zzz,
   .anim-secret-reveal {
     animation: none !important;
