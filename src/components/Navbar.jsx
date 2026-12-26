@@ -35,29 +35,106 @@ export function Navbar({
 
   useEffect(() => {
     if (!emailStatus && !mobileMenuOpen) return;
+
+    let gesture = null;
+    let lastScrollAt = 0;
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setEmailStatus(null);
         setMobileMenuOpen(false);
       }
     };
+
+    const handleScroll = () => {
+      lastScrollAt = Date.now();
+      if (gesture) {
+        gesture.movedOrScrolled = true;
+      }
+    };
+
     const handlePointerDown = (e) => {
-      if (!e.target.closest('.sticky-nav-outer')) {
+      if (e.pointerType === 'mouse' && e.button !== 0) {
+        return;
+      }
+      gesture = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        startScrollX: window.scrollX,
+        startScrollY: window.scrollY,
+        startedInside: Boolean(e.target?.closest?.('.sticky-nav-outer')),
+        movedOrScrolled: false,
+      };
+    };
+
+    const handlePointerMove = (e) => {
+      if (!gesture || e.pointerId !== gesture.pointerId) {
+        return;
+      }
+      if (Math.hypot(e.clientX - gesture.startX, e.clientY - gesture.startY) > 10) {
+        gesture.movedOrScrolled = true;
+      }
+    };
+
+    const handlePointerCancel = (e) => {
+      if (gesture && e.pointerId === gesture.pointerId) {
+        gesture = null;
+      }
+    };
+
+    const handlePointerUp = (e) => {
+      if (!gesture || e.pointerId !== gesture.pointerId) {
+        return;
+      }
+      const { startedInside, startX, startY, startScrollX, startScrollY, movedOrScrolled } =
+        gesture;
+      gesture = null;
+
+      const moved = Math.hypot(e.clientX - startX, e.clientY - startY) > 10;
+      const scrolledWindow =
+        Math.abs(window.scrollX - startScrollX) > 2 ||
+        Math.abs(window.scrollY - startScrollY) > 2;
+      const endedInside = Boolean(e.target?.closest?.('.sticky-nav-outer'));
+
+      if (!startedInside && !endedInside && !movedOrScrolled && !moved && !scrolledWindow) {
         setEmailStatus(null);
         setMobileMenuOpen(false);
       }
     };
+
+    const handleClick = (e) => {
+      // Fallback for synthetic/non-pointer clicks outside the navbar
+      if (e.detail === 0 && Date.now() - lastScrollAt > 200) {
+        if (!e.target?.closest?.('.sticky-nav-outer')) {
+          setEmailStatus(null);
+          setMobileMenuOpen(false);
+        }
+      }
+    };
+
     const handleResize = () => {
       if (window.innerWidth > 900) {
         setMobileMenuOpen(false);
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('scroll', handleScroll, { capture: true, passive: true });
+    document.addEventListener('pointerdown', handlePointerDown, { capture: true, passive: true });
+    document.addEventListener('pointermove', handlePointerMove, { capture: true, passive: true });
+    document.addEventListener('pointercancel', handlePointerCancel, { capture: true, passive: true });
+    document.addEventListener('pointerup', handlePointerUp, { capture: true, passive: true });
+    document.addEventListener('click', handleClick);
     window.addEventListener('resize', handleResize);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('scroll', handleScroll, { capture: true });
+      document.removeEventListener('pointerdown', handlePointerDown, { capture: true });
+      document.removeEventListener('pointermove', handlePointerMove, { capture: true });
+      document.removeEventListener('pointercancel', handlePointerCancel, { capture: true });
+      document.removeEventListener('pointerup', handlePointerUp, { capture: true });
+      document.removeEventListener('click', handleClick);
       window.removeEventListener('resize', handleResize);
     };
   }, [emailStatus, mobileMenuOpen]);

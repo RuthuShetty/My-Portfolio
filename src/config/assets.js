@@ -23,6 +23,7 @@ import tangelaImg from '../assets/tangela.webp';
 import pokeballLogoImg from '../assets/pokeball-logo.png';
 import pokeballLogoDarkImg from '../assets/pokeball-logo-dark.png';
 import externalLinkPixelImg from '../assets/external-link-pixel.png';
+import externalLinkPixelDarkImg from '../assets/external-link-pixel-dark.png';
 import boulderBadgeImg from '../assets/badges/boulder-badge.png';
 import cascadeBadgeImg from '../assets/badges/cascade-badge.png';
 import thunderBadgeImg from '../assets/badges/thunder-badge.png';
@@ -95,6 +96,7 @@ export const ASSETS = {
   },
   externalLinkIcon: {
     src: externalLinkPixelImg,
+    darkSrc: externalLinkPixelDarkImg,
     alt: 'Open FragMetrics project website in a new tab',
   },
   calicoCatReal: {

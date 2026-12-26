@@ -27,7 +27,11 @@
     gap: 6px 8px;
     padding: 8px 0 2px;
     border-top: 2px dashed rgba(169, 59, 145, 0.32);
-    overflow-x: visible;
+    max-height: calc(100dvh - 84px);
+    overflow-x: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .nav-links-scroll.is-mobile-open {

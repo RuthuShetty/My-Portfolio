@@ -198,19 +198,23 @@
   opacity: 1;
 }
 
-.site-logo-img--light {
+.site-logo-img--light,
+.project-ext-link-img--light {
   display: block;
 }
 
-.site-logo-img--dark {
+.site-logo-img--dark,
+.project-ext-link-img--dark {
   display: none;
 }
 
-:root[data-theme='dark'] .site-logo-img--light {
+:root[data-theme='dark'] .site-logo-img--light,
+:root[data-theme='dark'] .project-ext-link-img--light {
   display: none;
 }
 
-:root[data-theme='dark'] .site-logo-img--dark {
+:root[data-theme='dark'] .site-logo-img--dark,
+:root[data-theme='dark'] .project-ext-link-img--dark {
   display: block;
 }
 

@@ -26,7 +26,15 @@ export function ProjectsCard() {
               <img
                 src={ASSETS.externalLinkIcon.src}
                 alt=""
-                className="project-ext-link-img pixel-img"
+                className="project-ext-link-img project-ext-link-img--light pixel-img"
+                width={107}
+                height={116}
+                draggable="false"
+              />
+              <img
+                src={ASSETS.externalLinkIcon.darkSrc}
+                alt=""
+                className="project-ext-link-img project-ext-link-img--dark pixel-img"
                 width={107}
                 height={116}
                 draggable="false"

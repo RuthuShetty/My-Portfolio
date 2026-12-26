@@ -134,9 +134,7 @@ export const TOOLKIT_DATA = {
       name: 'Domain & Other Skills',
       items: [
         'ETL Pipelines',
-        'Data Cleaning',
         'Database Management',
-        'Data Visualization',
         'Cybersecurity Fundamentals',
         'Authentication & Access Control',
       ],

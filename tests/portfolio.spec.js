@@ -159,4 +159,94 @@ test.describe('Portfolio smoke, layout & interactive flows', () => {
       .poll(() => requestedUrls.some((u) => u.includes('background-music.mp3')))
       .toBe(true);
   });
+
+  test('mobile nav stays open during scroll/drag gestures and closes only on genuine tap/toggle/Escape', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await page.goto('/');
+
+    const toggle = page.getByRole('button', { name: /open navigation menu/i });
+    const navPanel = page.locator('#primary-nav-links');
+
+    await toggle.click();
+    await expect(navPanel).toHaveClass(/is-mobile-open/);
+
+    // Scroll inside the menu container & dispatch wheel/touch-style drag outside nav
+    await navPanel.evaluate((el) => {
+      el.scrollTop = 10;
+      el.dispatchEvent(new Event('scroll', { bubbles: true }));
+    });
+    await expect(navPanel).toHaveClass(/is-mobile-open/);
+
+    // Simulated drag/scroll gesture starting outside the navbar (> 10px movement) must NOT close
+    await page.mouse.move(195, 420);
+    await page.mouse.down();
+    await page.mouse.move(195, 340, { steps: 6 });
+    await page.mouse.up();
+    await expect(navPanel).toHaveClass(/is-mobile-open/);
+
+    // Simulated touch/window scroll gesture between pointerdown and pointerup must NOT close
+    await page.evaluate(() => {
+      window.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          clientX: 195,
+          clientY: 450,
+          pointerId: 7,
+          pointerType: 'touch',
+        })
+      );
+      window.scrollTo({ top: 180, behavior: 'instant' });
+      window.dispatchEvent(new Event('scroll', { bubbles: true }));
+      window.dispatchEvent(
+        new PointerEvent('pointerup', {
+          bubbles: true,
+          clientX: 195,
+          clientY: 450,
+          pointerId: 7,
+          pointerType: 'touch',
+        })
+      );
+    });
+    await expect(navPanel).toHaveClass(/is-mobile-open/);
+
+    // Genuine stationary tap outside the menu MUST close it
+    await page.mouse.click(195, 520);
+    await expect(navPanel).not.toHaveClass(/is-mobile-open/);
+
+    // Reopen and verify Escape closes it cleanly
+    await toggle.click();
+    await expect(navPanel).toHaveClass(/is-mobile-open/);
+    await page.keyboard.press('Escape');
+    await expect(navPanel).not.toHaveClass(/is-mobile-open/);
+  });
+
+  test('MY TOOLKIT removes Data Cleaning/Visualization and Fragmetrics redirect icon adapts to theme', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 840 });
+    await page.goto('/');
+
+    const toolkit = page.locator('#toolkit');
+    await expect(toolkit.getByText('ETL Pipelines')).toBeVisible();
+    await expect(toolkit.getByText('Database Management')).toBeVisible();
+    await expect(toolkit.getByText('Data Cleaning')).toHaveCount(0);
+    await expect(toolkit.getByText('Data Visualization')).toHaveCount(0);
+
+    const extLink = page.locator('#projects a.project-ext-link');
+    await expect(extLink).toHaveAttribute('href', 'https://fragmetricsgg.vercel.app/');
+
+    const lightImg = page.locator('.project-ext-link-img--light');
+    const darkImg = page.locator('.project-ext-link-img--dark');
+
+    // Light Mode shows pink icon
+    await expect(lightImg).toBeVisible();
+    await expect(darkImg).toBeHidden();
+
+    // Dark Mode shows blue icon
+    await page.getByRole('switch', { name: /switch to dark mode/i }).click();
+    await expect(lightImg).toBeHidden();
+    await expect(darkImg).toBeVisible();
+  });
 });
