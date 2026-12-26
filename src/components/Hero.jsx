@@ -12,7 +12,35 @@ import {
 export function Hero() {
   const [activeTooltip, setActiveTooltip] = useState(null);
   const charactersRef = useRef(null);
+  const hudRef = useRef(null);
+  const playerPillRef = useRef(null);
   const openedByHoverAtRef = useRef(0);
+
+  useEffect(() => {
+    const hud = hudRef.current;
+    const playerPill = playerPillRef.current;
+    if (!hud || !playerPill) return undefined;
+
+    const syncLocationPillSize = () => {
+      const rect = playerPill.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        hud.style.setProperty('--hud-match-width', `${rect.width}px`);
+        hud.style.setProperty('--hud-match-height', `${rect.height}px`);
+      }
+    };
+
+    syncLocationPillSize();
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncLocationPillSize) : null;
+    ro?.observe(playerPill);
+    document.fonts?.ready?.then(syncLocationPillSize);
+    window.addEventListener('resize', syncLocationPillSize);
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', syncLocationPillSize);
+    };
+  }, []);
 
   useEffect(() => {
     const handleOutsidePointer = (e) => {
@@ -76,9 +104,9 @@ export function Hero() {
 
       {/* Foreground HUD, Title, and Character Slots */}
       <div className="hero-inner">
-        <div className="hero-hud">
+        <div className="hero-hud" ref={hudRef}>
           <div className="hud-player-group">
-            <div className="hud-pill">
+            <div className="hud-pill" ref={playerPillRef}>
               <span className="hud-pill-ball">
                 <SiteLogo size={24} />
               </span>
@@ -94,7 +122,9 @@ export function Hero() {
             title="View Bangalore, India on Google Maps"
             className="hud-pill hud-pill--location"
           >
-            <PixelPin size={15} />
+            <span className="hud-pill-pin">
+              <PixelPin size={15} />
+            </span>
             <span>{HERO_DATA.locationLabel}</span>
           </a>
         </div>

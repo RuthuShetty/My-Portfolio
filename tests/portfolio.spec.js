@@ -277,4 +277,38 @@ test.describe('Portfolio smoke, layout & interactive flows', () => {
     expect(darkTwinkling).toBeGreaterThan(10);
     await expect(page.locator('#projects .anim-twinkle')).toHaveCount(0);
   });
+
+  test('both top HUD elements match in size, padding, border, and radius across desktop and mobile', async ({
+    page,
+  }) => {
+    for (const width of [1366, 390, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+
+      const metrics = await page.evaluate(() => {
+        const left = document.querySelector('.hud-player-group .hud-pill');
+        const right = document.querySelector('.hud-pill--location');
+        const lRect = left.getBoundingClientRect();
+        const rRect = right.getBoundingClientRect();
+        const lCs = getComputedStyle(left);
+        const rCs = getComputedStyle(right);
+        return {
+          widthDiff: Math.abs(lRect.width - rRect.width),
+          heightDiff: Math.abs(lRect.height - rRect.height),
+          samePadding: lCs.padding === rCs.padding,
+          sameBorder: lCs.borderWidth === rCs.borderWidth,
+          sameRadius: lCs.borderRadius === rCs.borderRadius,
+          rightClipped: right.scrollWidth > right.clientWidth + 1,
+        };
+      });
+
+      expect(metrics.widthDiff).toBeLessThan(1);
+      expect(metrics.heightDiff).toBeLessThan(1);
+      expect(metrics.samePadding).toBe(true);
+      expect(metrics.sameBorder).toBe(true);
+      expect(metrics.sameRadius).toBe(true);
+      expect(metrics.rightClipped).toBe(false);
+    }
+  });
 });

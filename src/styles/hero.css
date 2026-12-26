@@ -92,7 +92,11 @@
 }
 
 .hud-pill--location {
-  padding-left: 12px;
+  width: var(--hud-match-width, auto);
+  height: var(--hud-match-height, auto);
+  justify-content: center;
+  white-space: nowrap;
+  letter-spacing: 0;
   cursor: pointer;
   transition: transform 0.18s ease, filter 0.18s ease;
 }
@@ -102,9 +106,16 @@
   filter: brightness(1.08);
 }
 
-.hud-pill-ball {
+.hud-pill-ball,
+.hud-pill-pin {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.hud-pill-ball {
   margin-left: -2px;
 }
 
