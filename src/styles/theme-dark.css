@@ -210,22 +210,26 @@
 }
 
 .site-logo-img--light,
-.project-ext-link-img--light {
+.project-ext-link-img--light,
+.trainer-portrait-img--light {
   display: block;
 }
 
 .site-logo-img--dark,
-.project-ext-link-img--dark {
+.project-ext-link-img--dark,
+.trainer-portrait-img--dark {
   display: none;
 }
 
 :root[data-theme='dark'] .site-logo-img--light,
-:root[data-theme='dark'] .project-ext-link-img--light {
+:root[data-theme='dark'] .project-ext-link-img--light,
+:root[data-theme='dark'] .trainer-portrait-img--light {
   display: none;
 }
 
 :root[data-theme='dark'] .site-logo-img--dark,
-:root[data-theme='dark'] .project-ext-link-img--dark {
+:root[data-theme='dark'] .project-ext-link-img--dark,
+:root[data-theme='dark'] .trainer-portrait-img--dark {
   display: block;
 }
 

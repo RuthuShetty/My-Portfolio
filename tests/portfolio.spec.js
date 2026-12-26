@@ -246,10 +246,14 @@ test.describe('Portfolio smoke, layout & interactive flows', () => {
 
     const lightImg = page.locator('.project-ext-link-img--light');
     const darkImg = page.locator('.project-ext-link-img--dark');
+    const portraitLight = page.locator('.trainer-portrait-img--light');
+    const portraitDark = page.locator('.trainer-portrait-img--dark');
 
-    // Light Mode: pink icon, ZERO visible twinkling stars, ZERO stars in #projects
+    // Light Mode: pink icon, daytime portrait, ZERO visible twinkling stars, ZERO stars in #projects
     await expect(lightImg).toBeVisible();
     await expect(darkImg).toBeHidden();
+    await expect(portraitLight).toBeVisible();
+    await expect(portraitDark).toBeHidden();
     const lightTwinkling = await page.evaluate(() =>
       Array.from(document.querySelectorAll('.anim-twinkle')).filter((el) => {
         const st = getComputedStyle(el);
@@ -259,10 +263,12 @@ test.describe('Portfolio smoke, layout & interactive flows', () => {
     expect(lightTwinkling).toBe(0);
     await expect(page.locator('#projects .anim-twinkle')).toHaveCount(0);
 
-    // Dark Mode: blue icon, Dark-only twinkling stars appear, #projects still has ZERO stars
+    // Dark Mode: blue icon, sleeping portrait, Dark-only twinkling stars appear, #projects still has ZERO stars
     await page.getByRole('switch', { name: /switch to dark mode/i }).click();
     await expect(lightImg).toBeHidden();
     await expect(darkImg).toBeVisible();
+    await expect(portraitLight).toBeHidden();
+    await expect(portraitDark).toBeVisible();
     const darkTwinkling = await page.evaluate(() =>
       Array.from(document.querySelectorAll('.anim-twinkle')).filter(
         (el) => getComputedStyle(el).display !== 'none'

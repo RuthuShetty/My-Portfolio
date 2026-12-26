@@ -13,7 +13,14 @@ export function ProfileCard() {
           <img
             src={ASSETS.girlPortrait.src}
             alt={ASSETS.girlPortrait.alt}
-            className="pixel-img"
+            className="pixel-img trainer-portrait-img trainer-portrait-img--light"
+            width={252}
+            height={252}
+          />
+          <img
+            src={ASSETS.girlPortraitDark.src}
+            alt={ASSETS.girlPortraitDark.alt}
+            className="pixel-img trainer-portrait-img trainer-portrait-img--dark"
             width={252}
             height={252}
           />

@@ -10,6 +10,7 @@
 
 import girlHeroImg from '../assets/girl-hero.webp';
 import girlPortraitImg from '../assets/girl-portrait.webp';
+import girlPortraitDarkImg from '../assets/girl-portrait-dark.jpg';
 import calicoCatPixelImg from '../assets/calico-cat-pixel.webp';
 import gastlyImg from '../assets/gastly.webp';
 import jigglypuffImg from '../assets/jigglypuff.webp';
@@ -45,6 +46,10 @@ export const ASSETS = {
   girlPortrait: {
     src: girlPortraitImg,
     alt: 'Pixel-art portrait of Ruthu winking and giving a peace sign',
+  },
+  girlPortraitDark: {
+    src: girlPortraitDarkImg,
+    alt: 'Pixel-art portrait of Ruthu sleeping with her calico cat under a starry night sky',
   },
   calicoCatPixel: {
     src: calicoCatPixelImg,
