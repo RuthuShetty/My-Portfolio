@@ -89,7 +89,7 @@ A gaming analytics data pipeline and dashboard, focused on player performance, m
 
 ## ♡ Connect With Me
 
-- **GitHub:** https://github.com/RuthuShetty?tab=repositories
+- **GitHub:** https://github.com/RuthuShetty?tab=overview&from=2026-12-01&to=2026-12-26
 - **LinkedIn:** https://www.linkedin.com/in/ruthushetty/
 - **Email:** ruthusathish@gmail.com
 - **Location:** Bangalore, India

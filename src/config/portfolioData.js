@@ -6,7 +6,7 @@
  */
 
 export const SITE_LINKS = {
-  github: 'https://github.com/RuthuShetty?tab=repositories',
+  github: 'https://github.com/RuthuShetty?tab=overview&from=2026-12-01&to=2026-12-26',
   linkedin: 'https://www.linkedin.com/in/ruthushetty/',
   email: 'mailto:ruthusathish@gmail.com',
   emailAddress: 'ruthusathish@gmail.com',
