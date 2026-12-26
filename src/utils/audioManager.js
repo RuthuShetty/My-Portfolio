@@ -380,6 +380,36 @@ class PortfolioAudioManager {
     this._playRetroBlip();
   }
 
+  _startWebAudioWithBuffer(ctx, buf) {
+    if (!buf || !this.state.musicEnabled || this.musicSource) {
+      return false;
+    }
+    let offset = this.pausedOffset !== null ? this.pausedOffset : this.loopStartSec;
+    if (this.musicAudio && !this.musicAudio.paused) {
+      const nativeTime = this.musicAudio.currentTime;
+      this.musicAudio.pause();
+      if (nativeTime >= this.loopStartSec && nativeTime < this.loopEndSec) {
+        offset = nativeTime;
+      }
+    }
+    this._syncWebAudioGain();
+    const source = ctx.createBufferSource();
+    source.buffer = buf;
+    source.loop = true;
+    source.loopStart = this.loopStartSec;
+    source.loopEnd = this.loopEndSec;
+    source.connect(this.musicGain);
+    source.start(0, offset);
+
+    this.musicSource = source;
+    this.musicStartedAtCtxTime = ctx.currentTime;
+    this.musicStartOffset = offset;
+    this.pausedOffset = null;
+    this.state.isPlaying = true;
+    this._emit();
+    return true;
+  }
+
   async _startMusicPlayback() {
     if (!this.state.musicEnabled || this.state.musicUnavailable || this._startingMusic) {
       return this.state.isPlaying;
@@ -390,46 +420,18 @@ class PortfolioAudioManager {
 
     this._startingMusic = true;
     try {
-      // Try seamless zero-gap Web Audio loop first
+      // Try seamless zero-gap Web Audio loop immediately if buffer is already decoded
       const ctx = this._ensureAudioContext();
       if (ctx) {
         if (ctx.state === 'suspended') {
           await ctx.resume().catch(() => {});
         }
-        if (ctx.state === 'running') {
-          const buf = await this._loadAndDecodeMusicBuffer();
-          // Re-check musicEnabled in case user paused while decoding
-          if (buf && this.state.musicEnabled && !this.musicSource) {
-            let offset =
-              this.pausedOffset !== null ? this.pausedOffset : this.loopStartSec;
-            if (this.musicAudio && !this.musicAudio.paused) {
-              const nativeTime = this.musicAudio.currentTime;
-              this.musicAudio.pause();
-              if (nativeTime >= this.loopStartSec && nativeTime < this.loopEndSec) {
-                offset = nativeTime;
-              }
-            }
-            this._syncWebAudioGain();
-            const source = ctx.createBufferSource();
-            source.buffer = buf;
-            source.loop = true;
-            source.loopStart = this.loopStartSec;
-            source.loopEnd = this.loopEndSec;
-            source.connect(this.musicGain);
-            source.start(0, offset);
-
-            this.musicSource = source;
-            this.musicStartedAtCtxTime = ctx.currentTime;
-            this.musicStartOffset = offset;
-            this.pausedOffset = null;
-            this.state.isPlaying = true;
-            this._emit();
-            return true;
-          }
+        if (ctx.state === 'running' && this.musicBuffer) {
+          return this._startWebAudioWithBuffer(ctx, this.musicBuffer);
         }
       }
 
-      // Fallback to native HTMLAudioElement loop if Web Audio context isn't running yet
+      // Stream immediately via native HTMLAudioElement while Web Audio buffer decodes in the background
       const music = this.state.musicEnabled && !this.state.isPlaying ? this._ensureMusicAudio() : null;
       if (music && this.state.musicEnabled && !this.state.isPlaying) {
         music.loop = true;
@@ -443,13 +445,29 @@ class PortfolioAudioManager {
           }
         }
         await music.play();
+        if (!this.state.musicEnabled) {
+          music.pause();
+          return false;
+        }
         this.state.isPlaying = true;
         this._emit();
-        // Keep unlock listeners attached until Web Audio gapless source takes over on gesture
-        if (this.audioCtx && this.audioCtx.state !== 'running') {
+
+        if (ctx && ctx.state === 'running') {
+          this._loadAndDecodeMusicBuffer().then((buf) => {
+            if (buf && this.state.musicEnabled && this.state.isPlaying && !this.musicSource) {
+              this._startWebAudioWithBuffer(ctx, buf);
+            }
+          });
+        } else if (this.audioCtx && this.audioCtx.state !== 'running') {
           this._attachUnlockListeners();
         }
         return true;
+      }
+
+      // Final fallback if HTMLAudioElement is unavailable
+      if (ctx && ctx.state === 'running') {
+        const buf = await this._loadAndDecodeMusicBuffer();
+        return this._startWebAudioWithBuffer(ctx, buf);
       }
 
       return this.state.isPlaying;

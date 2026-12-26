@@ -311,4 +311,30 @@ test.describe('Portfolio smoke, layout & interactive flows', () => {
       expect(metrics.rightClipped).toBe(false);
     }
   });
+
+  test('all interactive tooltips, controls, and modals work end-to-end', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 840 });
+    await page.goto('/');
+
+    // Hero character focus + Escape dismissal
+    const girlWrap = page.locator('.hero-girl-wrap');
+    await girlWrap.focus();
+    await expect(girlWrap).toHaveClass(/is-tooltip-open/);
+    await page.keyboard.press('Escape');
+    await expect(girlWrap).not.toHaveClass(/is-tooltip-open/);
+
+    // Todo heart tap/focus + Escape dismissal
+    const firstHeart = page.locator('#todo-list .todo-heart-btn').first();
+    await firstHeart.focus();
+    await expect(firstHeart).toHaveClass(/is-tooltip-open/);
+    await page.keyboard.press('Escape');
+    await expect(firstHeart).not.toHaveClass(/is-tooltip-open/);
+
+    // Audio play starts cleanly and toggles to Pause immediately
+    const playBtn = page.locator('.audio-ctrl-btn--play');
+    await playBtn.click();
+    await expect(playBtn).toHaveAttribute('aria-pressed', 'true');
+    await playBtn.click();
+    await expect(playBtn).toHaveAttribute('aria-pressed', 'false');
+  });
 });

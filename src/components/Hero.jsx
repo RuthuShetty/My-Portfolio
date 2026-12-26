@@ -48,18 +48,28 @@ export function Hero() {
         setActiveTooltip(null);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveTooltip(null);
+      }
+    };
     document.addEventListener('pointerdown', handleOutsidePointer);
-    return () => document.removeEventListener('pointerdown', handleOutsidePointer);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsidePointer);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
-  const handleHoverEnter = (key) => {
-    openedByHoverAtRef.current = Date.now();
+  const handleHoverEnter = (key, event) => {
+    openedByHoverAtRef.current = event?.timeStamp ?? 0;
     setActiveTooltip(key);
   };
 
-  const handleTapClick = (key) => {
+  const handleTapClick = (key, event) => {
     // Prevent synthetic mouseenter+click on the same tap from immediately closing the tooltip
-    if (Date.now() - openedByHoverAtRef.current < 250) {
+    const ts = event?.timeStamp ?? 0;
+    if (ts && ts - openedByHoverAtRef.current < 250) {
       return;
     }
     setActiveTooltip((prev) => (prev === key ? null : key));
@@ -152,11 +162,11 @@ export function Hero() {
               tabIndex={0}
               aria-label="Ruthu character illustration: me!!"
               aria-describedby="hero-tooltip-girl"
-              onMouseEnter={() => handleHoverEnter('girl')}
+              onMouseEnter={(e) => handleHoverEnter('girl', e)}
               onMouseLeave={() => setActiveTooltip((prev) => (prev === 'girl' ? null : prev))}
               onFocus={() => setActiveTooltip('girl')}
               onBlur={() => setActiveTooltip((prev) => (prev === 'girl' ? null : prev))}
-              onClick={() => handleTapClick('girl')}
+              onClick={(e) => handleTapClick('girl', e)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
@@ -182,11 +192,11 @@ export function Hero() {
               tabIndex={0}
               aria-label="Calico cat illustration: Kuro, my cat"
               aria-describedby="hero-tooltip-cat"
-              onMouseEnter={() => handleHoverEnter('cat')}
+              onMouseEnter={(e) => handleHoverEnter('cat', e)}
               onMouseLeave={() => setActiveTooltip((prev) => (prev === 'cat' ? null : prev))}
               onFocus={() => setActiveTooltip('cat')}
               onBlur={() => setActiveTooltip((prev) => (prev === 'cat' ? null : prev))}
-              onClick={() => handleTapClick('cat')}
+              onClick={(e) => handleTapClick('cat', e)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();

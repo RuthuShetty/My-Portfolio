@@ -208,6 +208,7 @@ export function Navbar({
           aria-label="Back to top of portfolio"
           onClick={(e) => {
             e.preventDefault();
+            setMobileMenuOpen(false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
